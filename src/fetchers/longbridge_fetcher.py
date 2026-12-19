@@ -403,14 +403,27 @@ def fetch_longbridge_quotes(
                 for item in items
             ], warnings
 
+    # Items explicitly configured to use yfinance (e.g., Nikkei/EuroStoxx/Russell)
+    direct_yf_items: list[dict[str, Any]] = []
+    lb_target_items: list[dict[str, Any]] = []
+    for item in items:
+        if str(item.get("source", "")).strip().lower() == "yfinance":
+            direct_yf_items.append(item)
+        else:
+            lb_target_items.append(item)
+
     item_lb_pairs: list[tuple[dict[str, Any], str | None]] = [
-        (item, resolve_longbridge_symbol(item)) for item in items
+        (item, resolve_longbridge_symbol(item)) for item in lb_target_items
     ]
     lb_symbols = [lb_sym for _, lb_sym in item_lb_pairs if lb_sym]
     raw_quote_map = _fetch_raw_quotes(ctx, lb_symbols, market_key=market_key)
 
     quote_by_symbol: dict[str, AssetQuote] = {}
     fallback_items: list[dict[str, Any]] = []
+
+    if direct_yf_items:
+        for q in fetch_yf_quotes(items=direct_yf_items, market_key=market_key):
+            quote_by_symbol[q.symbol] = q
 
     for idx, (item, lb_sym) in enumerate(item_lb_pairs):
         orig_symbol = item["symbol"]

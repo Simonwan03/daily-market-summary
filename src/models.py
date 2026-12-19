@@ -75,6 +75,82 @@ class MarketSection:
 
 
 @dataclass
+class CalendarEvent:
+    """Upcoming macro or derivatives settlement countdown event."""
+
+    title: str
+    event_date: str  # YYYY-MM-DD
+    days_until: int
+    category: str = "opex"  # opex | fomc | cn_opex | hk_opex
+    is_urgent: bool = False
+    note: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CalendarEvent:
+        valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
+        return cls(**{k: v for k, v in data.items() if k in valid_fields})
+
+
+@dataclass
+class OptionStructure:
+    """US index ETF option chain positioning summary (OI, P/C ratio, Max Pain, Walls)."""
+
+    symbol: str
+    name: str
+    expiry: str = ""
+    underlying_price: float | None = None
+    call_oi: int = 0
+    put_oi: int = 0
+    put_call_oi_ratio: float | None = None
+    call_volume: int = 0
+    put_volume: int = 0
+    put_call_vol_ratio: float | None = None
+    max_pain: float | None = None
+    max_pain_diff_pct: float | None = None
+    call_wall: float | None = None
+    put_wall: float | None = None
+    status: str = "ok"
+    error: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> OptionStructure:
+        valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
+        return cls(**{k: v for k, v in data.items() if k in valid_fields})
+
+
+@dataclass
+class CotPosition:
+    """CFTC COT weekly speculative (non-commercial) futures positioning."""
+
+    code: str
+    name: str
+    report_date: str = ""
+    long_positions: int = 0
+    short_positions: int = 0
+    net_positions: int = 0
+    net_change: int | None = None
+    open_interest: int = 0
+    long_pct: float | None = None
+    bias: str = ""
+    status: str = "ok"
+    error: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CotPosition:
+        valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
+        return cls(**{k: v for k, v in data.items() if k in valid_fields})
+
+
+@dataclass
 class DailyReport:
     """Complete daily market report ready for JSON persistence and rendering."""
 
@@ -88,6 +164,9 @@ class DailyReport:
     top_gainers: list[AssetQuote] = field(default_factory=list)
     top_losers: list[AssetQuote] = field(default_factory=list)
     sentiment_notes: list[dict[str, str]] = field(default_factory=list)
+    calendar_events: list[CalendarEvent] = field(default_factory=list)
+    option_structures: list[OptionStructure] = field(default_factory=list)
+    cot_positions: list[CotPosition] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -102,6 +181,9 @@ class DailyReport:
             "top_gainers": [q.to_dict() for q in self.top_gainers],
             "top_losers": [q.to_dict() for q in self.top_losers],
             "sentiment_notes": self.sentiment_notes,
+            "calendar_events": [e.to_dict() for e in self.calendar_events],
+            "option_structures": [o.to_dict() for o in self.option_structures],
+            "cot_positions": [c.to_dict() for c in self.cot_positions],
             "warnings": self.warnings,
         }
 
@@ -118,5 +200,8 @@ class DailyReport:
             top_gainers=[AssetQuote.from_dict(q) for q in data.get("top_gainers", [])],
             top_losers=[AssetQuote.from_dict(q) for q in data.get("top_losers", [])],
             sentiment_notes=data.get("sentiment_notes", []),
+            calendar_events=[CalendarEvent.from_dict(e) for e in data.get("calendar_events", [])],
+            option_structures=[OptionStructure.from_dict(o) for o in data.get("option_structures", [])],
+            cot_positions=[CotPosition.from_dict(c) for c in data.get("cot_positions", [])],
             warnings=data.get("warnings", []),
         )

@@ -88,7 +88,7 @@
                 {% if report.sentiment_notes %}
                 <tr>
                   <td colspan="2" style="border-top:1px solid #e2e8f0;padding-top:10px;">
-                    <div style="font-weight:700;color:#475569;margin-bottom:4px;">情绪与市场宽度</div>
+                    <div style="font-weight:700;color:#475569;margin-bottom:4px;">宏观信号与风险情绪</div>
                     {% for note in report.sentiment_notes %}
                     <div style="margin:3px 0;color:#334155;">{{ note.label }}：<strong>{{ note.value }}</strong></div>
                     {% endfor %}
@@ -98,6 +98,25 @@
               </table>
             </td>
           </tr>
+
+          {% if report.calendar_events %}
+          <tr>
+            <td style="padding:12px 24px 0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="background-color:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12px;color:#334155;">
+                <tr>
+                  <td>
+                    <strong style="color:#b45309;">📅 近期交割日与宏观日历：</strong>
+                    {% for ev in report.calendar_events[:4] %}
+                    <span style="display:inline-block;margin-right:10px;">
+                      {{ ev.title }}（{{ ev.event_date }} · <strong>{% if ev.days_until == 0 %}今天{% elif ev.days_until == 1 %}明天{% else %}{{ ev.days_until }}天后{% endif %}</strong>）
+                    </span>
+                    {% endfor %}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endif %}
 
           <!-- Market Sections -->
           {% for sec in report.sections %}
@@ -118,7 +137,7 @@
                   <th align="right" style="border-bottom:1px solid #e2e8f0;">日期</th>
                 </tr>
                 {% for q in sec.quotes %}
-                {% set dir = q.change_pct | direction %}
+                {% set dir = (q.change_pct if q.change_pct is not none else q.change) | direction %}
                 <tr>
                   <td style="border-bottom:1px solid #f1f5f9;">
                     <strong style="color:#0f172a;">{{ q.name }}</strong>
@@ -126,7 +145,7 @@
                   </td>
                   {% if q.status == 'ok' %}
                   <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:600;">{{ q.price | fmt_price(q.unit) }}</td>
-                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:700;color:{{ palette[dir] }};">{{ q.change_pct | fmt_pct }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:700;color:{{ palette[dir] }};">{% if q.change_pct is not none %}{{ q.change_pct | fmt_pct }}{% elif q.change is not none %}{{ q.change | fmt_change(q.unit) }}{% else %}--{% endif %}</td>
                   <td align="right" style="border-bottom:1px solid #f1f5f9;color:#64748b;font-size:12px;">{{ q.as_of_date or '--' }}</td>
                   {% else %}
                   <td colspan="3" align="right" style="border-bottom:1px solid #f1f5f9;color:#94a3b8;font-size:12px;">暂不可用</td>
@@ -137,6 +156,66 @@
             </td>
           </tr>
           {% endfor %}
+
+          {% if report.option_structures %}
+          <tr>
+            <td style="padding:16px 24px 6px;">
+              <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px;">🎯 美股核心 ETF 期权持仓结构</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse;font-size:12px;border:1px solid #e2e8f0;">
+                <tr style="background-color:#f1f5f9;color:#475569;">
+                  <th align="left" style="border-bottom:1px solid #e2e8f0;">标的 / 到期日</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">Call / Put OI</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">P/C 比</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">Max Pain</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">支撑 / 阻力墙</th>
+                </tr>
+                {% for opt in report.option_structures %}
+                <tr>
+                  <td style="border-bottom:1px solid #f1f5f9;"><strong>{{ opt.symbol }}</strong> <span style="color:#64748b;">{{ opt.expiry }}</span></td>
+                  {% if opt.status == 'ok' %}
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;">{{ opt.call_oi | fmt_int }} / {{ opt.put_oi | fmt_int }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;">{% if opt.put_call_oi_ratio is not none %}{{ "%.2f"|format(opt.put_call_oi_ratio) }}{% else %}--{% endif %}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:700;">{{ opt.max_pain | fmt_price('$') }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;">{{ opt.put_wall | fmt_price('$') }} / {{ opt.call_wall | fmt_price('$') }}</td>
+                  {% else %}
+                  <td colspan="4" align="right" style="border-bottom:1px solid #f1f5f9;color:#94a3b8;">暂不可用</td>
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+
+          {% if report.cot_positions %}
+          <tr>
+            <td style="padding:16px 24px 6px;">
+              <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px;">⚖️ CFTC COT 机构期货多空持仓（周报）</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse;font-size:12px;border:1px solid #e2e8f0;">
+                <tr style="background-color:#f1f5f9;color:#475569;">
+                  <th align="left" style="border-bottom:1px solid #e2e8f0;">合约</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">多头 / 空头</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">净持仓</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">周变动</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">倾向</th>
+                </tr>
+                {% for c in report.cot_positions %}
+                <tr>
+                  <td style="border-bottom:1px solid #f1f5f9;"><strong>{{ c.name }}</strong></td>
+                  {% if c.status == 'ok' %}
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;">{{ c.long_positions | fmt_int }} / {{ c.short_positions | fmt_int }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:700;color:{{ palette[c.net_positions | direction] }};">{{ c.net_positions | fmt_signed_int }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;color:{{ palette[c.net_change | direction] }};">{{ c.net_change | fmt_signed_int }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;">{{ c.bias }}</td>
+                  {% else %}
+                  <td colspan="4" align="right" style="border-bottom:1px solid #f1f5f9;color:#94a3b8;">暂不可用</td>
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
 
           <!-- Footer -->
           <tr>

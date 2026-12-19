@@ -1,6 +1,6 @@
-# 每日全球市场行情汇总配置
+# 每日全球宏观行情看板配置
 report:
-  title: "每日全球市场行情汇总"
+  title: "每日全球宏观行情看板"
   timezone: "Asia/Shanghai"
   # 涨跌颜色方案: cn (红涨绿跌) | us (绿涨红跌)
   color_scheme: "cn"
@@ -8,128 +8,101 @@ report:
   send_email_on_weekend: false
   # 历史网页保留天数（0 表示全部保留）
   archive_days: 90
-  # 是否启用 akshare 获取 A 股成交额与涨跌家数（海外 Runner 如遇超时会自动降级跳过）
-  enable_cn_extra: true
-  # 长桥美股实时行情是否包含盘前 / 盘后 / 夜盘最新成交价
+  # 是否启用 akshare 获取 A 股成交额与涨跌家数（海外 Runner 容易被东财限流，默认关闭）
+  enable_cn_extra: false
+  # 是否启用美联储净流动性统计（FRED：WALCL - TGA - ON RRP，免 Key）
+  enable_fed_liquidity: true
+  # 是否启用顶部交割日 / FOMC 倒计时日历
+  enable_calendar_events: true
+  # 长桥实时行情是否包含盘前 / 盘后 / 夜盘最新成交价
   longbridge_include_extended_hours: true
 
-# 顶部核心看板精选标的（从下方各市场代码里匹配展示）
+# 顶部核心宏观风向标（从下方各板块代码里匹配展示）
 highlights:
-  - "000001.SS"
-  - "^HSI"
-  - "^GSPC"
-  - "^IXIC"
+  - "DGS10"
+  - "T10Y2Y"
+  - "DX-Y.NYB"
+  - "CNY=X"
   - "GC=F"
   - "CL=F"
+  - "^GSPC"
   - "BTC"
-  - "CNY=X"
 
-# 五大市场标的清单
-# 说明：
-# - cn / hk / us 默认使用 longbridge（长桥 OpenAPI 实时行情），未配置长桥凭证或单标无权限时自动回退 yfinance
-# - commodities（商品期货/外汇/美债）与 crypto（加密货币）长桥不提供原生行情，保留原数据源
+# 五大全球宏观板块（不含个股）
+# 数据源说明：
+# - rates：美联储 FRED 官方日频数据（免费无 Key，失败可按 yf_fallback 自动兜底）
+# - fx / commodities：yfinance 全球外汇与大宗商品期货
+# - indices：中/港/美核心股指优先走长桥 OpenAPI 实时行情（无权限自动兜底 yfinance）；欧/日/小盘指数直走 yfinance
+# - crypto：CoinGecko + alternative.me 恐惧贪婪指数（全球 7x24 流动性与风险偏好风向标）
 markets:
-  cn:
-    name: "A 股市场"
-    icon: "🇨🇳"
-    source: "longbridge"
+  rates:
+    name: "利率、通胀与信用利差"
+    icon: "🏦"
+    source: "fred"
     items:
-      - symbol: "000001.SS"
-        lb_symbol: "000001.SH"
-        name: "上证指数"
-        unit: ""
-      - symbol: "399001.SZ"
-        lb_symbol: "399001.SZ"
-        name: "深证成指"
-        unit: ""
-      - symbol: "399006.SZ"
-        lb_symbol: "399006.SZ"
-        name: "创业板指"
-        unit: ""
-      - symbol: "000300.SS"
-        lb_symbol: "000300.SH"
-        name: "沪深300"
-        unit: ""
-      - symbol: "600519.SS"
-        lb_symbol: "600519.SH"
-        name: "贵州茅台"
-        unit: "¥"
-      - symbol: "300750.SZ"
-        lb_symbol: "300750.SZ"
-        name: "宁德时代"
-        unit: "¥"
-
-  hk:
-    name: "港股市场"
-    icon: "🇭🇰"
-    source: "longbridge"
-    items:
-      - symbol: "^HSI"
-        lb_symbol: "HSI.HK"
-        name: "恒生指数"
-        unit: ""
-      - symbol: "^HSCE"
-        lb_symbol: "HSCEI.HK"
-        name: "恒生国企指数"
-        unit: ""
-      - symbol: "3033.HK"
-        lb_symbol: "3033.HK"
-        name: "南方恒生科技 ETF"
-        unit: "HK$"
-      - symbol: "0700.HK"
-        lb_symbol: "700.HK"
-        name: "腾讯控股"
-        unit: "HK$"
-      - symbol: "9988.HK"
-        lb_symbol: "9988.HK"
-        name: "阿里巴巴-W"
-        unit: "HK$"
-      - symbol: "3690.HK"
-        lb_symbol: "3690.HK"
-        name: "美团-W"
-        unit: "HK$"
-
-  us:
-    name: "美股市场"
-    icon: "🇺🇸"
-    source: "longbridge"
-    items:
-      - symbol: "^GSPC"
-        lb_symbol: ".SPX.US"
-        name: "标普 500"
-        unit: ""
-      - symbol: "^IXIC"
-        lb_symbol: ".IXIC.US"
-        name: "纳斯达克综合"
-        unit: ""
-      - symbol: "^DJI"
-        lb_symbol: ".DJI.US"
-        name: "道琼斯工业"
-        unit: ""
-      - symbol: "^VIX"
-        lb_symbol: ".VIX.US"
-        name: "VIX 恐慌指数"
-        unit: ""
+      - symbol: "DGS2"
+        fred_id: "DGS2"
+        name: "美国 2年期国债收益率"
+        unit: "%"
         is_indicator: true
-      - symbol: "NVDA"
-        lb_symbol: "NVDA.US"
-        name: "英伟达"
-        unit: "$"
-      - symbol: "AAPL"
-        lb_symbol: "AAPL.US"
-        name: "苹果"
-        unit: "$"
-      - symbol: "MSFT"
-        lb_symbol: "MSFT.US"
-        name: "微软"
-        unit: "$"
-      - symbol: "TSLA"
-        lb_symbol: "TSLA.US"
-        name: "特斯拉"
-        unit: "$"
+      - symbol: "DGS10"
+        fred_id: "DGS10"
+        yf_fallback: "^TNX"
+        name: "美国 10年期国债收益率"
+        unit: "%"
+        is_indicator: true
+      - symbol: "DGS30"
+        fred_id: "DGS30"
+        yf_fallback: "^TYX"
+        name: "美国 30年期国债收益率"
+        unit: "%"
+        is_indicator: true
+      - symbol: "T10Y2Y"
+        fred_id: "T10Y2Y"
+        name: "美债 10Y-2Y 利差"
+        unit: "%"
+        is_indicator: true
+      - symbol: "DFII10"
+        fred_id: "DFII10"
+        name: "美国 10年期实际利率 (TIPS)"
+        unit: "%"
+        is_indicator: true
+      - symbol: "T10YIE"
+        fred_id: "T10YIE"
+        name: "美国 10年期通胀预期"
+        unit: "%"
+        is_indicator: true
+      - symbol: "EFFR"
+        fred_id: "EFFR"
+        name: "美联储有效联邦基金利率"
+        unit: "%"
+        is_indicator: true
+      - symbol: "BAMLH0A0HYM2"
+        fred_id: "BAMLH0A0HYM2"
+        name: "美国高收益债信用利差 (HY OAS)"
+        unit: "%"
+        is_indicator: true
+
+  fx:
+    name: "全球核心汇率"
+    icon: "💱"
+    source: "yfinance"
+    items:
+      - symbol: "DX-Y.NYB"
+        name: "美元指数 (DXY)"
+        unit: ""
+      - symbol: "CNY=X"
+        name: "美元 / 人民币 (USD/CNY)"
+        unit: ""
+      - symbol: "JPY=X"
+        name: "美元 / 日元 (USD/JPY)"
+        unit: ""
+      - symbol: "EURUSD=X"
+        name: "欧元 / 美元 (EUR/USD)"
+        unit: ""
 
   commodities:
-    name: "大宗商品与宏观"
+    name: "大宗商品与能源"
     icon: "🛢️"
     source: "yfinance"
     items:
@@ -148,19 +121,68 @@ markets:
       - symbol: "HG=F"
         name: "COMEX 铜"
         unit: "$"
-      - symbol: "DX-Y.NYB"
-        name: "美元指数"
+      - symbol: "NG=F"
+        name: "天然气"
+        unit: "$"
+
+  indices:
+    name: "全球核心股指与波动率"
+    icon: "🌐"
+    source: "longbridge"
+    items:
+      - symbol: "000001.SS"
+        lb_symbol: "000001.SH"
+        name: "上证指数"
         unit: ""
-      - symbol: "CNY=X"
-        name: "美元 / 离岸人民币"
+      - symbol: "000300.SS"
+        lb_symbol: "000300.SH"
+        name: "沪深300"
         unit: ""
-      - symbol: "^TNX"
-        name: "10年期美债收益率"
-        unit: "%"
+      - symbol: "399006.SZ"
+        lb_symbol: "399006.SZ"
+        name: "创业板指"
+        unit: ""
+      - symbol: "^HSI"
+        lb_symbol: "HSI.HK"
+        name: "恒生指数"
+        unit: ""
+      - symbol: "^HSTECH"
+        lb_symbol: "HSTECH.HK"
+        name: "恒生科技指数"
+        unit: ""
+      - symbol: "^GSPC"
+        lb_symbol: ".SPX.US"
+        name: "标普 500"
+        unit: ""
+      - symbol: "^IXIC"
+        lb_symbol: ".IXIC.US"
+        name: "纳斯达克综合"
+        unit: ""
+      - symbol: "^RUT"
+        source: "yfinance"
+        name: "罗素 2000（美股小盘）"
+        unit: ""
+      - symbol: "^N225"
+        source: "yfinance"
+        name: "日经 225"
+        unit: ""
+      - symbol: "^STOXX50E"
+        source: "yfinance"
+        name: "欧洲斯托克 50"
+        unit: ""
+      - symbol: "^VIX"
+        lb_symbol: ".VIX.US"
+        name: "VIX 恐慌指数"
+        unit: ""
+        is_indicator: true
+      - symbol: "^VIX3M"
+        source: "yfinance"
+        name: "VIX3M（3个月远期波动率）"
+        unit: ""
         is_indicator: true
 
   crypto:
-    name: "加密货币"
+    name: "加密与全球风险偏好"
     icon: "🪙"
     source: "crypto"
     items:
@@ -174,13 +196,23 @@ markets:
         yf_fallback: "ETH-USD"
         name: "以太坊 (ETH)"
         unit: "$"
-      - symbol: "SOL"
-        coingecko_id: "solana"
-        yf_fallback: "SOL-USD"
-        name: "Solana (SOL)"
-        unit: "$"
-      - symbol: "BNB"
-        coingecko_id: "binancecoin"
-        yf_fallback: "BNB-USD"
-        name: "BNB"
-        unit: "$"
+
+# 美股核心 ETF 期权持仓结构（免费抓取最近月度交割日 OI / Put-Call Ratio / Max Pain / Call&Put Wall）
+options_watch:
+  - symbol: "SPY"
+    name: "标普 500 ETF (SPY)"
+  - symbol: "QQQ"
+    name: "纳指 100 ETF (QQQ)"
+
+# CFTC COT 期货机构多空持仓报告（每周五官方免费更新，展示非商业投机基金多头/空头及净持仓）
+cot_watch:
+  - code: "13874A"
+    name: "标普 500 期货 (E-mini)"
+  - code: "088691"
+    name: "COMEX 黄金期货"
+  - code: "067651"
+    name: "WTI 原油期货"
+  - code: "098662"
+    name: "美元指数期货 (DXY)"
+  - code: "043602"
+    name: "美国 10年期国债期货"

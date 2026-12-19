@@ -1,6 +1,6 @@
-# 每日全球市场行情汇总（GitHub Actions）
+# 每日全球宏观行情看板（GitHub Actions）
 
-基于 **GitHub Actions** 定时自动抓取 **A 股 / 港股 / 美股 / 大宗商品与宏观 / 加密货币** 五大市场行情，无需服务器、无需付费 API、无需 AI，每日自动：
+基于 **GitHub Actions** 定时自动抓取 **利率/通胀与信用利差（FRED）/ 全球核心汇率 / 大宗商品 / 全球核心股指（长桥实时行情）/ 加密与风险偏好** 五大宏观板块，无需服务器，自动完成：
 
 1. 发送高兼容排版的 **HTML 邮件简报**（SMTP）。
 2. 自动构建并发布 **GitHub Pages 静态网页**（含 7 日内联 SVG 迷你走势图、深浅色切换、历史日期归档）。
@@ -52,8 +52,8 @@ git push -u origin main
 
 ### 4. 手动触发首次验收
 进入仓库 **Actions -> Daily Market Summary -> Run workflow**：
-- 首次调试可先取消勾选 `send_email`，验证网页能否正常生成并部署到 GitHub Pages。
-- 网页验收无误后，勾选 `send_email`（若当天是周末可同时勾选 `force_email`）测试邮件排版与收件。
+- 默认仅刷新并部署 GitHub Pages 网页（不发邮件、不提交 `data/`），适合随时手动刷新实时行情。
+- 需要测试发邮件或归档时，勾选 `send_email`（周末可同时勾选 `force_email`）或 `commit_archive`。
 
 ---
 
@@ -63,7 +63,10 @@ git push -u origin main
 - **增删自选股 / 指数**：编辑 `markets.<cn|hk|us|commodities|crypto>.items`。
 - **切换涨跌颜色**：`report.color_scheme` 支持 `cn`（红涨绿跌）或 `us`（绿涨红跌）。
 - **周末邮件开关**：`report.send_email_on_weekend` 默认 `false`（网页依然每日更新，仅邮件跳过周末）。
-- **修改运行时间**：编辑 `.github/workflows/daily_market_report.yml` 中的 `cron`（注意为 **UTC 时间**，默认 `33 23 * * *` 对应北京时间 `07:33`）。
+- **修改运行时间**：编辑 `.github/workflows/daily_market_report.yml` 中的 `cron`（注意为 **UTC 时间**）：
+  - `33 23 * * *`：每天北京时间 `07:33` 每日早报（更新网页 + 提交 `data/` 归档 + 发送邮件）
+  - `*/30 1-8 * * 1-5`：工作日北京时间 `09:00–16:30` 每 30 分钟仅刷新网页（覆盖 A 股、港股）
+  - `*/30 13-21 * * 1-5`：工作日北京时间 `21:00–次日 05:30` 每 30 分钟仅刷新网页（覆盖美股）
 
 ---
 

@@ -205,6 +205,7 @@ def test_collect_market_sections_falls_back_once_when_unconfigured(monkeypatch) 
 
     config = load_config("config.yaml")
     config["report"]["enable_cn_extra"] = False
+    config["report"]["enable_fed_liquidity"] = False
 
     def _fake_yf(items: list[dict], market_key: str) -> list[AssetQuote]:
         return [
@@ -223,13 +224,15 @@ def test_collect_market_sections_falls_back_once_when_unconfigured(monkeypatch) 
 
     with (
         patch("src.main.fetch_yf_quotes", side_effect=_fake_yf) as mock_yf,
+        patch("src.main.fetch_fred_quotes", return_value=([], [])) as mock_fred,
         patch("src.main.fetch_crypto_quotes", return_value=([], [], [])),
     ):
         sections, warnings = collect_market_sections(config, report_date="2026-12-19")
 
-    assert [s.key for s in sections] == ["cn", "hk", "us", "commodities", "crypto"]
-    # cn, hk, us, commodities all fell back cleanly to yfinance
-    assert mock_yf.call_count == 4
+    assert [s.key for s in sections] == ["rates", "fx", "commodities", "indices", "crypto"]
+    # fx, commodities, and indices (fallback) used yfinance; rates used FRED
+    assert mock_yf.call_count == 3
+    mock_fred.assert_called_once()
     # Missing Longbridge credentials should only emit a single shared warning
     lb_warnings = [w for w in warnings if "长桥 OpenAPI" in w]
     assert len(lb_warnings) == 1

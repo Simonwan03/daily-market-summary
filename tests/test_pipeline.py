@@ -155,7 +155,7 @@ def test_full_report_render_and_archive(tmp_path: Path) -> None:
     archive_html = outputs["archive"].read_text(encoding="utf-8")
     dated_html = outputs["latest_dated"].read_text(encoding="utf-8")
 
-    assert "每日全球市场行情汇总" in index_html
+    assert "每日全球宏观行情看板" in index_html
     assert "上证指数" in index_html
     assert "比特币 (BTC)" in index_html
     assert "<svg" in index_html

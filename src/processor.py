@@ -3,7 +3,14 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any
 
-from src.models import AssetQuote, DailyReport, MarketSection
+from src.models import (
+    AssetQuote,
+    CalendarEvent,
+    CotPosition,
+    DailyReport,
+    MarketSection,
+    OptionStructure,
+)
 
 COLOR_PALETTES = {
     "cn": {"up": "#dc2626", "down": "#16a34a", "flat": "#64748b", "up_bg": "#fef2f2", "down_bg": "#f0fdf4"},
@@ -58,6 +65,18 @@ def format_compact(value: float | None, prefix: str = "") -> str:
         if value >= threshold:
             return f"{prefix}{value / threshold:.2f}{suffix}"
     return f"{prefix}{value:.0f}"
+
+
+def format_int(value: int | float | None) -> str:
+    if value is None:
+        return "--"
+    return f"{int(round(value)):,}"
+
+
+def format_signed_int(value: int | float | None) -> str:
+    if value is None:
+        return "--"
+    return f"{int(round(value)):+,}"
 
 
 def build_sparkline_svg(
@@ -132,6 +151,11 @@ def annotate_section_status(section: MarketSection, report_date_str: str) -> Non
         section.status_note = f"7×24 实时（24h 涨跌 · {latest_str}）"
         return
 
+    if section.key == "rates":
+        section.is_closed_today = False
+        section.status_note = f"美联储 FRED · 截至 {latest_str}"
+        return
+
     report_d = _parse_iso_date(report_date_str)
     latest_d = _parse_iso_date(latest_str)
     if report_d and latest_d:
@@ -152,6 +176,7 @@ def _build_sentiment_notes(
     notes: list[dict[str, str]] = []
 
     vix = all_quotes.get("^VIX")
+    vix3m = all_quotes.get("^VIX3M")
     if vix and vix.status == "ok" and vix.price is not None:
         if vix.price < 15:
             regime = "低波动 · 市场平稳"
@@ -161,14 +186,67 @@ def _build_sentiment_notes(
             regime = "波动偏高 · 避险升温"
         notes.append({"label": "美股 VIX 恐慌指数", "value": f"{vix.price:.2f}（{regime}）"})
 
-    tnx = all_quotes.get("^TNX")
+        if vix3m and vix3m.status == "ok" and vix3m.price not in (None, 0.0):
+            ratio = vix.price / vix3m.price
+            if ratio >= 1.0:
+                term_label = "倒挂 · 短期极度恐慌"
+            elif ratio >= 0.9:
+                term_label = "趋平 · 波动升温"
+            else:
+                term_label = "升水 · 结构平稳"
+            notes.append({"label": "VIX / VIX3M 期限结构", "value": f"{ratio:.2f}（{term_label}）"})
+
+    spread = all_quotes.get("T10Y2Y")
+    if spread and spread.status == "ok" and spread.price is not None:
+        if spread.price < 0:
+            curve = "倒挂 · 衰退预警"
+        elif spread.price < 0.5:
+            curve = "曲线偏平"
+        else:
+            curve = "正常陡峭"
+        notes.append({"label": "美债 10Y-2Y 利差", "value": f"{spread.price:+.2f}%（{curve}）"})
+
+    hy = all_quotes.get("BAMLH0A0HYM2")
+    if hy and hy.status == "ok" and hy.price is not None:
+        if hy.price < 3.5:
+            credit = "信用宽松 · 风险低"
+        elif hy.price < 5.0:
+            credit = "信用压力中性"
+        else:
+            credit = "信用收紧 · 警惕违约风险"
+        notes.append({"label": "美国高收益债信用利差", "value": f"{hy.price:.2f}%（{credit}）"})
+
+    real_rate = all_quotes.get("DFII10")
+    if real_rate and real_rate.status == "ok" and real_rate.price is not None:
+        notes.append({"label": "美国 10年期实际利率", "value": f"{real_rate.price:.2f}%"})
+
+    tnx = all_quotes.get("DGS10") or all_quotes.get("^TNX")
     if tnx and tnx.status == "ok" and tnx.price is not None:
+        delta = f"{tnx.change:+.2f}" if tnx.change is not None else format_pct(tnx.change_pct)
         notes.append(
             {
                 "label": "10年期美债收益率",
-                "value": f"{tnx.price:.2f}%（{format_pct(tnx.change_pct)}）",
+                "value": f"{tnx.price:.2f}%（{delta}）",
             }
         )
+
+    gold = all_quotes.get("GC=F")
+    copper = all_quotes.get("HG=F")
+    if (
+        gold and gold.status == "ok" and gold.price is not None
+        and copper and copper.status == "ok" and copper.price not in (None, 0.0)
+    ):
+        gc_ratio = gold.price / copper.price
+        notes.append({"label": "金铜比 (黄金/铜)", "value": f"{gc_ratio:.1f}（避险 vs 经济景气）"})
+
+    silver = all_quotes.get("SI=F")
+    if (
+        gold and gold.status == "ok" and gold.price is not None
+        and silver and silver.status == "ok" and silver.price not in (None, 0.0)
+    ):
+        gs_ratio = gold.price / silver.price
+        gs_hint = "偏高 · 避险占优" if gs_ratio >= 85 else ("偏低 · 工业/风险偏好强" if gs_ratio <= 65 else "中性区间")
+        notes.append({"label": "金银比 (黄金/白银)", "value": f"{gs_ratio:.1f}（{gs_hint}）"})
 
     for sec in sections:
         for metric in sec.extra_metrics:
@@ -183,6 +261,9 @@ def build_daily_report(
     config: dict[str, Any],
     sections: list[MarketSection],
     warnings: list[str],
+    calendar_events: list[CalendarEvent] | None = None,
+    option_structures: list[OptionStructure] | None = None,
+    cot_positions: list[CotPosition] | None = None,
 ) -> DailyReport:
     """Assemble normalized sections into a complete DailyReport with rule-based analytics."""
     report_cfg = config.get("report", {})
@@ -228,5 +309,8 @@ def build_daily_report(
         top_gainers=gainers,
         top_losers=losers,
         sentiment_notes=sentiment_notes,
+        calendar_events=calendar_events or [],
+        option_structures=option_structures or [],
+        cot_positions=cot_positions or [],
         warnings=warnings,
     )

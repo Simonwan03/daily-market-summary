@@ -12,8 +12,10 @@ from src.processor import (
     change_direction,
     format_change,
     format_compact,
+    format_int,
     format_pct,
     format_price,
+    format_signed_int,
     get_palette,
 )
 
@@ -27,6 +29,8 @@ def _create_jinja_env(templates_dir: Path) -> Environment:
     env.filters["fmt_change"] = format_change
     env.filters["fmt_pct"] = format_pct
     env.filters["fmt_compact"] = format_compact
+    env.filters["fmt_int"] = format_int
+    env.filters["fmt_signed_int"] = format_signed_int
     env.filters["direction"] = change_direction
     return env
 

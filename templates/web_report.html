@@ -299,6 +299,108 @@
     .asset-sym { display: block; font-size: 12px; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .err-msg { color: var(--text-muted); font-size: 12px; }
 
+    .event-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .event-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      box-shadow: var(--shadow);
+    }
+    .event-card.urgent {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: color-mix(in srgb, #f59e0b 8%, var(--surface));
+    }
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .event-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .event-card.urgent .event-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #b45309;
+    }
+    [data-theme="dark"] .event-card.urgent .event-badge { color: #fbbf24; }
+    .event-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      padding: 16px 18px;
+    }
+    .opt-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: color-mix(in srgb, var(--surface-subtle) 35%, var(--surface));
+    }
+    .opt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-title { font-size: 15px; font-weight: 700; }
+    .opt-expiry { font-size: 12px; color: var(--text-muted); }
+    .opt-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .opt-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .opt-kv span { color: var(--text-muted); }
+    .ratio-bar {
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--down);
+      display: flex;
+      margin: 10px 0 6px;
+    }
+    .ratio-bar-long { background: var(--up); height: 100%; }
+    .mini-bar {
+      display: inline-flex;
+      width: 66px;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--down);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .mini-bar-fill { background: var(--up); height: 100%; }
+
     .warnings-box {
       margin-top: 20px;
       padding: 12px 16px;
@@ -349,6 +451,12 @@
       {% for sec in report.sections %}
       <a class="nav-pill" href="#market-{{ sec.key }}">{{ sec.icon }} {{ sec.name }}</a>
       {% endfor %}
+      {% if report.option_structures %}
+      <a class="nav-pill" href="#options-section">🎯 美股期权持仓</a>
+      {% endif %}
+      {% if report.cot_positions %}
+      <a class="nav-pill" href="#cot-section">⚖️ CFTC 机构多空</a>
+      {% endif %}
     </nav>
 
     <div class="meta-row">
@@ -356,10 +464,26 @@
       <span>配色规则：{% if report.color_scheme == 'cn' %}红涨绿跌{% else %}绿涨红跌{% endif %} · 数据仅供参考，不构成投资建议</span>
     </div>
 
+    {% if report.calendar_events %}
+    <section class="event-strip" aria-label="重要宏观与交割日倒计时">
+      {% for ev in report.calendar_events %}
+      <div class="event-card {% if ev.is_urgent %}urgent{% endif %}">
+        <div class="event-top">
+          <span>{{ ev.title }}</span>
+          <span class="event-badge">
+            {% if ev.days_until == 0 %}今天{% elif ev.days_until == 1 %}明天{% else %}{{ ev.days_until }} 天后{% endif %}
+          </span>
+        </div>
+        <div class="event-sub">{{ ev.event_date }}{% if ev.note %} · {{ ev.note }}{% endif %}</div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
     {% if report.highlights %}
     <section class="kpi-grid" aria-label="核心市场风向标">
       {% for q in report.highlights %}
-      {% set dir = q.change_pct | direction %}
+      {% set dir = (q.change_pct if q.change_pct is not none else q.change) | direction %}
       <div class="kpi-card">
         <div class="kpi-head">
           <span class="kpi-name">{{ q.name }}</span>
@@ -367,7 +491,7 @@
         </div>
         <div class="kpi-price">{{ q.price | fmt_price(q.unit) }}</div>
         <div class="kpi-foot">
-          <span class="pill-{{ dir }}">{{ q.change_pct | fmt_pct }}</span>
+          <span class="pill-{{ dir }}">{% if q.change_pct is not none %}{{ q.change_pct | fmt_pct }}{% elif q.change is not none %}{{ q.change | fmt_change(q.unit) }}{% else %}--{% endif %}</span>
           {% if q.sparkline_svg %}
           <span>{{ q.sparkline_svg | safe }}</span>
           {% else %}
@@ -409,7 +533,7 @@
       </div>
 
       <div class="panel">
-        <h3>情绪与市场宽度</h3>
+        <h3>宏观信号与风险情绪</h3>
         <ul class="rank-list">
           {% for note in report.sentiment_notes %}
           <li class="rank-item">
@@ -452,7 +576,7 @@
           </thead>
           <tbody>
             {% for q in sec.quotes %}
-            {% set dir = q.change_pct | direction %}
+            {% set dir = (q.change_pct if q.change_pct is not none else q.change) | direction %}
             <tr>
               <td>
                 <span class="asset-name">{{ q.name }}</span>
@@ -474,6 +598,122 @@
       </div>
     </section>
     {% endfor %}
+
+    {% if report.option_structures %}
+    <section class="section-card" id="options-section">
+      <div class="section-header">
+        <h2 class="section-title">🎯 美股核心 ETF 期权持仓结构</h2>
+        <span class="status-tag">SPY / QQQ 月度交割日 OI · Max Pain · Call/Put Wall</span>
+      </div>
+      <div class="options-grid">
+        {% for opt in report.option_structures %}
+        <div class="opt-card">
+          <div class="opt-head">
+            <span class="opt-title">{{ opt.name }}</span>
+            <span class="opt-expiry">{% if opt.expiry %}到期日 {{ opt.expiry }}{% else %}--{% endif %}</span>
+          </div>
+          {% if opt.status == 'ok' %}
+          {% set total_oi = opt.call_oi + opt.put_oi %}
+          {% set call_pct = (opt.call_oi / total_oi * 100) if total_oi > 0 else 50 %}
+          <div class="ratio-bar" title="Call OI {{ call_pct | round(1) }}% vs Put OI {{ (100 - call_pct) | round(1) }}%">
+            <div class="ratio-bar-long" style="width: {{ call_pct | round(1) }}%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+            <span>Call OI: <strong style="color:var(--text);">{{ opt.call_oi | fmt_int }}</strong>（{{ call_pct | round(1) }}%）</span>
+            <span>Put OI: <strong style="color:var(--text);">{{ opt.put_oi | fmt_int }}</strong>（{{ (100 - call_pct) | round(1) }}%）</span>
+          </div>
+          <div class="opt-metrics">
+            <div class="opt-kv">
+              <span>标的现价</span>
+              <strong>{{ opt.underlying_price | fmt_price('$') }}</strong>
+            </div>
+            <div class="opt-kv">
+              <span>Max Pain 最大痛点</span>
+              <strong>
+                {{ opt.max_pain | fmt_price('$') }}
+                {% if opt.max_pain_diff_pct is not none %}
+                <small style="color:var(--text-muted);">({{ opt.max_pain_diff_pct | fmt_pct }})</small>
+                {% endif %}
+              </strong>
+            </div>
+            <div class="opt-kv">
+              <span>Put / Call 持仓比</span>
+              <strong>{% if opt.put_call_oi_ratio is not none %}{{ "%.2f"|format(opt.put_call_oi_ratio) }}{% else %}--{% endif %}</strong>
+            </div>
+            <div class="opt-kv">
+              <span>Put / Call 成交比</span>
+              <strong>{% if opt.put_call_vol_ratio is not none %}{{ "%.2f"|format(opt.put_call_vol_ratio) }}{% else %}--{% endif %}</strong>
+            </div>
+            <div class="opt-kv">
+              <span>Call Wall（上方阻力）</span>
+              <strong>{{ opt.call_wall | fmt_price('$') }}</strong>
+            </div>
+            <div class="opt-kv">
+              <span>Put Wall（下方支撑）</span>
+              <strong>{{ opt.put_wall | fmt_price('$') }}</strong>
+            </div>
+          </div>
+          {% else %}
+          <div class="err-msg">期权链数据暂不可用（{{ opt.error or '获取失败' }}）</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if report.cot_positions %}
+    <section class="section-card" id="cot-section">
+      <div class="section-header">
+        <h2 class="section-title">⚖️ CFTC COT 机构期货多空持仓（周报）</h2>
+        <span class="status-tag">
+          {% set cot_dates = report.cot_positions | selectattr('report_date') | map(attribute='report_date') | list %}
+          非商业投机基金{% if cot_dates %} · 截至 {{ cot_dates | max }}{% endif %}
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>期货合约</th>
+              <th>投机多头</th>
+              <th>投机空头</th>
+              <th>净多头 / 净空头</th>
+              <th>周变动</th>
+              <th>多头占比</th>
+              <th>总持仓 (OI)</th>
+              <th>情绪倾向</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in report.cot_positions %}
+            <tr>
+              <td>
+                <span class="asset-name">{{ c.name }}</span>
+                <span class="asset-sym">CFTC {{ c.code }}</span>
+              </td>
+              {% if c.status == 'ok' %}
+              <td>{{ c.long_positions | fmt_int }}</td>
+              <td>{{ c.short_positions | fmt_int }}</td>
+              <td class="text-{{ c.net_positions | direction }}"><strong>{{ c.net_positions | fmt_signed_int }}</strong></td>
+              <td class="text-{{ c.net_change | direction }}">{{ c.net_change | fmt_signed_int }}</td>
+              <td>
+                {% if c.long_pct is not none %}
+                <span class="mini-bar"><span class="mini-bar-fill" style="width: {{ c.long_pct | round(1) }}%;"></span></span>{{ "%.1f"|format(c.long_pct) }}%
+                {% else %}--{% endif %}
+              </td>
+              <td>{{ c.open_interest | fmt_int }}</td>
+              <td><span class="pill-{{ c.net_positions | direction }}">{{ c.bias or '--' }}</span></td>
+              {% else %}
+              <td colspan="7" class="err-msg">持仓数据暂不可用（{{ c.error or '获取失败' }}）</td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
 
     {% if report.warnings %}
     <div class="warnings-box">

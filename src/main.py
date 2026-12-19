@@ -9,9 +9,13 @@ from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from src.config import load_config, load_smtp_config
+from src.fetchers.calendar_events import build_macro_calendar_events
 from src.fetchers.cn_extra_fetcher import fetch_cn_extra_metrics
+from src.fetchers.cot_fetcher import fetch_cot_positions
 from src.fetchers.crypto_fetcher import fetch_crypto_quotes
+from src.fetchers.fred_fetcher import fetch_fed_net_liquidity, fetch_fred_quotes
 from src.fetchers.longbridge_fetcher import create_longbridge_context, fetch_longbridge_quotes
+from src.fetchers.options_fetcher import fetch_option_structures
 from src.fetchers.yf_fetcher import fetch_yf_quotes
 from src.models import MarketSection
 from src.notifier_email import send_email_report
@@ -41,7 +45,8 @@ def collect_market_sections(
     markets_cfg: dict[str, dict[str, Any]] = config.get("markets", {})
     report_cfg = config.get("report", {})
     tz_name = report_cfg.get("timezone", "Asia/Shanghai")
-    enable_cn_extra = bool(report_cfg.get("enable_cn_extra", True))
+    enable_cn_extra = bool(report_cfg.get("enable_cn_extra", False))
+    enable_fed_liquidity = bool(report_cfg.get("enable_fed_liquidity", True))
     lb_extended = bool(report_cfg.get("longbridge_include_extended_hours", True))
 
     sections: list[MarketSection] = []
@@ -72,6 +77,17 @@ def collect_market_sections(
                 today_str=report_date,
             )
             warnings.extend(crypto_warnings)
+        elif source == "fred":
+            quotes, fred_warnings = fetch_fred_quotes(
+                items=items,
+                market_key=market_key,
+            )
+            warnings.extend(fred_warnings)
+            if market_key == "rates" and enable_fed_liquidity:
+                liq_metrics, liq_warn = fetch_fed_net_liquidity()
+                extra_metrics.extend(liq_metrics)
+                if liq_warn:
+                    warnings.append(liq_warn)
         elif source == "longbridge":
             if lb_initialized and lb_ctx is None:
                 quotes = fetch_yf_quotes(items=items, market_key=market_key)
@@ -85,7 +101,7 @@ def collect_market_sections(
                     fallback_to_yf=True,
                 )
                 warnings.extend(lb_warnings)
-            if market_key == "cn" and enable_cn_extra:
+            if market_key in ("cn", "indices") and enable_cn_extra:
                 cn_metrics, cn_warn = fetch_cn_extra_metrics(timeout_seconds=20)
                 extra_metrics.extend(cn_metrics)
                 if cn_warn:
@@ -148,12 +164,36 @@ def main(argv: list[str] | None = None) -> int:
     generated_at = now.strftime("%Y-%m-%d %H:%M")
 
     sections, warnings = collect_market_sections(config, report_date)
+
+    calendar_events = (
+        build_macro_calendar_events(report_date)
+        if bool(report_cfg.get("enable_calendar_events", True))
+        else []
+    )
+
+    options_cfg = config.get("options_watch", [])
+    option_structures = []
+    if options_cfg:
+        logger.info("Fetching US option structures (%d symbols)...", len(options_cfg))
+        option_structures, opt_warnings = fetch_option_structures(options_cfg, report_date)
+        warnings.extend(opt_warnings)
+
+    cot_cfg = config.get("cot_watch", [])
+    cot_positions = []
+    if cot_cfg:
+        logger.info("Fetching CFTC COT positioning (%d contracts)...", len(cot_cfg))
+        cot_positions, cot_warnings = fetch_cot_positions(cot_cfg)
+        warnings.extend(cot_warnings)
+
     report = build_daily_report(
         report_date=report_date,
         generated_at=generated_at,
         config=config,
         sections=sections,
         warnings=warnings,
+        calendar_events=calendar_events,
+        option_structures=option_structures,
+        cot_positions=cot_positions,
     )
 
     data_dir = Path(args.data_dir)

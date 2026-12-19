@@ -2,16 +2,24 @@ name: Daily Market Summary
 
 on:
   schedule:
-    # 每天北京时间 07:33 (UTC 23:33)，错开整点减少调度延迟
+    # 1) 每日早报（每天北京时间 07:33 / UTC 23:33）：更新网页 + 归档 data/ + 发送邮件
     - cron: "33 23 * * *"
+    # 2) 亚太盘中实时刷新（工作日北京时间 09:00-16:30 / UTC 01:00-08:30，每30分钟）：仅刷新网页
+    - cron: "*/30 1-8 * * 1-5"
+    # 3) 美股盘中实时刷新（工作日北京时间 21:00-次日05:30 / UTC 13:00-21:30，每30分钟）：仅刷新网页
+    - cron: "*/30 13-21 * * 1-5"
   workflow_dispatch:
     inputs:
       send_email:
-        description: "是否发送邮件（调试网页时可关闭）"
+        description: "是否发送邮件（默认关闭，仅手动刷新网页）"
         type: boolean
-        default: true
+        default: false
       force_email:
         description: "周末也强制发送邮件"
+        type: boolean
+        default: false
+      commit_archive:
+        description: "是否将本次数据归档提交到 data/（默认关闭）"
         type: boolean
         default: false
 
@@ -30,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -55,16 +65,30 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           SITE_URL: ${{ secrets.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
         run: |
+          IS_DAILY_DIGEST="false"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "33 23 * * *" ]; then
+            IS_DAILY_DIGEST="true"
+          fi
+
           ARGS=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "false" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.send_email }}" != "true" ]; then
+              ARGS="$ARGS --skip-email"
+            fi
+            if [ "${{ inputs.force_email }}" = "true" ]; then
+              ARGS="$ARGS --force-email"
+            fi
+          elif [ "$IS_DAILY_DIGEST" != "true" ]; then
+            # 盘中每 30 分钟实时刷新：只更新网页，不发送邮件
             ARGS="$ARGS --skip-email"
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_email }}" = "true" ]; then
-            ARGS="$ARGS --force-email"
-          fi
+
           python -m src.main $ARGS
 
       - name: Commit archived market data
+        if: >-
+          (github.event_name == 'schedule' && github.event.schedule == '33 23 * * *') ||
+          (github.event_name == 'workflow_dispatch' && inputs.commit_archive == true)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -73,7 +97,8 @@ jobs:
             echo "No changes in data/ to commit."
           else
             git commit -m "chore: update daily market data $(date -u +'%Y-%m-%d') [skip ci]"
-            git push
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
           fi
 
       - name: Setup GitHub Pages
