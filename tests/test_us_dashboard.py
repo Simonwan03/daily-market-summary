@@ -69,6 +69,9 @@ def test_new_and_legacy_pages(tmp_path):
         html = path.read_text()
         assert "美股收盘 · 2026-01-05" in html and "2.50×" in html
         assert 'data-map-setting="period"' in html
+        assert html.count('<option value="1D" selected>') == 2
+        assert "页面不会自动刷新" in html
+        assert "setInterval(" not in html and "fetch(" not in html
     assert 'id="us-close"' not in (tmp_path / "site/reports/2026-01-04.html").read_text()
 
 

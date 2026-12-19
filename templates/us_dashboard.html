@@ -4,7 +4,7 @@
 {% macro overview(us) %}
 <section class="section-card us" id="us-close">
   <header class="section-header"><h2 class="section-title">美股收盘 · {{ us.day }}</h2>
-    <small>纽约交易日 · yfinance 日线 · 与下方最新报价分开计算</small></header>
+    <small>纽约交易日 · yfinance 日线 · 广度、行业、风格及异动均截至该日收盘</small></header>
   <div class="us-grid">
   {% for q in us.core %}
     <div><small>{{ {'^TNX':'US10Y', '^VIX':'VIX'}.get(q.symbol, q.symbol) }}</small>
