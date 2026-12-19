@@ -14,6 +14,7 @@ from src.fetchers.cn_extra_fetcher import fetch_cn_extra_metrics
 from src.fetchers.cot_fetcher import fetch_cot_positions
 from src.fetchers.crypto_fetcher import fetch_crypto_quotes
 from src.fetchers.fred_fetcher import fetch_fed_net_liquidity, fetch_fred_quotes
+from src.fetchers.heatmap_fetcher import fetch_heatmaps
 from src.fetchers.longbridge_fetcher import create_longbridge_context, fetch_longbridge_quotes
 from src.fetchers.options_fetcher import fetch_option_structures
 from src.fetchers.yf_fetcher import fetch_yf_quotes
@@ -41,6 +42,8 @@ def _get_now(tz_name: str) -> datetime:
 def collect_market_sections(
     config: dict[str, Any],
     report_date: str,
+    lb_ctx: Any | None = None,
+    lb_preinitialized: bool = False,
 ) -> tuple[list[MarketSection], list[str]]:
     markets_cfg: dict[str, dict[str, Any]] = config.get("markets", {})
     report_cfg = config.get("report", {})
@@ -53,9 +56,8 @@ def collect_market_sections(
     warnings: list[str] = []
 
     # Share one Longbridge QuoteContext across all markets that use Longbridge
-    lb_ctx: Any | None = None
-    lb_initialized = False
-    if any(mcfg.get("source") == "longbridge" for mcfg in markets_cfg.values()):
+    lb_initialized = lb_preinitialized
+    if not lb_initialized and any(mcfg.get("source") == "longbridge" for mcfg in markets_cfg.values()):
         lb_ctx, lb_init_warn = create_longbridge_context()
         lb_initialized = True
         if lb_init_warn:
@@ -163,7 +165,35 @@ def main(argv: list[str] | None = None) -> int:
     report_date = now.strftime("%Y-%m-%d")
     generated_at = now.strftime("%Y-%m-%d %H:%M")
 
-    sections, warnings = collect_market_sections(config, report_date)
+    lb_extended = bool(report_cfg.get("longbridge_include_extended_hours", True))
+    heatmap_keys = config.get("heatmaps", [])
+    needs_lb = bool(heatmap_keys) or any(
+        mcfg.get("source") == "longbridge" for mcfg in config.get("markets", {}).values()
+    )
+    shared_lb_ctx: Any | None = None
+    init_warnings: list[str] = []
+    if needs_lb:
+        shared_lb_ctx, lb_init_warn = create_longbridge_context()
+        if lb_init_warn:
+            init_warnings.append(lb_init_warn)
+
+    sections, warnings = collect_market_sections(
+        config,
+        report_date,
+        lb_ctx=shared_lb_ctx,
+        lb_preinitialized=needs_lb,
+    )
+    warnings = init_warnings + warnings
+
+    heatmaps = []
+    if heatmap_keys:
+        logger.info("Fetching market heatmaps (%s)...", ", ".join(heatmap_keys))
+        heatmaps, hm_warnings = fetch_heatmaps(
+            preset_keys=heatmap_keys,
+            lb_ctx=shared_lb_ctx,
+            include_extended_hours=lb_extended,
+        )
+        warnings.extend(hm_warnings)
 
     calendar_events = (
         build_macro_calendar_events(report_date)
@@ -194,6 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         calendar_events=calendar_events,
         option_structures=option_structures,
         cot_positions=cot_positions,
+        heatmaps=heatmaps,
     )
 
     data_dir = Path(args.data_dir)

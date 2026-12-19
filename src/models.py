@@ -151,6 +151,59 @@ class CotPosition:
 
 
 @dataclass
+class HeatmapTile:
+    """Single constituent tile in an index heatmap (SPY / QQQ)."""
+
+    symbol: str
+    name: str
+    sector: str
+    weight: float
+    price: float | None = None
+    change_pct: float | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HeatmapTile:
+        valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
+        return cls(**{k: v for k, v in data.items() if k in valid_fields})
+
+
+@dataclass
+class HeatmapDataset:
+    """Index constituent treemap dataset (e.g., SPY, QQQ)."""
+
+    key: str
+    title: str
+    up_count: int = 0
+    down_count: int = 0
+    flat_count: int = 0
+    tiles: list[HeatmapTile] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "title": self.title,
+            "up_count": self.up_count,
+            "down_count": self.down_count,
+            "flat_count": self.flat_count,
+            "tiles": [t.to_dict() for t in self.tiles],
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HeatmapDataset:
+        return cls(
+            key=data["key"],
+            title=data.get("title", data["key"]),
+            up_count=int(data.get("up_count", 0)),
+            down_count=int(data.get("down_count", 0)),
+            flat_count=int(data.get("flat_count", 0)),
+            tiles=[HeatmapTile.from_dict(t) for t in data.get("tiles", [])],
+        )
+
+
+@dataclass
 class DailyReport:
     """Complete daily market report ready for JSON persistence and rendering."""
 
@@ -167,6 +220,7 @@ class DailyReport:
     calendar_events: list[CalendarEvent] = field(default_factory=list)
     option_structures: list[OptionStructure] = field(default_factory=list)
     cot_positions: list[CotPosition] = field(default_factory=list)
+    heatmaps: list[HeatmapDataset] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -184,6 +238,7 @@ class DailyReport:
             "calendar_events": [e.to_dict() for e in self.calendar_events],
             "option_structures": [o.to_dict() for o in self.option_structures],
             "cot_positions": [c.to_dict() for c in self.cot_positions],
+            "heatmaps": [h.to_dict() for h in self.heatmaps],
             "warnings": self.warnings,
         }
 
@@ -203,5 +258,6 @@ class DailyReport:
             calendar_events=[CalendarEvent.from_dict(e) for e in data.get("calendar_events", [])],
             option_structures=[OptionStructure.from_dict(o) for o in data.get("option_structures", [])],
             cot_positions=[CotPosition.from_dict(c) for c in data.get("cot_positions", [])],
+            heatmaps=[HeatmapDataset.from_dict(h) for h in data.get("heatmaps", [])],
             warnings=data.get("warnings", []),
         )

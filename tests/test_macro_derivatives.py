@@ -251,3 +251,80 @@ def test_full_macro_report_with_derivatives_render_and_roundtrip(tmp_path: Path)
     assert "近期交割日与宏观日历" in email_html
     assert "美股核心 ETF 期权持仓结构" in email_html
     assert "CFTC COT 机构期货多空持仓" in email_html
+
+
+def test_heatmap_fetcher_and_template_rendering(tmp_path: Path) -> None:
+    from datetime import datetime, timezone
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from src.fetchers.heatmap_fetcher import fetch_heatmaps
+
+    class _FakeLbCtx:
+        def __init__(self) -> None:
+            self.calls: list[list[str]] = []
+
+        def quote(self, symbols: list[str]) -> list[SimpleNamespace]:
+            self.calls.append(list(symbols))
+            ts = datetime(2026, 12, 18, 21, 0, tzinfo=timezone.utc)
+            out = []
+            for idx, sym in enumerate(symbols):
+                # Alternate up and down moves
+                prev = Decimal("100.00")
+                last = Decimal("102.50") if idx % 2 == 0 else Decimal("98.50")
+                out.append(
+                    SimpleNamespace(
+                        symbol=sym,
+                        last_done=last,
+                        prev_close=prev,
+                        volume=1000000,
+                        timestamp=ts,
+                    )
+                )
+            return out
+
+    fake_ctx = _FakeLbCtx()
+    heatmaps, warnings = fetch_heatmaps(preset_keys=["SPY", "QQQ"], lb_ctx=fake_ctx)
+
+    assert warnings == []
+    # Deduplicated single batch quote call across both SPY and QQQ
+    assert len(fake_ctx.calls) == 1
+    assert [h.key for h in heatmaps] == ["SPY", "QQQ"]
+    assert heatmaps[0].up_count + heatmaps[0].down_count == len(heatmaps[0].tiles)
+    assert heatmaps[1].up_count + heatmaps[1].down_count == len(heatmaps[1].tiles)
+    assert any(t.symbol == "AAPL" and t.change_pct == 2.5 for t in heatmaps[0].tiles)
+    assert any(t.symbol == "BRK.B" for t in heatmaps[0].tiles)
+
+    # Full report JSON roundtrip + HTML render with heatmaps
+    config = load_config(ROOT_DIR / "config.yaml")
+    report = build_daily_report(
+        report_date="2026-12-19",
+        generated_at="2026-12-19 17:55",
+        config=config,
+        sections=[],
+        warnings=[],
+        heatmaps=heatmaps,
+    )
+    restored = DailyReport.from_dict(report.to_dict())
+    assert len(restored.heatmaps) == 2
+
+    outputs = build_static_site(
+        latest_report=restored,
+        data_dir=tmp_path / "data",
+        templates_dir=ROOT_DIR / "templates",
+        dist_dir=tmp_path / "dist",
+    )
+    web_html = outputs["index"].read_text(encoding="utf-8")
+    assert "美股权重涨跌热力图" in web_html
+    assert "全屏放大" in web_html
+    assert "按板块分组" in web_html
+    assert '"symbol": "AAPL"' in web_html
+    assert "涨幅前列（Top 3）" not in web_html
+
+    email_html = render_email_html(
+        restored,
+        templates_dir=ROOT_DIR / "templates",
+        site_url="https://example.github.io/daily-market-summary",
+    )
+    assert "美股权重股热力图宽度" in email_html
+    assert "查看可放大热力图" in email_html

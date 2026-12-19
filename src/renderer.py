@@ -116,6 +116,11 @@ def render_email_html(
     )
 
 
+def _serialize_heatmaps(report: DailyReport) -> str:
+    raw = json.dumps([h.to_dict() for h in report.heatmaps], ensure_ascii=False)
+    return raw.replace("</", "<\\/")
+
+
 def build_static_site(
     latest_report: DailyReport,
     data_dir: Path,
@@ -152,6 +157,7 @@ def build_static_site(
         all_dates=all_dates,
         is_latest=True,
         base_path="",
+        heatmaps_json=_serialize_heatmaps(latest_report),
     )
     index_path = dist_dir / "index.html"
     index_path.write_text(index_html, encoding="utf-8")
@@ -165,6 +171,7 @@ def build_static_site(
             all_dates=all_dates,
             is_latest=(rep.report_date == latest_report.report_date),
             base_path="../",
+            heatmaps_json=_serialize_heatmaps(rep),
         )
         (reports_out_dir / f"{rep.report_date}.html").write_text(page_html, encoding="utf-8")
 

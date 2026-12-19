@@ -401,6 +401,296 @@
     }
     .mini-bar-fill { background: var(--up); height: 100%; }
 
+    .signals-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .signals-panel h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Interactive SPY / QQQ Squarified Treemap Heatmap */
+    .heatmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .hm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hm-left, .hm-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hm-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 4px 0 0;
+    }
+    .hm-seg {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .hm-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hm-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .hm-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .hm-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .hm-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .hm-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .hm-btn.primary:hover { opacity: 0.92; color: #ffffff; }
+    .hm-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hm-body {
+      padding: 10px;
+      background: #0f172a;
+    }
+    .hm-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .hm-dual { grid-template-columns: 1fr; }
+    }
+    .hm-viewport {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      overflow: hidden;
+      background: #0f172a;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+    .hm-viewport.dragging { cursor: grabbing; }
+    .hm-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    .hm-pane-label {
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 4px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hm-tile {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgba(15, 23, 42, 0.85);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+      padding: 2px;
+      line-height: 1.15;
+      transition: filter 0.12s ease;
+    }
+    .hm-tile:hover {
+      filter: brightness(1.14);
+      z-index: 4;
+      outline: 1.5px solid #ffffff;
+    }
+    .hm-tile-sym {
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+      white-space: nowrap;
+    }
+    .hm-tile-chg {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .hm-sector-box {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .hm-sector-head {
+      height: 20px;
+      line-height: 20px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.92);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hm-sector-head:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .hm-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .hm-scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .hm-swatch {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    /* Fullscreen Zoom Modal */
+    .hm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .hm-modal.open { display: flex; }
+    .hm-modal-inner {
+      width: 96vw;
+      height: 92vh;
+      max-width: 1600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .hm-modal-body {
+      flex: 1;
+      padding: 10px;
+      background: #0f172a;
+      display: flex;
+      min-height: 0;
+    }
+    .hm-modal-body .hm-viewport {
+      height: 100%;
+    }
+    .hm-tooltip {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      display: none;
+      min-width: 175px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+    .hm-tt-head { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .hm-tt-row { display: flex; justify-content: space-between; gap: 14px; color: #cbd5e1; margin-top: 2px; }
+    .hm-tt-row strong { color: #ffffff; }
+
     .warnings-box {
       margin-top: 20px;
       padding: 12px 16px;
@@ -448,6 +738,9 @@
 
   <main class="container">
     <nav class="nav-pills" aria-label="市场快速导航">
+      {% if report.heatmaps %}
+      <a class="nav-pill" href="#heatmap-section">🗺️ SPY / QQQ 热力图</a>
+      {% endif %}
       {% for sec in report.sections %}
       <a class="nav-pill" href="#market-{{ sec.key }}">{{ sec.icon }} {{ sec.name }}</a>
       {% endfor %}
@@ -503,49 +796,89 @@
     </section>
     {% endif %}
 
-    <section class="overview-grid" aria-label="今日速览">
-      <div class="panel">
-        <h3>涨幅前列（Top 3）</h3>
-        <ul class="rank-list">
-          {% for q in report.top_gainers %}
-          <li class="rank-item">
-            <span><strong>{{ q.name }}</strong><span class="rank-sub">{{ q.symbol }}</span></span>
-            <span class="text-{{ q.change_pct | direction }}">{{ q.change_pct | fmt_pct }}</span>
-          </li>
-          {% else %}
-          <li class="rank-item"><span class="rank-sub">暂无上涨标的</span></li>
-          {% endfor %}
-        </ul>
+    {% if report.heatmaps %}
+    <section class="heatmap-card" id="heatmap-section" aria-label="SPY 与 QQQ 权重涨跌热力图">
+      <div class="hm-toolbar">
+        <div class="hm-left">
+          <h2 class="hm-title">🗺️ 美股权重涨跌热力图</h2>
+          <div class="hm-seg" role="tablist" aria-label="切换热力图指数">
+            <button type="button" class="hm-tab active" data-hm-mode="SPY">SPY（标普500）</button>
+            <button type="button" class="hm-tab" data-hm-mode="QQQ">QQQ（纳指100）</button>
+            <button type="button" class="hm-tab" data-hm-mode="BOTH">并排对比</button>
+          </div>
+        </div>
+        <div class="hm-right">
+          <label class="hm-check">
+            <input type="checkbox" id="hm-sector-toggle" />
+            <span>按板块分组</span>
+          </label>
+          <button type="button" class="hm-btn" id="hm-color-toggle">绿涨红跌</button>
+          <button type="button" class="hm-btn" id="hm-zoom-in" title="放大">＋</button>
+          <button type="button" class="hm-btn" id="hm-zoom-out" title="缩小">－</button>
+          <button type="button" class="hm-btn" id="hm-zoom-reset" title="重置缩放">重置</button>
+          <button type="button" class="hm-btn primary" id="hm-fullscreen-btn">🔍 全屏放大</button>
+        </div>
       </div>
 
-      <div class="panel">
-        <h3>跌幅前列（Top 3）</h3>
-        <ul class="rank-list">
-          {% for q in report.top_losers %}
-          <li class="rank-item">
-            <span><strong>{{ q.name }}</strong><span class="rank-sub">{{ q.symbol }}</span></span>
-            <span class="text-{{ q.change_pct | direction }}">{{ q.change_pct | fmt_pct }}</span>
-          </li>
-          {% else %}
-          <li class="rank-item"><span class="rank-sub">暂无下跌标的</span></li>
-          {% endfor %}
-        </ul>
+      <div class="hm-subbar">
+        <span id="hm-breadth-text">加载热力图数据中…</span>
+        <span id="hm-drill-wrap" style="display:none;">
+          当前下钻板块：<strong id="hm-drill-name" style="color:var(--text);"></strong>
+          <button type="button" class="hm-btn" id="hm-drill-back" style="margin-left:6px;padding:2px 8px;">← 返回全部</button>
+        </span>
+        <span id="hm-hint-text">支持滚轮缩放、鼠标拖拽平移；勾选「按板块分组」后点击板块标题可下钻放大</span>
       </div>
 
-      <div class="panel">
-        <h3>宏观信号与风险情绪</h3>
-        <ul class="rank-list">
-          {% for note in report.sentiment_notes %}
-          <li class="rank-item">
-            <span style="color: var(--text-muted);">{{ note.label }}</span>
-            <strong>{{ note.value }}</strong>
-          </li>
-          {% else %}
-          <li class="rank-item"><span class="rank-sub">暂无附加指标</span></li>
-          {% endfor %}
-        </ul>
+      <div class="hm-body" id="hm-inline-body"></div>
+
+      <div class="hm-legend">
+        <span>按指数权重面积排列 · 数据来源：长桥实时 / yfinance</span>
+        <div class="hm-scale" id="hm-legend-scale"></div>
       </div>
     </section>
+
+    <div class="hm-modal" id="hm-modal" aria-hidden="true">
+      <div class="hm-modal-inner">
+        <div class="hm-toolbar">
+          <div class="hm-left">
+            <h2 class="hm-title" id="hm-modal-title">🗺️ SPY / QQQ 全屏热力图</h2>
+            <div class="hm-seg">
+              <button type="button" class="hm-tab active" data-hm-modal-mode="SPY">SPY</button>
+              <button type="button" class="hm-tab" data-hm-modal-mode="QQQ">QQQ</button>
+              <button type="button" class="hm-tab" data-hm-modal-mode="BOTH">并排</button>
+            </div>
+          </div>
+          <div class="hm-right">
+            <label class="hm-check">
+              <input type="checkbox" id="hm-modal-sector" />
+              <span>按板块分组</span>
+            </label>
+            <button type="button" class="hm-btn" id="hm-modal-zin">＋</button>
+            <button type="button" class="hm-btn" id="hm-modal-zout">－</button>
+            <button type="button" class="hm-btn" id="hm-modal-zreset">100%</button>
+            <button type="button" class="hm-btn primary" id="hm-modal-close">✕ 关闭（ESC）</button>
+          </div>
+        </div>
+        <div class="hm-modal-body" id="hm-modal-body"></div>
+      </div>
+    </div>
+
+    <div class="hm-tooltip" id="hm-tooltip"></div>
+    {% endif %}
+
+    {% if report.sentiment_notes %}
+    <section class="signals-panel" aria-label="宏观信号与风险情绪">
+      <h3>宏观信号与风险情绪</h3>
+      <ul class="signals-grid">
+        {% for note in report.sentiment_notes %}
+        <li class="rank-item">
+          <span style="color: var(--text-muted);">{{ note.label }}</span>
+          <strong>{{ note.value }}</strong>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
     {% for sec in report.sections %}
     <section class="section-card" id="market-{{ sec.key }}">
@@ -754,5 +1087,514 @@
       });
     })();
   </script>
+
+  {% if report.heatmaps %}
+  <script>
+    (function () {
+      const HEATMAPS = {{ heatmaps_json | safe }};
+      if (!Array.isArray(HEATMAPS) || HEATMAPS.length === 0) return;
+
+      const byKey = {};
+      HEATMAPS.forEach((d) => { byKey[d.key] = d; });
+
+      const state = {
+        mode: byKey.SPY ? "SPY" : HEATMAPS[0].key,
+        bySector: false,
+        colorMode: "us", // "us" (绿涨红跌, Finviz风格) | "cn" (红涨绿跌)
+        drillSector: null,
+        modalOpen: false,
+        zoom: { scale: 1, tx: 0, ty: 0 },
+      };
+
+      const PALETTES = {
+        us: [
+          { min: 3.0, bg: "#05603a", label: "+3%+" },
+          { min: 1.5, bg: "#0d8a4e", label: "+1.5%" },
+          { min: 0.25, bg: "#2eb872", label: "+0.3%" },
+          { min: -0.25, bg: "#475569", label: "0%" },
+          { min: -1.5, bg: "#e06c75", label: "-0.3%" },
+          { min: -3.0, bg: "#c93b44", label: "-1.5%" },
+          { min: -999, bg: "#8f1d24", label: "-3%-" },
+        ],
+        cn: [
+          { min: 3.0, bg: "#991b1b", label: "+3%+" },
+          { min: 1.5, bg: "#dc2626", label: "+1.5%" },
+          { min: 0.25, bg: "#ef5350", label: "+0.3%" },
+          { min: -0.25, bg: "#475569", label: "0%" },
+          { min: -1.5, bg: "#34a853", label: "-0.3%" },
+          { min: -3.0, bg: "#15803d", label: "-1.5%" },
+          { min: -999, bg: "#14532d", label: "-3%-" },
+        ],
+      };
+
+      function tileColor(chg) {
+        if (chg === null || chg === undefined || Number.isNaN(chg)) return "#334155";
+        const stops = PALETTES[state.colorMode];
+        for (const s of stops) {
+          if (chg >= s.min) return s.bg;
+        }
+        return stops[stops.length - 1].bg;
+      }
+
+      // Bruls-Huizing-van Wijk Squarified Treemap layout
+      function squarify(items, x, y, w, h) {
+        if (!items.length || w <= 0 || h <= 0) return [];
+        const sorted = items
+          .filter((it) => (it.value || 0) > 0)
+          .slice()
+          .sort((a, b) => b.value - a.value);
+        const total = sorted.reduce((acc, it) => acc + it.value, 0);
+        if (total <= 0) return [];
+
+        const areaFactor = (w * h) / total;
+        const scaled = sorted.map((it) => ({ ...it, _area: it.value * areaFactor }));
+        const out = [];
+
+        function worstRatio(row, sideLen) {
+          const sum = row.reduce((a, b) => a + b._area, 0);
+          if (sum <= 0 || sideLen <= 0) return Infinity;
+          let maxA = 0, minA = Infinity;
+          for (const r of row) {
+            if (r._area > maxA) maxA = r._area;
+            if (r._area < minA) minA = r._area;
+          }
+          const s2 = sideLen * sideLen;
+          const sum2 = sum * sum;
+          return Math.max((s2 * maxA) / sum2, sum2 / (s2 * minA));
+        }
+
+        let rx = x, ry = y, rw = w, rh = h;
+        let idx = 0;
+        while (idx < scaled.length && rw > 0 && rh > 0) {
+          const horizontal = rw >= rh;
+          const side = horizontal ? rh : rw;
+          const row = [scaled[idx++]];
+          while (idx < scaled.length) {
+            const next = scaled[idx];
+            if (worstRatio(row.concat(next), side) <= worstRatio(row, side)) {
+              row.push(next);
+              idx++;
+            } else {
+              break;
+            }
+          }
+          const rowArea = row.reduce((a, b) => a + b._area, 0);
+          const thickness = side > 0 ? rowArea / side : 0;
+          let cursor = 0;
+          for (const item of row) {
+            const len = thickness > 0 ? item._area / thickness : 0;
+            if (horizontal) {
+              out.push({ item, x: rx, y: ry + cursor, w: thickness, h: len });
+            } else {
+              out.push({ item, x: rx + cursor, y: ry, w: len, h: thickness });
+            }
+            cursor += len;
+          }
+          if (horizontal) {
+            rx += thickness;
+            rw = Math.max(0, rw - thickness);
+          } else {
+            ry += thickness;
+            rh = Math.max(0, rh - thickness);
+          }
+        }
+        return out;
+      }
+
+      const tooltip = document.getElementById("hm-tooltip");
+      function showTooltip(e, tile) {
+        const chgStr = tile.change_pct === null || tile.change_pct === undefined
+          ? "--"
+          : `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(2)}%`;
+        const priceStr = tile.price === null || tile.price === undefined
+          ? "--"
+          : `$${tile.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        tooltip.innerHTML =
+          `<div class="hm-tt-head">${tile.symbol} · ${tile.name}</div>` +
+          `<div class="hm-tt-row"><span>板块</span><strong>${tile.sector}</strong></div>` +
+          `<div class="hm-tt-row"><span>参考权重</span><strong>${tile.weight}%</strong></div>` +
+          `<div class="hm-tt-row"><span>最新价</span><strong>${priceStr}</strong></div>` +
+          `<div class="hm-tt-row"><span>涨跌幅</span><strong style="color:${tileColor(tile.change_pct)}">${chgStr}</strong></div>`;
+        tooltip.style.display = "block";
+        moveTooltip(e);
+      }
+      function moveTooltip(e) {
+        const pad = 14;
+        let left = e.clientX + pad;
+        let top = e.clientY + pad;
+        if (left + 195 > window.innerWidth) left = e.clientX - 195 - pad;
+        if (top + 130 > window.innerHeight) top = e.clientY - 130 - pad;
+        tooltip.style.left = Math.max(6, left) + "px";
+        tooltip.style.top = Math.max(6, top) + "px";
+      }
+      function hideTooltip() { tooltip.style.display = "none"; }
+
+      function renderTilesInto(stage, tiles, width, height, bySector) {
+        stage.innerHTML = "";
+        const filtered = state.drillSector
+          ? tiles.filter((t) => t.sector === state.drillSector)
+          : tiles;
+
+        if (!bySector || state.drillSector) {
+          const rects = squarify(
+            filtered.map((t) => ({ value: t.weight, tile: t })),
+            0, 0, width, height
+          );
+          rects.forEach((r) => stage.appendChild(createTileEl(r.item.tile, r.x, r.y, r.w, r.h)));
+          return;
+        }
+
+        const groupsMap = {};
+        filtered.forEach((t) => {
+          if (!groupsMap[t.sector]) groupsMap[t.sector] = { sector: t.sector, value: 0, tiles: [] };
+          groupsMap[t.sector].value += t.weight;
+          groupsMap[t.sector].tiles.push(t);
+        });
+        const sectorRects = squarify(Object.values(groupsMap), 0, 0, width, height);
+
+        sectorRects.forEach((sr) => {
+          const box = document.createElement("div");
+          box.className = "hm-sector-box";
+          box.style.left = sr.x + "px";
+          box.style.top = sr.y + "px";
+          box.style.width = sr.w + "px";
+          box.style.height = sr.h + "px";
+
+          const headH = sr.h > 44 ? 20 : 0;
+          if (headH > 0) {
+            const head = document.createElement("div");
+            head.className = "hm-sector-head";
+            head.textContent = `${sr.item.sector} (${sr.item.tiles.length}) 🔍`;
+            head.title = `点击下钻放大「${sr.item.sector}」板块`;
+            head.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              state.drillSector = sr.item.sector;
+              resetZoom();
+              renderAll();
+            });
+            box.appendChild(head);
+          }
+
+          const inner = document.createElement("div");
+          inner.style.position = "relative";
+          inner.style.width = sr.w + "px";
+          inner.style.height = Math.max(0, sr.h - headH) + "px";
+
+          const subRects = squarify(
+            sr.item.tiles.map((t) => ({ value: t.weight, tile: t })),
+            0, 0, sr.w, Math.max(0, sr.h - headH)
+          );
+          subRects.forEach((r) => inner.appendChild(createTileEl(r.item.tile, r.x, r.y, r.w, r.h)));
+          box.appendChild(inner);
+          stage.appendChild(box);
+        });
+      }
+
+      function createTileEl(tile, x, y, w, h) {
+        const el = document.createElement("div");
+        el.className = "hm-tile";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.width = w + "px";
+        el.style.height = h + "px";
+        el.style.backgroundColor = tileColor(tile.change_pct);
+
+        const minSide = Math.min(w, h);
+        const symSize = Math.max(9, Math.min(26, Math.floor(minSide * 0.25)));
+        const chgSize = Math.max(8, Math.min(18, Math.floor(minSide * 0.17)));
+
+        if (w >= 26 && h >= 18) {
+          const sym = document.createElement("div");
+          sym.className = "hm-tile-sym";
+          sym.style.fontSize = symSize + "px";
+          sym.textContent = tile.symbol;
+          el.appendChild(sym);
+
+          if (w >= 36 && h >= 30 && tile.change_pct !== null && tile.change_pct !== undefined) {
+            const chg = document.createElement("div");
+            chg.className = "hm-tile-chg";
+            chg.style.fontSize = chgSize + "px";
+            chg.textContent = `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(2)}%`;
+            el.appendChild(chg);
+          }
+        }
+
+        el.addEventListener("mouseenter", (e) => showTooltip(e, tile));
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", hideTooltip);
+        return el;
+      }
+
+      const activeStages = [];
+
+      function applyZoom() {
+        const { scale, tx, ty } = state.zoom;
+        activeStages.forEach((st) => {
+          st.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+        });
+      }
+
+      function clampPan(vp) {
+        const { scale } = state.zoom;
+        if (scale <= 1) {
+          state.zoom.tx = 0;
+          state.zoom.ty = 0;
+          return;
+        }
+        const maxTx = 0;
+        const minTx = vp.clientWidth * (1 - scale);
+        const maxTy = 0;
+        const minTy = vp.clientHeight * (1 - scale);
+        state.zoom.tx = Math.min(maxTx, Math.max(minTx, state.zoom.tx));
+        state.zoom.ty = Math.min(maxTy, Math.max(minTy, state.zoom.ty));
+      }
+
+      function zoomBy(factor, vp) {
+        const target = vp || document.querySelector(".hm-viewport");
+        if (!target) return;
+        const oldScale = state.zoom.scale;
+        const newScale = Math.min(4.5, Math.max(1, oldScale * factor));
+        const cx = target.clientWidth / 2;
+        const cy = target.clientHeight / 2;
+        state.zoom.tx = cx - ((cx - state.zoom.tx) / oldScale) * newScale;
+        state.zoom.ty = cy - ((cy - state.zoom.ty) / oldScale) * newScale;
+        state.zoom.scale = newScale;
+        clampPan(target);
+        applyZoom();
+      }
+
+      function resetZoom() {
+        state.zoom = { scale: 1, tx: 0, ty: 0 };
+        applyZoom();
+      }
+
+      function attachPanZoom(vp) {
+        vp.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          const rect = vp.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const oldScale = state.zoom.scale;
+          const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+          const newScale = Math.min(4.5, Math.max(1, oldScale * factor));
+          state.zoom.tx = mx - ((mx - state.zoom.tx) / oldScale) * newScale;
+          state.zoom.ty = my - ((my - state.zoom.ty) / oldScale) * newScale;
+          state.zoom.scale = newScale;
+          clampPan(vp);
+          applyZoom();
+        }, { passive: false });
+
+        let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+        vp.addEventListener("mousedown", function (e) {
+          if (state.zoom.scale <= 1) return;
+          dragging = true;
+          sx = e.clientX; sy = e.clientY;
+          stx = state.zoom.tx; sty = state.zoom.ty;
+          vp.classList.add("dragging");
+        });
+        window.addEventListener("mousemove", function (e) {
+          if (!dragging) return;
+          state.zoom.tx = stx + (e.clientX - sx);
+          state.zoom.ty = sty + (e.clientY - sy);
+          clampPan(vp);
+          applyZoom();
+        });
+        window.addEventListener("mouseup", function () {
+          if (dragging) {
+            dragging = false;
+            vp.classList.remove("dragging");
+          }
+        });
+      }
+
+      function buildViewportInto(container, keys, heightPx) {
+        container.innerHTML = "";
+        activeStages.length = 0;
+        const wrap = document.createElement("div");
+        if (keys.length > 1) {
+          wrap.className = "hm-dual";
+          wrap.style.width = "100%";
+        } else {
+          wrap.style.width = "100%";
+        }
+        container.appendChild(wrap);
+
+        keys.forEach((k) => {
+          const ds = byKey[k];
+          if (!ds) return;
+          const pane = document.createElement("div");
+          pane.style.display = "flex";
+          pane.style.flexDirection = "column";
+          pane.style.minWidth = "0";
+          if (heightPx === "100%") pane.style.height = "100%";
+
+          if (keys.length > 1) {
+            const lbl = document.createElement("div");
+            lbl.className = "hm-pane-label";
+            lbl.innerHTML = `<span>${ds.title}</span><span style="color:#94a3b8;font-weight:500;">涨 ${ds.up_count} / 跌 ${ds.down_count}</span>`;
+            pane.appendChild(lbl);
+          }
+
+          const vp = document.createElement("div");
+          vp.className = "hm-viewport";
+          vp.style.height = heightPx === "100%" ? "100%" : heightPx + "px";
+          if (heightPx === "100%") vp.style.flex = "1";
+
+          const stage = document.createElement("div");
+          stage.className = "hm-stage";
+          vp.appendChild(stage);
+          pane.appendChild(vp);
+          wrap.appendChild(pane);
+
+          attachPanZoom(vp);
+          activeStages.push(stage);
+
+          requestAnimationFrame(() => {
+            const w = vp.clientWidth;
+            const h = vp.clientHeight;
+            if (w > 0 && h > 0) {
+              renderTilesInto(stage, ds.tiles, w, h, state.bySector);
+              applyZoom();
+            }
+          });
+        });
+      }
+
+      function renderLegend() {
+        const el = document.getElementById("hm-legend-scale");
+        if (!el) return;
+        const stops = PALETTES[state.colorMode].slice().reverse();
+        el.innerHTML = stops
+          .map((s) => `<span class="hm-swatch" style="background:${s.bg}">${s.label}</span>`)
+          .join("");
+      }
+
+      function renderAll() {
+        const keys = state.mode === "BOTH"
+          ? HEATMAPS.map((d) => d.key)
+          : [state.mode];
+
+        // Update breadth text
+        const breadthEl = document.getElementById("hm-breadth-text");
+        if (breadthEl) {
+          breadthEl.textContent = keys
+            .map((k) => {
+              const d = byKey[k];
+              return d ? `${d.key} 权重股：涨 ${d.up_count} / 跌 ${d.down_count}（共 ${d.tiles.length} 只）` : "";
+            })
+            .filter(Boolean)
+            .join("  ·  ");
+        }
+
+        // Update drill breadcrumb
+        const drillWrap = document.getElementById("hm-drill-wrap");
+        const drillName = document.getElementById("hm-drill-name");
+        if (drillWrap && drillName) {
+          drillWrap.style.display = state.drillSector ? "inline" : "none";
+          drillName.textContent = state.drillSector || "";
+        }
+
+        // Sync tab states
+        document.querySelectorAll("[data-hm-mode]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.hmMode === state.mode);
+        });
+        document.querySelectorAll("[data-hm-modal-mode]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.hmModalMode === state.mode);
+        });
+        const secInline = document.getElementById("hm-sector-toggle");
+        const secModal = document.getElementById("hm-modal-sector");
+        if (secInline) secInline.checked = state.bySector;
+        if (secModal) secModal.checked = state.bySector;
+
+        const colorBtn = document.getElementById("hm-color-toggle");
+        if (colorBtn) colorBtn.textContent = state.colorMode === "us" ? "绿涨红跌" : "红涨绿跌";
+
+        renderLegend();
+
+        if (state.modalOpen) {
+          const mb = document.getElementById("hm-modal-body");
+          if (mb) buildViewportInto(mb, keys, "100%");
+        } else {
+          const ib = document.getElementById("hm-inline-body");
+          if (ib) buildViewportInto(ib, keys, keys.length > 1 ? 410 : 460);
+        }
+      }
+
+      // Wire controls
+      document.querySelectorAll("[data-hm-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.hmMode;
+          state.drillSector = null;
+          resetZoom();
+          renderAll();
+        });
+      });
+      document.querySelectorAll("[data-hm-modal-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.hmModalMode;
+          state.drillSector = null;
+          resetZoom();
+          renderAll();
+        });
+      });
+
+      const onSectorChange = (checked) => {
+        state.bySector = checked;
+        if (!checked) state.drillSector = null;
+        resetZoom();
+        renderAll();
+      };
+      document.getElementById("hm-sector-toggle")?.addEventListener("change", (e) => onSectorChange(e.target.checked));
+      document.getElementById("hm-modal-sector")?.addEventListener("change", (e) => onSectorChange(e.target.checked));
+      document.getElementById("hm-drill-back")?.addEventListener("click", () => {
+        state.drillSector = null;
+        resetZoom();
+        renderAll();
+      });
+      document.getElementById("hm-color-toggle")?.addEventListener("click", () => {
+        state.colorMode = state.colorMode === "us" ? "cn" : "us";
+        renderAll();
+      });
+
+      document.getElementById("hm-zoom-in")?.addEventListener("click", () => zoomBy(1.3));
+      document.getElementById("hm-zoom-out")?.addEventListener("click", () => zoomBy(1 / 1.3));
+      document.getElementById("hm-zoom-reset")?.addEventListener("click", resetZoom);
+      document.getElementById("hm-modal-zin")?.addEventListener("click", () => zoomBy(1.3));
+      document.getElementById("hm-modal-zout")?.addEventListener("click", () => zoomBy(1 / 1.3));
+      document.getElementById("hm-modal-zreset")?.addEventListener("click", resetZoom);
+
+      const modal = document.getElementById("hm-modal");
+      function openModal() {
+        state.modalOpen = true;
+        resetZoom();
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        renderAll();
+      }
+      function closeModal() {
+        state.modalOpen = false;
+        resetZoom();
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        hideTooltip();
+        renderAll();
+      }
+      document.getElementById("hm-fullscreen-btn")?.addEventListener("click", openModal);
+      document.getElementById("hm-modal-close")?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.modalOpen) closeModal(); });
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderAll, 140);
+      });
+
+      renderAll();
+    })();
+  </script>
+  {% endif %}
 </body>
 </html>

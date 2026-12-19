@@ -203,6 +203,11 @@ markets:
         name: "以太坊 (ETH)"
         unit: "$"
 
+# 美股核心指数成分股涨跌热力图（支持 SPY / QQQ，可按板块分组、下钻及全屏缩放）
+heatmaps:
+  - "SPY"
+  - "QQQ"
+
 # 美股核心 ETF 期权持仓结构（免费抓取最近月度交割日 OI / Put-Call Ratio / Max Pain / Call&Put Wall）
 options_watch:
   - symbol: "SPY"

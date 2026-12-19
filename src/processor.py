@@ -8,6 +8,7 @@ from src.models import (
     CalendarEvent,
     CotPosition,
     DailyReport,
+    HeatmapDataset,
     MarketSection,
     OptionStructure,
 )
@@ -274,6 +275,7 @@ def build_daily_report(
     calendar_events: list[CalendarEvent] | None = None,
     option_structures: list[OptionStructure] | None = None,
     cot_positions: list[CotPosition] | None = None,
+    heatmaps: list[HeatmapDataset] | None = None,
 ) -> DailyReport:
     """Assemble normalized sections into a complete DailyReport with rule-based analytics."""
     report_cfg = config.get("report", {})
@@ -322,5 +324,6 @@ def build_daily_report(
         calendar_events=calendar_events or [],
         option_structures=option_structures or [],
         cot_positions=cot_positions or [],
+        heatmaps=heatmaps or [],
         warnings=warnings,
     )
