@@ -30,16 +30,22 @@ highlights:
 
 # 五大全球宏观板块（不含个股）
 # 数据源说明：
-# - rates：美联储 FRED 官方日频数据（免费无 Key，失败可按 yf_fallback 自动兜底）
+# - rates：美国财政部官网（home.treasury.gov）+ 纽约联储官方 API（markets.newyorkfed.org）+ Fiscal Data TGA（免 Key、无 WAF 拦截）
 # - fx / commodities：yfinance 全球外汇与大宗商品期货
 # - indices：中/港/美核心股指优先走长桥 OpenAPI 实时行情（无权限自动兜底 yfinance）；欧/日/小盘指数直走 yfinance
 # - crypto：CoinGecko + alternative.me 恐惧贪婪指数（全球 7x24 流动性与风险偏好风向标）
 markets:
   rates:
-    name: "利率、通胀与信用利差"
+    name: "利率、通胀与美元资金面"
     icon: "🏦"
     source: "fred"
     items:
+      - symbol: "DGS3M"
+        fred_id: "DGS3M"
+        yf_fallback: "^IRX"
+        name: "美国 3个月国债收益率"
+        unit: "%"
+        is_indicator: true
       - symbol: "DGS2"
         fred_id: "DGS2"
         name: "美国 2年期国债收益率"
@@ -74,12 +80,12 @@ markets:
         is_indicator: true
       - symbol: "EFFR"
         fred_id: "EFFR"
-        name: "美联储有效联邦基金利率"
+        name: "美联储有效联邦基金利率 (EFFR)"
         unit: "%"
         is_indicator: true
-      - symbol: "BAMLH0A0HYM2"
-        fred_id: "BAMLH0A0HYM2"
-        name: "美国高收益债信用利差 (HY OAS)"
+      - symbol: "SOFR"
+        fred_id: "SOFR"
+        name: "美元担保隔夜融资利率 (SOFR)"
         unit: "%"
         is_indicator: true
 

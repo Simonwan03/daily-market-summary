@@ -153,7 +153,7 @@ def annotate_section_status(section: MarketSection, report_date_str: str) -> Non
 
     if section.key == "rates":
         section.is_closed_today = False
-        section.status_note = f"美联储 FRED · 截至 {latest_str}"
+        section.status_note = f"美国财政部 & 纽约联储 · 截至 {latest_str}"
         return
 
     report_d = _parse_iso_date(report_date_str)
@@ -215,6 +215,16 @@ def _build_sentiment_notes(
         else:
             credit = "信用收紧 · 警惕违约风险"
         notes.append({"label": "美国高收益债信用利差", "value": f"{hy.price:.2f}%（{credit}）"})
+
+    sofr = all_quotes.get("SOFR")
+    effr = all_quotes.get("EFFR")
+    if (
+        sofr and sofr.status == "ok" and sofr.price is not None
+        and effr and effr.status == "ok" and effr.price is not None
+    ):
+        funding_bps = (sofr.price - effr.price) * 100.0
+        funding_hint = "美元资金面偏紧" if funding_bps >= 15 else "隔夜资金面平稳"
+        notes.append({"label": "SOFR − EFFR 资金利差", "value": f"{funding_bps:+.0f} bp（{funding_hint}）"})
 
     real_rate = all_quotes.get("DFII10")
     if real_rate and real_rate.status == "ok" and real_rate.price is not None:

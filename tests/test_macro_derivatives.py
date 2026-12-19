@@ -108,20 +108,45 @@ def test_parse_cot_rows() -> None:
 
 
 def test_fed_net_liquidity_unit_scaling() -> None:
-    # WALCL & WTREGEN in Millions, RRPONTSYD in Billions
-    sample_csv = """observation_date,WALCL,WTREGEN,RRPONTSYD
-2026-12-09,6900000,750000,150.0
-2026-12-16,6950000,700000,100.0
-"""
-    # Prev: 6900 - 750 - 150 = 6000B ($6.00T)
-    # Latest: 6950 - 700 - 100 = 6150B ($6.15T), delta = +150.0B
-    with patch("src.fetchers.fred_fetcher._download_fred_csv", return_value=sample_csv):
+    tga_resp = {
+        "data": [
+            {"record_date": "2026-12-17", "open_today_bal": "902930", "close_today_bal": "null"},
+            {"record_date": "2026-12-16", "open_today_bal": "924399", "close_today_bal": "null"},
+            {"record_date": "2026-12-15", "open_today_bal": "935705", "close_today_bal": "null"},
+            {"record_date": "2026-12-14", "open_today_bal": "847773", "close_today_bal": "null"},
+            {"record_date": "2026-12-11", "open_today_bal": "811439", "close_today_bal": "null"},
+        ]
+    }
+    rrp_resp = {
+        "repo": {
+            "operations": [
+                {"operationDate": "2026-12-18", "operationType": "Reverse Repo", "totalAmtAccepted": 468000000},
+                {"operationDate": "2026-12-17", "operationType": "Reverse Repo", "totalAmtAccepted": 19502000000},
+            ]
+        }
+    }
+
+    class _Resp:
+        def __init__(self, data):
+            self._data = data
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return self._data
+
+    def _fake_get(url, **kwargs):
+        if "fiscaldata" in url:
+            return _Resp(tga_resp)
+        return _Resp(rrp_resp)
+
+    with patch("src.fetchers.fred_fetcher.requests.get", side_effect=_fake_get):
         metrics, warn = fetch_fed_net_liquidity()
 
     assert warn is None
     assert len(metrics) == 2
-    assert "$6.15T" in metrics[0]["value"]
-    assert "+150.0B" in metrics[0]["value"]
+    assert "$902.9B" in metrics[0]["value"]
+    assert "+91.5B" in metrics[0]["value"]
+    assert "$0.47B" in metrics[1]["value"]
 
 
 def test_full_macro_report_with_derivatives_render_and_roundtrip(tmp_path: Path) -> None:

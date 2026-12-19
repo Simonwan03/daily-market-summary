@@ -13,61 +13,158 @@ from src.models import AssetQuote
 
 logger = logging.getLogger(__name__)
 
-FRED_GRAPH_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+TREASURY_YIELD_CSV_URL = (
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+    "daily-treasury-rates.csv/{year}/all"
+)
+NYFED_EFFR_URL = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/15.json"
+NYFED_SOFR_URL = "https://markets.newyorkfed.org/api/rates/secured/sofr/last/15.json"
+NYFED_RRP_URL = "https://markets.newyorkfed.org/api/rp/reverserepo/propositions/search.json"
+FISCAL_TGA_URL = (
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
+    "v1/accounting/dts/operating_cash_balance"
+)
+
+_BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "text/csv,application/json,*/*",
+}
 
 
-def _download_fred_csv(series_ids: list[str], lookback_days: int = 45) -> str:
-    start_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+def _parse_treasury_date(raw: str) -> str:
+    raw = raw.strip()
+    if not raw:
+        return ""
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw[:10], fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return ""
+
+
+def parse_treasury_csv(csv_text: str, column_map: dict[str, str]) -> dict[str, list[tuple[str, float]]]:
+    """Parse home.treasury.gov daily yield CSV into ascending {series_id: [(YYYY-MM-DD, val)]}.
+
+    ``column_map`` maps canonical series ID -> upper-case CSV column header
+    (e.g., ``{"DGS2": "2 YR", "DGS10": "10 YR", "DGS30": "30 YR"}``).
+    """
+    by_series: dict[str, dict[str, float]] = {sid: {} for sid in column_map}
+    if not csv_text or not csv_text.strip():
+        return {sid: [] for sid in column_map}
+
+    reader = csv.DictReader(io.StringIO(csv_text))
+    if not reader.fieldnames:
+        return {sid: [] for sid in column_map}
+
+    # Case-insensitive header lookup
+    header_lookup = {h.strip().upper(): h for h in reader.fieldnames if h}
+    date_header = header_lookup.get("DATE") or reader.fieldnames[0]
+
+    for row in reader:
+        obs_date = _parse_treasury_date(row.get(date_header) or "")
+        if not obs_date:
+            continue
+        for sid, target_col_upper in column_map.items():
+            actual_col = header_lookup.get(target_col_upper.upper())
+            if not actual_col:
+                continue
+            val = safe_float((row.get(actual_col) or "").strip())
+            if val is not None:
+                by_series[sid][obs_date] = val
+
+    return {
+        sid: sorted(date_map.items(), key=lambda kv: kv[0])
+        for sid, date_map in by_series.items()
+    }
+
+
+def _fetch_treasury_curve_csv(curve_type: str, year: int) -> str:
+    url = TREASURY_YIELD_CSV_URL.format(year=year)
 
     def _call() -> str:
         resp = requests.get(
-            FRED_GRAPH_CSV_URL,
-            params={"id": ",".join(series_ids), "cosd": start_date},
-            headers={"Accept": "text/csv", "User-Agent": "daily-market-summary/1.0"},
-            timeout=20,
+            url,
+            params={
+                "type": curve_type,
+                "field_tdr_date_value": str(year),
+                "_format": "csv",
+            },
+            headers=_BROWSER_HEADERS,
+            timeout=15,
         )
         resp.raise_for_status()
         return resp.text
 
-    return retry_call(
-        _call,
-        retries=2,
-        delay=1.5,
-        label=f"FRED CSV [{','.join(series_ids)}]",
-    )
+    return retry_call(_call, retries=2, delay=1.0, label=f"US Treasury {curve_type} ({year})")
 
 
-def parse_fred_csv(csv_text: str, series_ids: list[str]) -> dict[str, list[tuple[str, float]]]:
-    """Parse FRED fredgraph.csv text into {series_id: [(YYYY-MM-DD, value), ...]}."""
-    result: dict[str, list[tuple[str, float]]] = {sid: [] for sid in series_ids}
-    if not csv_text or not csv_text.strip():
-        return result
+def _fetch_treasury_series_with_prev_year(
+    curve_type: str,
+    column_map: dict[str, str],
+    ref_year: int | None = None,
+) -> dict[str, list[tuple[str, float]]]:
+    """Fetch current year's Treasury curve CSV, merging previous year if early in January."""
+    year = ref_year or datetime.now(timezone.utc).year
+    merged: dict[str, dict[str, float]] = {sid: {} for sid in column_map}
 
-    reader = csv.DictReader(io.StringIO(csv_text))
-    if not reader.fieldnames:
-        return result
+    try:
+        curr_csv = _fetch_treasury_curve_csv(curve_type, year)
+        for sid, pts in parse_treasury_csv(curr_csv, column_map).items():
+            for d, v in pts:
+                merged[sid][d] = v
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("US Treasury %s (%d) fetch failed: %s", curve_type, year, exc)
 
-    date_col = None
-    for candidate in ("observation_date", "DATE", reader.fieldnames[0]):
-        if candidate in reader.fieldnames:
-            date_col = candidate
-            break
-    if not date_col:
-        return result
+    # If fewer than 10 observations (e.g., early January), also pull previous year
+    min_len = min((len(m) for m in merged.values()), default=0)
+    if min_len < 10:
+        try:
+            prev_csv = _fetch_treasury_curve_csv(curve_type, year - 1)
+            for sid, pts in parse_treasury_csv(prev_csv, column_map).items():
+                for d, v in pts:
+                    merged[sid].setdefault(d, v)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("US Treasury %s (%d) fallback failed: %s", curve_type, year - 1, exc)
 
-    for row in reader:
-        obs_date = (row.get(date_col) or "").strip()[:10]
-        if not obs_date:
-            continue
-        for sid in series_ids:
-            raw_val = (row.get(sid) or "").strip()
-            if not raw_val or raw_val == ".":
-                continue
-            val = safe_float(raw_val)
-            if val is not None:
-                result[sid].append((obs_date, val))
+    return {
+        sid: sorted(date_map.items(), key=lambda kv: kv[0])
+        for sid, date_map in merged.items()
+    }
 
-    return result
+
+def _fetch_nyfed_ref_rate(url: str, label: str) -> list[tuple[str, float]]:
+    def _call() -> dict[str, Any]:
+        resp = requests.get(url, headers=_BROWSER_HEADERS, timeout=15)
+        resp.raise_for_status()
+        return resp.json()
+
+    try:
+        payload = retry_call(_call, retries=2, delay=1.0, label=label)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("%s fetch failed: %s", label, exc)
+        return []
+
+    pts: dict[str, float] = {}
+    for row in payload.get("refRates") or []:
+        d = str(row.get("effectiveDate", ""))[:10]
+        v = safe_float(row.get("percentRate"))
+        if d and v is not None:
+            pts[d] = v
+    return sorted(pts.items(), key=lambda kv: kv[0])
+
+
+def _compute_diff_series(
+    series_a: list[tuple[str, float]],
+    series_b: list[tuple[str, float]],
+) -> list[tuple[str, float]]:
+    """Compute (A - B) on matching dates in ascending date order."""
+    map_b = dict(series_b)
+    return [
+        (d, round(val_a - map_b[d], 4))
+        for d, val_a in series_a
+        if d in map_b
+    ]
 
 
 def _quote_from_series(
@@ -88,7 +185,7 @@ def _quote_from_series(
             unit=unit,
             is_indicator=is_indicator,
             status="error",
-            error="FRED 未返回有效宏观数据",
+            error="美国财政部 / 纽约联储未返回有效数据",
         )
 
     as_of_date, price = points[-1]
@@ -122,33 +219,71 @@ def _quote_from_series(
 def fetch_fred_quotes(
     items: list[dict[str, Any]],
     market_key: str = "rates",
-    lookback_days: int = 45,
+    lookback_days: int = 45,  # kept for backwards compatibility
 ) -> tuple[list[AssetQuote], list[str]]:
-    """Fetch daily macro series directly from FRED public CSV (no API key required)."""
+    """Fetch official US Treasury yields, TIPS real yields, breakeven inflation, and NY Fed rates.
+
+    Uses direct US Treasury (home.treasury.gov) and New York Fed (markets.newyorkfed.org)
+    official endpoints rather than fredgraph.csv, which is blocked/timed-out by Akamai WAF
+    on cloud/GitHub Actions IPs.
+    """
+    del lookback_days
     if not items:
         return [], []
 
     warnings: list[str] = []
-    series_ids = [str(item.get("fred_id") or item["symbol"]).strip() for item in items]
+    wanted_ids = {str(item.get("fred_id") or item["symbol"]).strip().upper() for item in items}
 
-    series_map: dict[str, list[tuple[str, float]]] = {sid: [] for sid in series_ids}
-    try:
-        csv_text = _download_fred_csv(series_ids, lookback_days=lookback_days)
-        series_map = parse_fred_csv(csv_text, series_ids)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("FRED batch CSV fetch failed (%s); retrying per series.", exc)
-        for sid in series_ids:
-            try:
-                single_csv = _download_fred_csv([sid], lookback_days=lookback_days)
-                parsed = parse_fred_csv(single_csv, [sid])
-                series_map[sid] = parsed.get(sid, [])
-            except Exception as inner_exc:  # noqa: BLE001
-                logger.warning("FRED fetch failed for %s: %s", sid, inner_exc)
+    series_map: dict[str, list[tuple[str, float]]] = {}
+
+    nominal_needed = bool(
+        wanted_ids & {"DGS3M", "DGS2", "DGS5", "DGS10", "DGS30", "T10Y2Y", "T10YIE"}
+    )
+    real_needed = bool(wanted_ids & {"DFII5", "DFII10", "DFII30", "T10YIE"})
+
+    if nominal_needed:
+        nominal_map = _fetch_treasury_series_with_prev_year(
+            "daily_treasury_yield_curve",
+            {
+                "DGS3M": "3 MO",
+                "DGS2": "2 YR",
+                "DGS5": "5 YR",
+                "DGS10": "10 YR",
+                "DGS30": "30 YR",
+            },
+        )
+        series_map.update(nominal_map)
+        if nominal_map.get("DGS10") and nominal_map.get("DGS2"):
+            series_map["T10Y2Y"] = _compute_diff_series(
+                nominal_map["DGS10"], nominal_map["DGS2"]
+            )
+
+    if real_needed:
+        real_map = _fetch_treasury_series_with_prev_year(
+            "daily_treasury_real_yield_curve",
+            {
+                "DFII5": "5 YR",
+                "DFII10": "10 YR",
+                "DFII30": "30 YR",
+            },
+        )
+        series_map.update(real_map)
+        if series_map.get("DGS10") and real_map.get("DFII10"):
+            series_map["T10YIE"] = _compute_diff_series(
+                series_map["DGS10"], real_map["DFII10"]
+            )
+
+    if "EFFR" in wanted_ids:
+        series_map["EFFR"] = _fetch_nyfed_ref_rate(NYFED_EFFR_URL, "NY Fed EFFR")
+
+    if "SOFR" in wanted_ids:
+        series_map["SOFR"] = _fetch_nyfed_ref_rate(NYFED_SOFR_URL, "NY Fed SOFR")
 
     quotes: list[AssetQuote] = []
     yf_fallback_items: list[dict[str, Any]] = []
 
-    for item, sid in zip(items, series_ids):
+    for item in items:
+        sid = str(item.get("fred_id") or item["symbol"]).strip().upper()
         quote = _quote_from_series(series_map.get(sid, []), item, market_key)
         if quote.status == "ok":
             quotes.append(quote)
@@ -177,7 +312,7 @@ def fetch_fred_quotes(
             fb_by_sym[q.symbol] = q
 
         fb_names = ", ".join(item.get("name", item["symbol"]) for item in yf_fallback_items)
-        warnings.append(f"FRED 暂未返回部分指标（{fb_names}），已自动回退 yfinance 兜底。")
+        warnings.append(f"官方利率接口暂未返回部分指标（{fb_names}），已自动回退 yfinance 兜底。")
 
         quote_by_sym = {q.symbol: q for q in quotes}
         quote_by_sym.update(fb_by_sym)
@@ -186,59 +321,94 @@ def fetch_fred_quotes(
     return quotes, warnings
 
 
-def fetch_fed_net_liquidity(lookback_days: int = 60) -> tuple[list[dict[str, str]], str | None]:
-    """Compute Fed Net Liquidity = WALCL/1000 - WTREGEN/1000 - RRPONTSYD (in USD Billions).
+def fetch_fed_net_liquidity(lookback_days: int = 30) -> tuple[list[dict[str, str]], str | None]:
+    """Fetch daily US Treasury TGA balance and NY Fed ON RRP from official public APIs.
 
-    FRED native units:
-    - WALCL (Fed Total Assets): Millions of USD
-    - WTREGEN (Treasury General Account): Millions of USD
-    - RRPONTSYD (Overnight Reverse Repo): Billions of USD
+    - TGA Closing Balance: US Treasury Fiscal Data API (native unit: Millions of USD)
+    - ON RRP Accepted Amount: NY Fed Markets API (native unit: USD Dollars)
     """
-    series_ids = ["WALCL", "WTREGEN", "RRPONTSYD"]
+    metrics: list[dict[str, str]] = []
+    errors: list[str] = []
+
+    # 1. US Treasury TGA Closing Balance (official Fiscal Data API)
     try:
-        csv_text = _download_fred_csv(series_ids, lookback_days=lookback_days)
-        parsed = parse_fred_csv(csv_text, series_ids)
+        def _call_tga() -> dict[str, Any]:
+            resp = requests.get(
+                FISCAL_TGA_URL,
+                params={
+                    "filter": "account_type:eq:Treasury General Account (TGA) Closing Balance",
+                    "sort": "-record_date",
+                    "page[size]": "10",
+                },
+                headers=_BROWSER_HEADERS,
+                timeout=15,
+            )
+            resp.raise_for_status()
+            return resp.json()
+
+        tga_payload = retry_call(_call_tga, retries=2, delay=1.0, label="US Fiscal Data TGA")
+        tga_rows = []
+        for row in tga_payload.get("data") or []:
+            d = str(row.get("record_date", ""))[:10]
+            # On the "TGA Closing Balance" row, Fiscal Data stores the figure in open_today_bal (Millions USD)
+            val_m = safe_float(row.get("close_today_bal")) or safe_float(row.get("open_today_bal"))
+            if d and val_m is not None:
+                tga_rows.append((d, val_m / 1000.0))  # convert Millions -> Billions
+        if tga_rows:
+            latest_d, latest_b = tga_rows[0]
+            delta_str = ""
+            if len(tga_rows) >= 5:
+                delta_b = latest_b - tga_rows[4][1]
+                delta_str = f"（5日变动 {delta_b:+.1f}B）"
+            metrics.append(
+                {
+                    "label": "财政部 TGA 账户余额",
+                    "value": f"${latest_b:,.1f}B{delta_str}（{latest_d}）",
+                }
+            )
     except Exception as exc:  # noqa: BLE001
-        msg = f"美联储净流动性（FRED）获取失败，已跳过：{exc}"
-        logger.warning(msg)
-        return [], msg
+        logger.warning("Fiscal Data TGA fetch failed: %s", exc)
+        errors.append(f"TGA: {exc}")
 
-    walcl = parsed.get("WALCL", [])
-    tga = parsed.get("WTREGEN", [])
-    rrp = parsed.get("RRPONTSYD", [])
-    if not walcl or not tga or not rrp:
-        return [], None
+    # 2. NY Fed Overnight Reverse Repo (ON RRP)
+    try:
+        start_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
 
-    def _net_liq_bn(w_m: float, t_m: float, r_b: float) -> float:
-        return (w_m / 1000.0) - (t_m / 1000.0) - r_b
+        def _call_rrp() -> dict[str, Any]:
+            resp = requests.get(
+                NYFED_RRP_URL,
+                params={"startDate": start_date},
+                headers=_BROWSER_HEADERS,
+                timeout=15,
+            )
+            resp.raise_for_status()
+            return resp.json()
 
-    latest_date = max(walcl[-1][0], tga[-1][0], rrp[-1][0])
-    latest_bn = _net_liq_bn(walcl[-1][1], tga[-1][1], rrp[-1][1])
+        rrp_payload = retry_call(_call_rrp, retries=2, delay=1.0, label="NY Fed ON RRP")
+        rrp_rows: list[tuple[str, float]] = []
+        for op in (rrp_payload.get("repo") or {}).get("operations") or []:
+            if op.get("operationType") != "Reverse Repo":
+                continue
+            d = str(op.get("operationDate", ""))[:10]
+            amt_usd = safe_float(op.get("totalAmtAccepted"))
+            if d and amt_usd is not None:
+                rrp_rows.append((d, amt_usd / 1e9))  # Dollars -> Billions
+        rrp_rows.sort(key=lambda kv: kv[0], reverse=True)
+        if rrp_rows:
+            latest_d, latest_b = rrp_rows[0]
+            delta_str = ""
+            if len(rrp_rows) >= 2:
+                delta_b = latest_b - rrp_rows[1][1]
+                delta_str = f"（日变动 {delta_b:+.1f}B）"
+            metrics.append(
+                {
+                    "label": "美联储隔夜逆回购 (ON RRP)",
+                    "value": f"${latest_b:,.2f}B{delta_str}（{latest_d}）",
+                }
+            )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("NY Fed ON RRP fetch failed: %s", exc)
+        errors.append(f"ON RRP: {exc}")
 
-    delta_str = ""
-    if len(walcl) >= 2 and len(tga) >= 2 and len(rrp) >= 2:
-        prev_w_date = walcl[-2][0]
-        # Pick the RRP observation on or immediately before the previous WALCL date
-        prev_rrp_val = rrp[0][1]
-        for r_date, r_val in rrp:
-            if r_date <= prev_w_date:
-                prev_rrp_val = r_val
-        prev_bn = _net_liq_bn(walcl[-2][1], tga[-2][1], prev_rrp_val)
-        delta_bn = latest_bn - prev_bn
-        delta_str = f"（周变动 {delta_bn:+.1f}B）"
-
-    metrics = [
-        {
-            "label": "美联储净流动性",
-            "value": f"${latest_bn / 1000.0:.2f}T{delta_str}",
-        },
-        {
-            "label": "美联储总资产 / TGA / ON RRP",
-            "value": (
-                f"${walcl[-1][1] / 1e6:.2f}T / "
-                f"${tga[-1][1] / 1000.0:.0f}B / "
-                f"${rrp[-1][1]:.0f}B（{latest_date}）"
-            ),
-        },
-    ]
-    return metrics, None
+    warn = f"美元流动性部分指标获取失败（{'; '.join(errors)}）" if (errors and not metrics) else None
+    return metrics, warn
