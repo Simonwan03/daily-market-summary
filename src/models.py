@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+
+@dataclass
+class AssetQuote:
+    """Normalized market quote for a single asset."""
+
+    symbol: str
+    name: str
+    market_key: str
+    price: float | None = None
+    prev_close: float | None = None
+    change: float | None = None
+    change_pct: float | None = None
+    unit: str = ""
+    volume: float | None = None
+    market_cap: float | None = None
+    as_of_date: str = ""
+    history_7d: list[float] = field(default_factory=list)
+    is_indicator: bool = False
+    status: str = "ok"  # ok | error
+    error: str = ""
+    sparkline_svg: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> AssetQuote:
+        valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
+        filtered = {k: v for k, v in data.items() if k in valid_fields}
+        return cls(**filtered)
+
+
+@dataclass
+class MarketSection:
+    """A grouped market section (e.g., A-Shares, HK, US, Commodities, Crypto)."""
+
+    key: str
+    name: str
+    icon: str
+    quotes: list[AssetQuote] = field(default_factory=list)
+    latest_trade_date: str = ""
+    is_closed_today: bool = False
+    status_note: str = ""
+    extra_metrics: list[dict[str, str]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "name": self.name,
+            "icon": self.icon,
+            "quotes": [q.to_dict() for q in self.quotes],
+            "latest_trade_date": self.latest_trade_date,
+            "is_closed_today": self.is_closed_today,
+            "status_note": self.status_note,
+            "extra_metrics": self.extra_metrics,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> MarketSection:
+        return cls(
+            key=data["key"],
+            name=data["name"],
+            icon=data["icon"],
+            quotes=[AssetQuote.from_dict(q) for q in data.get("quotes", [])],
+            latest_trade_date=data.get("latest_trade_date", ""),
+            is_closed_today=data.get("is_closed_today", False),
+            status_note=data.get("status_note", ""),
+            extra_metrics=data.get("extra_metrics", []),
+        )
+
+
+@dataclass
+class DailyReport:
+    """Complete daily market report ready for JSON persistence and rendering."""
+
+    report_date: str  # YYYY-MM-DD in configured timezone
+    generated_at: str  # ISO or formatted string in configured timezone
+    title: str
+    timezone: str
+    color_scheme: str
+    highlights: list[AssetQuote] = field(default_factory=list)
+    sections: list[MarketSection] = field(default_factory=list)
+    top_gainers: list[AssetQuote] = field(default_factory=list)
+    top_losers: list[AssetQuote] = field(default_factory=list)
+    sentiment_notes: list[dict[str, str]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "report_date": self.report_date,
+            "generated_at": self.generated_at,
+            "title": self.title,
+            "timezone": self.timezone,
+            "color_scheme": self.color_scheme,
+            "highlights": [q.to_dict() for q in self.highlights],
+            "sections": [s.to_dict() for s in self.sections],
+            "top_gainers": [q.to_dict() for q in self.top_gainers],
+            "top_losers": [q.to_dict() for q in self.top_losers],
+            "sentiment_notes": self.sentiment_notes,
+            "warnings": self.warnings,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DailyReport:
+        return cls(
+            report_date=data["report_date"],
+            generated_at=data.get("generated_at", ""),
+            title=data.get("title", "每日全球市场行情汇总"),
+            timezone=data.get("timezone", "Asia/Shanghai"),
+            color_scheme=data.get("color_scheme", "cn"),
+            highlights=[AssetQuote.from_dict(q) for q in data.get("highlights", [])],
+            sections=[MarketSection.from_dict(s) for s in data.get("sections", [])],
+            top_gainers=[AssetQuote.from_dict(q) for q in data.get("top_gainers", [])],
+            top_losers=[AssetQuote.from_dict(q) for q in data.get("top_losers", [])],
+            sentiment_notes=data.get("sentiment_notes", []),
+            warnings=data.get("warnings", []),
+        )

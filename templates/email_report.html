@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ report.title }} - {{ report.report_date }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f6f9;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f6f9;padding:20px 10px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0f172a;color:#ffffff;padding:22px 24px;">
+              <div style="font-size:20px;font-weight:700;margin-bottom:6px;">{{ report.title }}</div>
+              <div style="font-size:13px;color:#cbd5e1;">
+                日期：{{ report.report_date }} &nbsp;|&nbsp; 生成时间：{{ report.generated_at }}（{{ report.timezone }}）
+              </div>
+              {% if site_url %}
+              <div style="margin-top:12px;">
+                <a href="{{ site_url }}/reports/{{ report.report_date }}.html" style="display:inline-block;background-color:#2563eb;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:6px;">
+                  在网页端查看完整版（含走势图）
+                </a>
+              </div>
+              {% endif %}
+            </td>
+          </tr>
+
+          <!-- Highlights -->
+          {% if report.highlights %}
+          <tr>
+            <td style="padding:20px 24px 8px;">
+              <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:#0f172a;">核心风向标</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                {% for row in report.highlights | batch(2) %}
+                <tr>
+                  {% for q in row %}
+                  {% set dir = q.change_pct | direction %}
+                  {% set color = palette[dir] %}
+                  <td width="50%" style="padding:6px;vertical-align:top;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="10" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                      <tr>
+                        <td>
+                          <div style="font-size:12px;color:#64748b;">{{ q.name }} ({{ q.symbol }})</div>
+                          <div style="font-size:18px;font-weight:700;color:#0f172a;margin:3px 0;">{{ q.price | fmt_price(q.unit) }}</div>
+                          <div style="font-size:13px;font-weight:600;color:{{ color }};">{{ q.change_pct | fmt_pct }}</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  {% endfor %}
+                  {% if row|length == 1 %}<td width="50%"></td>{% endif %}
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Top Movers & Sentiment -->
+          <tr>
+            <td style="padding:12px 24px 8px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="12" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;">
+                <tr>
+                  <td width="50%" style="vertical-align:top;border-right:1px solid #e2e8f0;">
+                    <div style="font-weight:700;color:#475569;margin-bottom:6px;">涨幅前列</div>
+                    {% for q in report.top_gainers %}
+                    {% set dir = q.change_pct | direction %}
+                    <div style="margin:4px 0;">
+                      {{ q.name }}：<strong style="color:{{ palette[dir] }};">{{ q.change_pct | fmt_pct }}</strong>
+                    </div>
+                    {% else %}
+                    <div style="color:#94a3b8;">暂无</div>
+                    {% endfor %}
+                  </td>
+                  <td width="50%" style="vertical-align:top;">
+                    <div style="font-weight:700;color:#475569;margin-bottom:6px;">跌幅前列</div>
+                    {% for q in report.top_losers %}
+                    {% set dir = q.change_pct | direction %}
+                    <div style="margin:4px 0;">
+                      {{ q.name }}：<strong style="color:{{ palette[dir] }};">{{ q.change_pct | fmt_pct }}</strong>
+                    </div>
+                    {% else %}
+                    <div style="color:#94a3b8;">暂无</div>
+                    {% endfor %}
+                  </td>
+                </tr>
+                {% if report.sentiment_notes %}
+                <tr>
+                  <td colspan="2" style="border-top:1px solid #e2e8f0;padding-top:10px;">
+                    <div style="font-weight:700;color:#475569;margin-bottom:4px;">情绪与市场宽度</div>
+                    {% for note in report.sentiment_notes %}
+                    <div style="margin:3px 0;color:#334155;">{{ note.label }}：<strong>{{ note.value }}</strong></div>
+                    {% endfor %}
+                  </td>
+                </tr>
+                {% endif %}
+              </table>
+            </td>
+          </tr>
+
+          <!-- Market Sections -->
+          {% for sec in report.sections %}
+          <tr>
+            <td style="padding:16px 24px 6px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:8px;">
+                <tr>
+                  <td style="font-size:15px;font-weight:700;color:#0f172a;">{{ sec.icon }} {{ sec.name }}</td>
+                  <td align="right" style="font-size:12px;color:#64748b;">{{ sec.status_note }}</td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse;font-size:13px;border:1px solid #e2e8f0;">
+                <tr style="background-color:#f1f5f9;color:#475569;font-size:12px;">
+                  <th align="left" style="border-bottom:1px solid #e2e8f0;">标的</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">最新价</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">涨跌幅</th>
+                  <th align="right" style="border-bottom:1px solid #e2e8f0;">日期</th>
+                </tr>
+                {% for q in sec.quotes %}
+                {% set dir = q.change_pct | direction %}
+                <tr>
+                  <td style="border-bottom:1px solid #f1f5f9;">
+                    <strong style="color:#0f172a;">{{ q.name }}</strong>
+                    <span style="color:#94a3b8;font-size:11px;"> {{ q.symbol }}</span>
+                  </td>
+                  {% if q.status == 'ok' %}
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:600;">{{ q.price | fmt_price(q.unit) }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;font-weight:700;color:{{ palette[dir] }};">{{ q.change_pct | fmt_pct }}</td>
+                  <td align="right" style="border-bottom:1px solid #f1f5f9;color:#64748b;font-size:12px;">{{ q.as_of_date or '--' }}</td>
+                  {% else %}
+                  <td colspan="3" align="right" style="border-bottom:1px solid #f1f5f9;color:#94a3b8;font-size:12px;">暂不可用</td>
+                  {% endif %}
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endfor %}
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 24px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
+              {% if site_url %}
+              <div style="margin-bottom:8px;">
+                <a href="{{ site_url }}/" style="color:#2563eb;text-decoration:none;font-weight:600;">查看最新网页版</a>
+                &nbsp;·&nbsp;
+                <a href="{{ site_url }}/archive.html" style="color:#2563eb;text-decoration:none;font-weight:600;">浏览历史归档</a>
+              </div>
+              {% endif %}
+              <div>由 GitHub Actions 自动生成并发送 · 配色：{% if report.color_scheme == 'cn' %}红涨绿跌{% else %}绿涨红跌{% endif %} · 仅供参考，不构成投资建议</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

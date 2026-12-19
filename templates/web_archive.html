@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历史归档 · {{ title }}</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --up: {{ palette.up }};
+      --down: {{ palette.down }};
+      --flat: {{ palette.flat }};
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 { margin: 0; font-size: 22px; }
+    .btn {
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .archive-list { display: flex; flex-direction: column; gap: 12px; }
+    .archive-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .archive-card:hover { border-color: var(--accent); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .card-date { font-size: 16px; font-weight: 700; }
+    .card-time { font-size: 12px; color: var(--text-muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .chip { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; }
+    .text-up { color: var(--up); font-weight: 600; margin-left: 4px; }
+    .text-down { color: var(--down); font-weight: 600; margin-left: 4px; }
+    .text-flat { color: var(--flat); font-weight: 600; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1>{{ title }} · 历史归档（共 {{ reports|length }} 期）</h1>
+      <a class="btn" href="index.html">返回最新一期（{{ latest_date }}）</a>
+    </div>
+
+    <div class="archive-list">
+      {% for rep in reports %}
+      <a class="archive-card" href="reports/{{ rep.report_date }}.html">
+        <div class="card-top">
+          <span class="card-date">{{ rep.report_date }}{% if loop.first %} · 最新{% endif %}</span>
+          <span class="card-time">生成于 {{ rep.generated_at }}</span>
+        </div>
+        <div class="chips">
+          {% for q in rep.highlights[:6] %}
+          {% set dir = q.change_pct | direction %}
+          <span class="chip">
+            {{ q.name }} {{ q.price | fmt_price(q.unit) }}
+            <span class="text-{{ dir }}">{{ q.change_pct | fmt_pct }}</span>
+          </span>
+          {% endfor %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

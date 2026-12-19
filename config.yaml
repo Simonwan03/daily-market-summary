@@ -1,0 +1,186 @@
+# 每日全球市场行情汇总配置
+report:
+  title: "每日全球市场行情汇总"
+  timezone: "Asia/Shanghai"
+  # 涨跌颜色方案: cn (红涨绿跌) | us (绿涨红跌)
+  color_scheme: "cn"
+  # 周末是否发送邮件（网页无论周末与否均会更新）
+  send_email_on_weekend: false
+  # 历史网页保留天数（0 表示全部保留）
+  archive_days: 90
+  # 是否启用 akshare 获取 A 股成交额与涨跌家数（海外 Runner 如遇超时会自动降级跳过）
+  enable_cn_extra: true
+  # 长桥美股实时行情是否包含盘前 / 盘后 / 夜盘最新成交价
+  longbridge_include_extended_hours: true
+
+# 顶部核心看板精选标的（从下方各市场代码里匹配展示）
+highlights:
+  - "000001.SS"
+  - "^HSI"
+  - "^GSPC"
+  - "^IXIC"
+  - "GC=F"
+  - "CL=F"
+  - "BTC"
+  - "CNY=X"
+
+# 五大市场标的清单
+# 说明：
+# - cn / hk / us 默认使用 longbridge（长桥 OpenAPI 实时行情），未配置长桥凭证或单标无权限时自动回退 yfinance
+# - commodities（商品期货/外汇/美债）与 crypto（加密货币）长桥不提供原生行情，保留原数据源
+markets:
+  cn:
+    name: "A 股市场"
+    icon: "🇨🇳"
+    source: "longbridge"
+    items:
+      - symbol: "000001.SS"
+        lb_symbol: "000001.SH"
+        name: "上证指数"
+        unit: ""
+      - symbol: "399001.SZ"
+        lb_symbol: "399001.SZ"
+        name: "深证成指"
+        unit: ""
+      - symbol: "399006.SZ"
+        lb_symbol: "399006.SZ"
+        name: "创业板指"
+        unit: ""
+      - symbol: "000300.SS"
+        lb_symbol: "000300.SH"
+        name: "沪深300"
+        unit: ""
+      - symbol: "600519.SS"
+        lb_symbol: "600519.SH"
+        name: "贵州茅台"
+        unit: "¥"
+      - symbol: "300750.SZ"
+        lb_symbol: "300750.SZ"
+        name: "宁德时代"
+        unit: "¥"
+
+  hk:
+    name: "港股市场"
+    icon: "🇭🇰"
+    source: "longbridge"
+    items:
+      - symbol: "^HSI"
+        lb_symbol: "HSI.HK"
+        name: "恒生指数"
+        unit: ""
+      - symbol: "^HSCE"
+        lb_symbol: "HSCEI.HK"
+        name: "恒生国企指数"
+        unit: ""
+      - symbol: "3033.HK"
+        lb_symbol: "3033.HK"
+        name: "南方恒生科技 ETF"
+        unit: "HK$"
+      - symbol: "0700.HK"
+        lb_symbol: "700.HK"
+        name: "腾讯控股"
+        unit: "HK$"
+      - symbol: "9988.HK"
+        lb_symbol: "9988.HK"
+        name: "阿里巴巴-W"
+        unit: "HK$"
+      - symbol: "3690.HK"
+        lb_symbol: "3690.HK"
+        name: "美团-W"
+        unit: "HK$"
+
+  us:
+    name: "美股市场"
+    icon: "🇺🇸"
+    source: "longbridge"
+    items:
+      - symbol: "^GSPC"
+        lb_symbol: ".SPX.US"
+        name: "标普 500"
+        unit: ""
+      - symbol: "^IXIC"
+        lb_symbol: ".IXIC.US"
+        name: "纳斯达克综合"
+        unit: ""
+      - symbol: "^DJI"
+        lb_symbol: ".DJI.US"
+        name: "道琼斯工业"
+        unit: ""
+      - symbol: "^VIX"
+        lb_symbol: ".VIX.US"
+        name: "VIX 恐慌指数"
+        unit: ""
+        is_indicator: true
+      - symbol: "NVDA"
+        lb_symbol: "NVDA.US"
+        name: "英伟达"
+        unit: "$"
+      - symbol: "AAPL"
+        lb_symbol: "AAPL.US"
+        name: "苹果"
+        unit: "$"
+      - symbol: "MSFT"
+        lb_symbol: "MSFT.US"
+        name: "微软"
+        unit: "$"
+      - symbol: "TSLA"
+        lb_symbol: "TSLA.US"
+        name: "特斯拉"
+        unit: "$"
+
+  commodities:
+    name: "大宗商品与宏观"
+    icon: "🛢️"
+    source: "yfinance"
+    items:
+      - symbol: "GC=F"
+        name: "COMEX 黄金"
+        unit: "$"
+      - symbol: "SI=F"
+        name: "COMEX 白银"
+        unit: "$"
+      - symbol: "CL=F"
+        name: "WTI 原油"
+        unit: "$"
+      - symbol: "BZ=F"
+        name: "布伦特原油"
+        unit: "$"
+      - symbol: "HG=F"
+        name: "COMEX 铜"
+        unit: "$"
+      - symbol: "DX-Y.NYB"
+        name: "美元指数"
+        unit: ""
+      - symbol: "CNY=X"
+        name: "美元 / 离岸人民币"
+        unit: ""
+      - symbol: "^TNX"
+        name: "10年期美债收益率"
+        unit: "%"
+        is_indicator: true
+
+  crypto:
+    name: "加密货币"
+    icon: "🪙"
+    source: "crypto"
+    items:
+      - symbol: "BTC"
+        coingecko_id: "bitcoin"
+        yf_fallback: "BTC-USD"
+        name: "比特币 (BTC)"
+        unit: "$"
+      - symbol: "ETH"
+        coingecko_id: "ethereum"
+        yf_fallback: "ETH-USD"
+        name: "以太坊 (ETH)"
+        unit: "$"
+      - symbol: "SOL"
+        coingecko_id: "solana"
+        yf_fallback: "SOL-USD"
+        name: "Solana (SOL)"
+        unit: "$"
+      - symbol: "BNB"
+        coingecko_id: "binancecoin"
+        yf_fallback: "BNB-USD"
+        name: "BNB"
+        unit: "$"

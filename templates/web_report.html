@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ report.title }} · {{ report.report_date }}</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --up: {{ palette.up }};
+      --down: {{ palette.down }};
+      --flat: {{ palette.flat }};
+      --up-bg: {{ palette.up_bg }};
+      --down-bg: {{ palette.down_bg }};
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #60a5fa;
+      --up-bg: rgba(220, 38, 38, 0.14);
+      --down-bg: rgba(22, 163, 74, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .date-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn, .date-select {
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 6px;
+    }
+    .nav-pill {
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .kpi-name { font-weight: 600; color: var(--text); font-size: 14px; }
+    .kpi-price {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-up { color: var(--up); background: var(--up-bg); padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+    .pill-down { color: var(--down); background: var(--down-bg); padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+    .pill-flat { color: var(--flat); background: var(--surface-subtle); padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+
+    .text-up { color: var(--up); font-weight: 600; }
+    .text-down { color: var(--down); font-weight: 600; }
+    .text-flat { color: var(--flat); font-weight: 500; }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-sub { font-size: 12px; color: var(--text-muted); margin-left: 6px; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .status-tag.closed {
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+    }
+    [data-theme="dark"] .status-tag.closed { color: #fbbf24; }
+
+    .extra-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .extra-chip strong { color: var(--text); margin-left: 4px; }
+    .extra-chip span { color: var(--text-muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: color-mix(in srgb, var(--surface-subtle) 55%, var(--surface));
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: color-mix(in srgb, var(--surface-subtle) 45%, transparent); }
+
+    .asset-name { font-weight: 600; color: var(--text); }
+    .asset-sym { display: block; font-size: 12px; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .err-msg { color: var(--text-muted); font-size: 12px; }
+
+    .warnings-box {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .warnings-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>{{ report.title }}</h1>
+        <span class="date-badge">{{ report.report_date }}</span>
+      </div>
+      <div class="controls">
+        {% if all_dates|length > 0 %}
+        <select class="date-select" aria-label="切换历史日期" onchange="if(this.value) window.location.href=this.value;">
+          {% for d in all_dates %}
+          <option value="{{ base_path }}reports/{{ d }}.html" {% if d == report.report_date %}selected{% endif %}>
+            {{ d }}{% if loop.first %}（最新）{% endif %}
+          </option>
+          {% endfor %}
+        </select>
+        {% endif %}
+        <a class="btn" href="{{ base_path }}archive.html">历史归档</a>
+        {% if not is_latest %}
+        <a class="btn" href="{{ base_path }}index.html">返回最新</a>
+        {% endif %}
+        <button class="btn" type="button" id="theme-toggle">深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-pills" aria-label="市场快速导航">
+      {% for sec in report.sections %}
+      <a class="nav-pill" href="#market-{{ sec.key }}">{{ sec.icon }} {{ sec.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="meta-row">
+      <span>生成时间：{{ report.generated_at }}（{{ report.timezone }}）</span>
+      <span>配色规则：{% if report.color_scheme == 'cn' %}红涨绿跌{% else %}绿涨红跌{% endif %} · 数据仅供参考，不构成投资建议</span>
+    </div>
+
+    {% if report.highlights %}
+    <section class="kpi-grid" aria-label="核心市场风向标">
+      {% for q in report.highlights %}
+      {% set dir = q.change_pct | direction %}
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-name">{{ q.name }}</span>
+          <span>{{ q.symbol }}</span>
+        </div>
+        <div class="kpi-price">{{ q.price | fmt_price(q.unit) }}</div>
+        <div class="kpi-foot">
+          <span class="pill-{{ dir }}">{{ q.change_pct | fmt_pct }}</span>
+          {% if q.sparkline_svg %}
+          <span>{{ q.sparkline_svg | safe }}</span>
+          {% else %}
+          <span style="color: var(--text-muted); font-size: 12px;">{{ q.as_of_date or '--' }}</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="overview-grid" aria-label="今日速览">
+      <div class="panel">
+        <h3>涨幅前列（Top 3）</h3>
+        <ul class="rank-list">
+          {% for q in report.top_gainers %}
+          <li class="rank-item">
+            <span><strong>{{ q.name }}</strong><span class="rank-sub">{{ q.symbol }}</span></span>
+            <span class="text-{{ q.change_pct | direction }}">{{ q.change_pct | fmt_pct }}</span>
+          </li>
+          {% else %}
+          <li class="rank-item"><span class="rank-sub">暂无上涨标的</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>跌幅前列（Top 3）</h3>
+        <ul class="rank-list">
+          {% for q in report.top_losers %}
+          <li class="rank-item">
+            <span><strong>{{ q.name }}</strong><span class="rank-sub">{{ q.symbol }}</span></span>
+            <span class="text-{{ q.change_pct | direction }}">{{ q.change_pct | fmt_pct }}</span>
+          </li>
+          {% else %}
+          <li class="rank-item"><span class="rank-sub">暂无下跌标的</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>情绪与市场宽度</h3>
+        <ul class="rank-list">
+          {% for note in report.sentiment_notes %}
+          <li class="rank-item">
+            <span style="color: var(--text-muted);">{{ note.label }}</span>
+            <strong>{{ note.value }}</strong>
+          </li>
+          {% else %}
+          <li class="rank-item"><span class="rank-sub">暂无附加指标</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {% for sec in report.sections %}
+    <section class="section-card" id="market-{{ sec.key }}">
+      <div class="section-header">
+        <h2 class="section-title">{{ sec.icon }} {{ sec.name }}</h2>
+        <span class="status-tag {% if sec.is_closed_today %}closed{% endif %}">{{ sec.status_note }}</span>
+      </div>
+
+      {% if sec.extra_metrics %}
+      <div class="extra-bar">
+        {% for m in sec.extra_metrics %}
+        <div class="extra-chip"><span>{{ m.label }}:</span><strong>{{ m.value }}</strong></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>名称 / 代码</th>
+              <th>最新价</th>
+              <th>涨跌额</th>
+              <th>涨跌幅</th>
+              <th>近期走势</th>
+              <th>数据日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for q in sec.quotes %}
+            {% set dir = q.change_pct | direction %}
+            <tr>
+              <td>
+                <span class="asset-name">{{ q.name }}</span>
+                <span class="asset-sym">{{ q.symbol }}</span>
+              </td>
+              {% if q.status == 'ok' %}
+              <td><strong>{{ q.price | fmt_price(q.unit) }}</strong></td>
+              <td class="text-{{ dir }}">{{ q.change | fmt_change(q.unit) }}</td>
+              <td><span class="pill-{{ dir }}">{{ q.change_pct | fmt_pct }}</span></td>
+              <td style="width: 110px;">{% if q.sparkline_svg %}{{ q.sparkline_svg | safe }}{% else %}--{% endif %}</td>
+              <td style="color: var(--text-muted); font-size: 13px;">{{ q.as_of_date or '--' }}</td>
+              {% else %}
+              <td colspan="5" class="err-msg">数据暂不可用（{{ q.error or '获取失败' }}）</td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endfor %}
+
+    {% if report.warnings %}
+    <div class="warnings-box">
+      <strong>数据源提示</strong>
+      <ul>
+        {% for w in report.warnings %}
+        <li>{{ w }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <footer>
+      由 GitHub Actions 自动抓取并构建静态页面 · 仅供信息整理参考
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const saved = localStorage.getItem("market_theme");
+      if (saved === "dark") {
+        root.setAttribute("data-theme", "dark");
+        btn.textContent = "浅色模式";
+      }
+      btn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          localStorage.setItem("market_theme", "light");
+          btn.textContent = "深色模式";
+        } else {
+          root.setAttribute("data-theme", "dark");
+          localStorage.setItem("market_theme", "dark");
+          btn.textContent = "浅色模式";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

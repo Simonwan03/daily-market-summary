@@ -1,0 +1,9 @@
+longbridge>=3.0.0
+yfinance>=0.2.50
+akshare>=1.15.0
+requests>=2.32.0
+PyYAML>=6.0.2
+Jinja2>=3.1.4
+pandas>=2.2.0
+tzdata>=2024.1
+pytest>=8.3.0
