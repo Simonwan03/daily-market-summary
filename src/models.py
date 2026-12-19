@@ -220,6 +220,7 @@ class DailyReport:
     calendar_events: list[CalendarEvent] = field(default_factory=list)
     option_structures: list[OptionStructure] = field(default_factory=list)
     cot_positions: list[CotPosition] = field(default_factory=list)
+    us_dashboard: dict[str, Any] = field(default_factory=dict)
     heatmaps: list[HeatmapDataset] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -238,6 +239,7 @@ class DailyReport:
             "calendar_events": [e.to_dict() for e in self.calendar_events],
             "option_structures": [o.to_dict() for o in self.option_structures],
             "cot_positions": [c.to_dict() for c in self.cot_positions],
+            "us_dashboard": self.us_dashboard,
             "heatmaps": [h.to_dict() for h in self.heatmaps],
             "warnings": self.warnings,
         }
@@ -258,6 +260,7 @@ class DailyReport:
             calendar_events=[CalendarEvent.from_dict(e) for e in data.get("calendar_events", [])],
             option_structures=[OptionStructure.from_dict(o) for o in data.get("option_structures", [])],
             cot_positions=[CotPosition.from_dict(c) for c in data.get("cot_positions", [])],
+            us_dashboard=data.get("us_dashboard", {}),
             heatmaps=[HeatmapDataset.from_dict(h) for h in data.get("heatmaps", [])],
             warnings=data.get("warnings", []),
         )

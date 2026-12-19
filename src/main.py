@@ -227,6 +227,16 @@ def main(argv: list[str] | None = None) -> int:
         heatmaps=heatmaps,
     )
 
+    if heatmaps and report_cfg.get("enable_us_dashboard", False):
+        from src.us_dashboard import build_dashboard
+
+        try:
+            report.us_dashboard = build_dashboard(heatmaps, now)
+        except Exception:
+            logger.exception("US dashboard unavailable")
+        if not report.us_dashboard:
+            report.warnings.append("美股日线暂不可用，已跳过收盘分析。")
+
     data_dir = Path(args.data_dir)
     templates_dir = Path(args.templates_dir)
     dist_dir = Path(args.dist_dir)

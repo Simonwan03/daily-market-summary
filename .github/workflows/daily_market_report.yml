@@ -47,6 +47,16 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Set US cache date
+        run: |
+          python -c "from datetime import datetime, timezone; from src.us_dashboard import close_cutoff; print('US_DAY=' + close_cutoff(datetime.now(timezone.utc)))" >> "$GITHUB_ENV"
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache/us
+          key: us-bars-v1-${{ env.US_DAY }}
+          restore-keys: us-bars-v1-
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip

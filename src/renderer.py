@@ -32,6 +32,7 @@ def _create_jinja_env(templates_dir: Path) -> Environment:
     env.filters["fmt_int"] = format_int
     env.filters["fmt_signed_int"] = format_signed_int
     env.filters["direction"] = change_direction
+    env.globals["sparkline"] = build_sparkline_svg
     return env
 
 

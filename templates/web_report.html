@@ -708,6 +708,7 @@
       font-size: 12px;
       color: var(--text-muted);
     }
+    {% include 'us_dashboard.css' %}
   </style>
 </head>
 <body>
@@ -737,7 +738,14 @@
   </header>
 
   <main class="container">
+    {% import 'us_dashboard.html' as dashboard with context %}
+    {% set us = report.us_dashboard %}
     <nav class="nav-pills" aria-label="市场快速导航">
+      {% if us %}
+      <a class="nav-pill" href="#us-close">美股广度</a>
+      <a class="nav-pill" href="#us-sectors">行业与风格</a>
+      <a class="nav-pill" href="#us-scanner">个股异动</a>
+      {% endif %}
       {% if report.heatmaps %}
       <a class="nav-pill" href="#heatmap-section">🗺️ SPY / QQQ 热力图</a>
       {% endif %}
@@ -773,6 +781,7 @@
     </section>
     {% endif %}
 
+    {% if us %}{{ dashboard.overview(us) }}{% endif %}
     {% if report.highlights %}
     <section class="kpi-grid" aria-label="核心市场风向标">
       {% for q in report.highlights %}
@@ -797,6 +806,19 @@
     {% endif %}
 
     {% if report.heatmaps %}
+    {% macro map_controls() %}
+    <div class="us-controls">
+      {% if us %}
+      <select class="hm-btn" data-map-setting="period" aria-label="热力图周期">
+        <option value="latest">最新报价</option>
+        {% for k in ['1D','5D','1M','3M','YTD'] %}<option value="{{ k }}">{{ k }} · {{ us.day }}</option>{% endfor %}
+      </select>
+      {% endif %}
+      <select class="hm-btn" data-map-setting="layout" aria-label="热力图模式">
+        <option value="weight">参考权重</option><option value="equal">等面积</option><option value="impact">估算贡献</option>
+      </select>
+    </div>
+    {% endmacro %}
     <section class="heatmap-card" id="heatmap-section" aria-label="SPY 与 QQQ 权重涨跌热力图">
       <div class="hm-toolbar">
         <div class="hm-left">
@@ -808,6 +830,7 @@
           </div>
         </div>
         <div class="hm-right">
+          {{ map_controls() }}
           <label class="hm-check">
             <input type="checkbox" id="hm-sector-toggle" />
             <span>按板块分组</span>
@@ -829,10 +852,11 @@
         <span id="hm-hint-text">支持滚轮缩放、鼠标拖拽平移；勾选「按板块分组」后点击板块标题可下钻放大</span>
       </div>
 
+      <div class="hm-subbar" data-map-rank></div>
       <div class="hm-body" id="hm-inline-body"></div>
 
       <div class="hm-legend">
-        <span>按指数权重面积排列 · 数据来源：长桥实时 / yfinance</span>
+        <span>静态样本权重 · 最新报价含可能的延时或盘外交易 · 收盘周期采用 yfinance</span>
         <div class="hm-scale" id="hm-legend-scale"></div>
       </div>
     </section>
@@ -849,16 +873,19 @@
             </div>
           </div>
           <div class="hm-right">
+          {{ map_controls() }}
             <label class="hm-check">
               <input type="checkbox" id="hm-modal-sector" />
               <span>按板块分组</span>
             </label>
+            <button type="button" class="hm-btn" id="hm-modal-back" hidden>返回全部</button>
             <button type="button" class="hm-btn" id="hm-modal-zin">＋</button>
             <button type="button" class="hm-btn" id="hm-modal-zout">－</button>
             <button type="button" class="hm-btn" id="hm-modal-zreset">100%</button>
             <button type="button" class="hm-btn primary" id="hm-modal-close">✕ 关闭（ESC）</button>
           </div>
         </div>
+        <div class="hm-subbar" data-map-rank></div>
         <div class="hm-modal-body" id="hm-modal-body"></div>
       </div>
     </div>
@@ -866,6 +893,7 @@
     <div class="hm-tooltip" id="hm-tooltip"></div>
     {% endif %}
 
+    {% if us %}{{ dashboard.details(us) }}{% endif %}
     {% if report.sentiment_notes %}
     <section class="signals-panel" aria-label="宏观信号与风险情绪">
       <h3>宏观信号与风险情绪</h3>
@@ -1094,13 +1122,16 @@
       const HEATMAPS = {{ heatmaps_json | safe }};
       if (!Array.isArray(HEATMAPS) || HEATMAPS.length === 0) return;
 
+      const daily = {{ us.stocks|tojson if us else '{}' }};
       const byKey = {};
       HEATMAPS.forEach((d) => { byKey[d.key] = d; });
 
       const state = {
         mode: byKey.SPY ? "SPY" : HEATMAPS[0].key,
         bySector: false,
-        colorMode: "us", // "us" (绿涨红跌, Finviz风格) | "cn" (红涨绿跌)
+        period: "latest",
+        layout: "weight",
+        colorMode: "{{ report.color_scheme }}", // "us" (绿涨红跌, Finviz风格) | "cn" (红涨绿跌)
         drillSector: null,
         modalOpen: false,
         zoom: { scale: 1, tx: 0, ty: 0 },
@@ -1127,8 +1158,32 @@
         ],
       };
 
+      function unit() { return state.layout === "impact" ? "pp" : "%"; }
+
+      function updateDataset(ds) {
+        const tiles = ds.tiles.map(t => {
+          const close = daily[t.symbol];
+          const latest = state.period === "latest";
+          const change = latest ? t.change_pct : close?.changes[state.period] ?? null;
+          const impact = change == null ? null : change * t.weight / 100;
+          return {...t, price: latest ? t.price : close?.price ?? null, impact,
+            area: state.layout === "equal" ? 1 : t.weight,
+            change_pct: state.layout === "impact" ? impact : change};
+        }).filter(t => !state.drillSector || t.sector === state.drillSector);
+        const valid = tiles.filter(t => t.impact != null);
+        const up = valid.filter(t => t.impact > 0).length;
+        const down = valid.filter(t => t.impact < 0).length;
+        const leaders = valid.sort((a,b) => Math.abs(b.impact)-Math.abs(a.impact)).slice(0, 5)
+          .map(t => t.symbol + " " + (t.impact > 0 ? "+" : "") + t.impact.toFixed(3) + "pp");
+        byKey[ds.key] = {...ds, tiles, up_count:up, down_count:down,
+          summary:ds.key + " 涨 " + up + " / 平 " + (valid.length-up-down) + " / 跌 " + down +
+            " · 有效 " + valid.length + "/" + tiles.length,
+          leaders:ds.key + " " + (leaders.join("　") || "暂无数据")};
+      }
+
       function tileColor(chg) {
         if (chg === null || chg === undefined || Number.isNaN(chg)) return "#334155";
+        if (state.layout === "impact") chg *= 100;
         const stops = PALETTES[state.colorMode];
         for (const s of stops) {
           if (chg >= s.min) return s.bg;
@@ -1205,7 +1260,7 @@
       function showTooltip(e, tile) {
         const chgStr = tile.change_pct === null || tile.change_pct === undefined
           ? "--"
-          : `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(2)}%`;
+          : `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(state.layout === "impact" ? 3 : 2)}${unit()}`;
         const priceStr = tile.price === null || tile.price === undefined
           ? "--"
           : `$${tile.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -1213,8 +1268,8 @@
           `<div class="hm-tt-head">${tile.symbol} · ${tile.name}</div>` +
           `<div class="hm-tt-row"><span>板块</span><strong>${tile.sector}</strong></div>` +
           `<div class="hm-tt-row"><span>参考权重</span><strong>${tile.weight}%</strong></div>` +
-          `<div class="hm-tt-row"><span>最新价</span><strong>${priceStr}</strong></div>` +
-          `<div class="hm-tt-row"><span>涨跌幅</span><strong style="color:${tileColor(tile.change_pct)}">${chgStr}</strong></div>`;
+          `<div class="hm-tt-row"><span>${state.period === "latest" ? "最新价" : "收盘价"}</span><strong>${priceStr}</strong></div>` +
+          `<div class="hm-tt-row"><span>${state.layout === "impact" ? "估算贡献" : "涨跌幅"}</span><strong style="color:${tileColor(tile.change_pct)}">${chgStr}</strong></div>`;
         tooltip.style.display = "block";
         moveTooltip(e);
       }
@@ -1237,7 +1292,7 @@
 
         if (!bySector || state.drillSector) {
           const rects = squarify(
-            filtered.map((t) => ({ value: t.weight, tile: t })),
+            filtered.map((t) => ({ value: t.area, tile: t })),
             0, 0, width, height
           );
           rects.forEach((r) => stage.appendChild(createTileEl(r.item.tile, r.x, r.y, r.w, r.h)));
@@ -1247,7 +1302,7 @@
         const groupsMap = {};
         filtered.forEach((t) => {
           if (!groupsMap[t.sector]) groupsMap[t.sector] = { sector: t.sector, value: 0, tiles: [] };
-          groupsMap[t.sector].value += t.weight;
+          groupsMap[t.sector].value += t.area;
           groupsMap[t.sector].tiles.push(t);
         });
         const sectorRects = squarify(Object.values(groupsMap), 0, 0, width, height);
@@ -1281,7 +1336,7 @@
           inner.style.height = Math.max(0, sr.h - headH) + "px";
 
           const subRects = squarify(
-            sr.item.tiles.map((t) => ({ value: t.weight, tile: t })),
+            sr.item.tiles.map((t) => ({ value: t.area, tile: t })),
             0, 0, sr.w, Math.max(0, sr.h - headH)
           );
           subRects.forEach((r) => inner.appendChild(createTileEl(r.item.tile, r.x, r.y, r.w, r.h)));
@@ -1314,7 +1369,7 @@
             const chg = document.createElement("div");
             chg.className = "hm-tile-chg";
             chg.style.fontSize = chgSize + "px";
-            chg.textContent = `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(2)}%`;
+            chg.textContent = `${tile.change_pct >= 0 ? "+" : ""}${tile.change_pct.toFixed(state.layout === "impact" ? 3 : 2)}${unit()}`;
             el.appendChild(chg);
           }
         }
@@ -1385,21 +1440,22 @@
         }, { passive: false });
 
         let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
-        vp.addEventListener("mousedown", function (e) {
+        vp.addEventListener("pointerdown", function (e) {
           if (state.zoom.scale <= 1) return;
+          vp.setPointerCapture(e.pointerId);
           dragging = true;
           sx = e.clientX; sy = e.clientY;
           stx = state.zoom.tx; sty = state.zoom.ty;
           vp.classList.add("dragging");
         });
-        window.addEventListener("mousemove", function (e) {
+        vp.addEventListener("pointermove", function (e) {
           if (!dragging) return;
           state.zoom.tx = stx + (e.clientX - sx);
           state.zoom.ty = sty + (e.clientY - sy);
           clampPan(vp);
           applyZoom();
         });
-        window.addEventListener("mouseup", function () {
+        vp.addEventListener("lostpointercapture", function () {
           if (dragging) {
             dragging = false;
             vp.classList.remove("dragging");
@@ -1465,7 +1521,7 @@
         if (!el) return;
         const stops = PALETTES[state.colorMode].slice().reverse();
         el.innerHTML = stops
-          .map((s) => `<span class="hm-swatch" style="background:${s.bg}">${s.label}</span>`)
+          .map((s) => `<span class="hm-swatch" style="background:${s.bg}">${state.layout === "impact" ? (s.min === -999 ? "< -0.03" : "≥ " + s.min/100) + "pp" : s.label}</span>`)
           .join("");
       }
 
@@ -1474,14 +1530,16 @@
           ? HEATMAPS.map((d) => d.key)
           : [state.mode];
 
+        HEATMAPS.forEach(updateDataset);
+        document.querySelectorAll("[data-map-rank]").forEach(el => {
+          el.textContent = "静态权重 × 涨跌幅 · 估算贡献绝对值前五（百分点）　" +
+            keys.map(k => byKey[k]?.leaders).filter(Boolean).join("　|　");
+        });
         // Update breadth text
         const breadthEl = document.getElementById("hm-breadth-text");
         if (breadthEl) {
           breadthEl.textContent = keys
-            .map((k) => {
-              const d = byKey[k];
-              return d ? `${d.key} 权重股：涨 ${d.up_count} / 跌 ${d.down_count}（共 ${d.tiles.length} 只）` : "";
-            })
+            .map(k => byKey[k]?.summary)
             .filter(Boolean)
             .join("  ·  ");
         }
@@ -1494,6 +1552,7 @@
           drillName.textContent = state.drillSector || "";
         }
 
+        document.getElementById("hm-modal-back").hidden = !state.drillSector;
         // Sync tab states
         document.querySelectorAll("[data-hm-mode]").forEach((b) => {
           b.classList.toggle("active", b.dataset.hmMode === state.mode);
@@ -1520,6 +1579,16 @@
         }
       }
 
+      document.querySelectorAll("[data-map-setting]").forEach(el => {
+        el.addEventListener("change", () => {
+          state[el.dataset.mapSetting] = el.value;
+          document.querySelectorAll("[data-map-setting]").forEach(other => {
+            other.value = state[other.dataset.mapSetting];
+          });
+          resetZoom();
+          renderAll();
+        });
+      });
       // Wire controls
       document.querySelectorAll("[data-hm-mode]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1546,6 +1615,9 @@
       };
       document.getElementById("hm-sector-toggle")?.addEventListener("change", (e) => onSectorChange(e.target.checked));
       document.getElementById("hm-modal-sector")?.addEventListener("change", (e) => onSectorChange(e.target.checked));
+      document.getElementById("hm-modal-back").addEventListener("click", () => {
+        document.getElementById("hm-drill-back").click();
+      });
       document.getElementById("hm-drill-back")?.addEventListener("click", () => {
         state.drillSector = null;
         resetZoom();

@@ -1,0 +1,74 @@
+{% macro delta(v, suffix='%') -%}
+<span style="color:var(--{{ v|direction }})">{{ ('%+.2f'|format(v)) ~ suffix if v is not none else '—' }}</span>
+{%- endmacro %}
+{% macro overview(us) %}
+<section class="section-card us" id="us-close">
+  <header class="section-header"><h2 class="section-title">美股收盘 · {{ us.day }}</h2>
+    <small>纽约交易日 · yfinance 日线 · 与下方最新报价分开计算</small></header>
+  <div class="us-grid">
+  {% for q in us.core %}
+    <div><small>{{ {'^TNX':'US10Y', '^VIX':'VIX'}.get(q.symbol, q.symbol) }}</small>
+      <strong>{{ q.price|fmt_price('%' if q.symbol=='^TNX' else '') }}</strong>
+      {{ delta(q.change) }}
+    </div>
+  {% endfor %}
+  </div>
+  <header class="section-header"><h2 class="section-title">市场广度 · 权重股样本</h2>
+    <small>均线上方占比 · 括号内为有效数 · 新高低按 252 日收盘价</small></header>
+  {% for b in us.breadth %}
+  <div class="us-grid">
+    <div><b>{{ b.key }} · {{ b.valid }}/{{ b.total }}</b>
+      <small>涨 {{ b.up }}　平 {{ b.valid-b.up-b.down }}　跌 {{ b.down }}</small>
+      {% if b.valid %}<div class="us-bar"><i style="width:{{ 100*b.up/b.valid }}%"></i><i style="background:var(--down);width:{{ 100*b.down/b.valid }}%"></i></div>{% endif %}
+    </div>
+    <div><small>涨幅中位数</small><strong>{{ delta(b.median) }}</strong></div>
+    {% for k in ['MA20','MA50','MA200'] %}
+      {% set n,total=b.metrics[k] %}
+      <div><small>{{ k }} ({{ total }})</small><strong>{{ '%.1f%%'|format(100*n/total) if total else '—' }}</strong>
+      {% if total %}<div class="us-bar"><i style="background:var(--accent);width:{{ 100*n/total }}%"></i></div>{% endif %}</div>
+    {% endfor %}
+    <div><small>新高 / 新低 ({{ b.metrics.high[1] }})</small>
+      <strong>{{ (b.metrics.high[0] ~ ' / ' ~ b.metrics.low[0]) if b.metrics.high[1] else '—' }}</strong></div>
+  </div>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro details(us) %}
+<div class="us-pair us">
+<section class="section-card" id="us-sectors">
+  <header class="section-header"><h2 class="section-title">行业轮动</h2><small>{{ us.day }} · 按当日涨幅排序</small></header>
+  <div class="table-wrap"><table>
+    <thead><tr><th>行业 ETF</th>{% for k in us.sectors[0].changes %}<th>{{ k }}</th>{% endfor %}<th>月超额¹</th></tr></thead>
+    <tbody>{% for s in us.sectors %}
+      <tr><td>{{ s.name }} <small>{{ s.symbol }}</small></td>
+      {% for v in s.changes.values() %}
+        <td {% if v is not none %}style="background:color-mix(in srgb,var(--{{ v|direction }}) {{ [22, v|abs*3]|min }}%, transparent)"{% endif %}>{{ delta(v) }}</td>
+      {% endfor %}<td>{{ delta(s.edge,'pp') }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <small class="us-note">¹ 近 21 个交易日涨幅减去 SPY 同期涨幅，单位为百分点。3M 按 63 个交易日计算。</small>
+</section>
+<section class="section-card">
+  <header class="section-header"><h2 class="section-title">风格相对强弱</h2><small>以 SPY 为基准</small></header>
+  {% for s in us.styles %}
+    <div class="section-header"><div><b>{{ s.label }} · {{ s.symbol }}/SPY</b><br>
+      <small>1M {{ delta(s.month) }}　3M {{ delta(s.quarter) }}</small></div>
+      {{ sparkline(s.points,s.quarter,report.color_scheme,110,38)|safe }}</div>
+  {% else %}<small class="us-note">暂无完整的 63 日区间数据</small>{% endfor %}
+  <small class="us-note">近三个月的价格比率上升，表示该 ETF 跑赢 SPY。仅展示日线完整的组合。</small>
+</section>
+</div>
+<section class="section-card us" id="us-scanner">
+  <header class="section-header"><h2 class="section-title">个股异动 · {{ us.day }}</h2>
+    <small>合并样本去重 · 成交量 ≥ 前 20 日均量的两倍，或收盘突破前 20 日最高收盘价</small></header>
+  <div class="table-wrap"><table>
+    <thead><tr><th>代码</th><th>行业</th><th>收盘价</th><th>涨跌幅</th><th>量比 ↓</th><th>信号</th></tr></thead>
+    <tbody>{% for m in us.movers %}
+      <tr><td><b>{{ m.symbol }}</b></td><td>{{ m.sector }}</td><td>{{ m.price|fmt_price }}</td><td>{{ delta(m.change) }}</td>
+        <td>{{ '%.2f×'|format(m.rvol) if m.rvol is not none else '—' }}</td>
+        <td>{{ '放量 ' if m.rvol and m.rvol>=2 else '' }}{{ '突破' if m.breakout else '' }}</td></tr>
+    {% else %}<tr><td colspan="6">可用样本中暂无符合条件的个股</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endmacro %}

@@ -14,6 +14,7 @@ report:
   enable_fed_liquidity: true
   # 是否启用顶部交割日 / FOMC 倒计时日历
   enable_calendar_events: true
+  enable_us_dashboard: true
   # 长桥实时行情是否包含盘前 / 盘后 / 夜盘最新成交价
   longbridge_include_extended_hours: true
 

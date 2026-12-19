@@ -1,0 +1,16 @@
+.us { font-variant-numeric:tabular-nums; }
+.us small,.us-note { color:var(--text-muted);font-size:12px; }
+.us-note { display:block;padding:14px 16px; }
+.us-grid { display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--border); }
+.us-grid strong { display:block;font-size:19px;margin:3px 0; }
+.us-grid small { display:block; }
+.us-bar { height:5px;border-radius:4px;overflow:hidden;background:var(--surface-subtle);display:flex;justify-content:space-between;margin-top:8px; }
+.us-bar i { background:var(--up); }
+.us-pair { display:grid;grid-template-columns:minmax(0,2.4fr) minmax(300px,1fr);gap:16px; }
+.us-pair :is(td,th) { padding:9px 10px;font-size:13px; }
+.us .table-wrap { max-height:520px; }
+.us th { position:sticky;top:0;background:var(--surface-subtle); }
+.us-controls { display:flex;gap:6px;flex-wrap:wrap; }
+@media(max-width:1050px){.us-pair{grid-template-columns:100%}}
+@media(max-width:760px){.us-grid{grid-template-columns:repeat(3,1fr);padding:12px;gap:14px 6px}.us-grid strong{font-size:16px}}
+@media(max-width:440px){.us-grid{grid-template-columns:repeat(2,1fr)}}

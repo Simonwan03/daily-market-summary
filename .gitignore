@@ -6,3 +6,5 @@ venv/
 dist/
 .env
 .DS_Store
+.cache/us/
+/us-demo-local/
