@@ -1,35 +1,35 @@
 [
   {
     "date": "2026-12-20",
-    "generated_at": "2026-12-20 00:15",
+    "generated_at": "2026-12-20 10:13",
     "highlights": [
       {
-        "symbol": "000001.SS",
-        "name": "上证指数",
-        "price": "3,619.74",
-        "change_pct": "+0.10%",
+        "symbol": "DGS10",
+        "name": "美国 10年期国债收益率",
+        "price": "4.98%",
+        "change_pct": "-0.20%",
+        "direction": "down"
+      },
+      {
+        "symbol": "T10Y2Y",
+        "name": "美债 10Y-2Y 利差",
+        "price": "0.17%",
+        "change_pct": "-5.56%",
+        "direction": "down"
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": "106.29",
+        "change_pct": "+0.23%",
         "direction": "up"
       },
       {
-        "symbol": "^HSI",
-        "name": "恒生指数",
-        "price": "22,006.64",
-        "change_pct": "+0.61%",
-        "direction": "up"
-      },
-      {
-        "symbol": "^GSPC",
-        "name": "标普 500",
-        "price": "7,301.33",
-        "change_pct": "+1.46%",
-        "direction": "up"
-      },
-      {
-        "symbol": "^IXIC",
-        "name": "纳斯达克综合",
-        "price": "24,888.18",
-        "change_pct": "+1.92%",
-        "direction": "up"
+        "symbol": "CNY=X",
+        "name": "美元 / 人民币 (USD/CNY)",
+        "price": "6.70",
+        "change_pct": "-0.15%",
+        "direction": "down"
       }
     ]
   },
