@@ -1,0 +1,4867 @@
+{
+  "report_date": "2026-12-23",
+  "generated_at": "2026-12-23 11:32",
+  "title": "每日全球宏观行情看板",
+  "timezone": "Asia/Shanghai",
+  "color_scheme": "cn",
+  "highlights": [
+    {
+      "symbol": "DGS10",
+      "name": "美国 10年期国债收益率",
+      "market_key": "rates",
+      "price": 5.02,
+      "prev_close": 5.02,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "unit": "%",
+      "volume": null,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        4.92,
+        4.93,
+        4.88,
+        4.86,
+        4.84,
+        4.9,
+        4.99,
+        4.98,
+        5.02,
+        5.02
+      ],
+      "is_indicator": true,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.1 12.6,14.0 22.1,19.6 31.7,21.8 41.2,24.0 50.8,17.3 60.3,7.3 69.9,8.4 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#64748b\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.1 12.6,14.0 22.1,19.6 31.7,21.8 41.2,24.0 50.8,17.3 60.3,7.3 69.9,8.4 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#64748b\" /></svg>"
+    },
+    {
+      "symbol": "T10Y2Y",
+      "name": "美债 10Y-2Y 利差",
+      "market_key": "rates",
+      "price": 0.17,
+      "prev_close": 0.16,
+      "change": 0.010000000000000009,
+      "change_pct": 6.250000000000005,
+      "unit": "%",
+      "volume": null,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        0.14,
+        0.15,
+        0.14,
+        0.14,
+        0.17,
+        0.19,
+        0.18,
+        0.17,
+        0.16,
+        0.17
+      ],
+      "is_indicator": true,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,20.0 22.1,24.0 31.7,24.0 41.2,12.0 50.8,4.0 60.3,8.0 69.9,12.0 79.4,16.0 89.0,12.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,20.0 22.1,24.0 31.7,24.0 41.2,12.0 50.8,4.0 60.3,8.0 69.9,12.0 79.4,16.0 89.0,12.0\" /><circle cx=\"89.0\" cy=\"12.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "name": "美元指数 (DXY)",
+      "market_key": "fx",
+      "price": 106.21800231933594,
+      "prev_close": 106.16000366210938,
+      "change": 0.0579986572265625,
+      "change_pct": 0.0546332471984111,
+      "unit": "",
+      "volume": null,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        104.6500015258789,
+        105.66999816894531,
+        105.51000213623047,
+        105.91999816894531,
+        105.72000122070312,
+        106.62000274658203,
+        106.05000305175781,
+        106.29000091552734,
+        106.16000366210938,
+        106.21800231933594
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,13.6 22.1,15.3 31.7,11.1 41.2,13.1 50.8,4.0 60.3,9.8 69.9,7.4 79.4,8.7 89.0,8.1 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,13.6 22.1,15.3 31.7,11.1 41.2,13.1 50.8,4.0 60.3,9.8 69.9,7.4 79.4,8.7 89.0,8.1\" /><circle cx=\"89.0\" cy=\"8.1\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "CNY=X",
+      "name": "美元 / 人民币 (USD/CNY)",
+      "market_key": "fx",
+      "price": 6.705900192260742,
+      "prev_close": 6.7052001953125,
+      "change": 0.0006999969482421875,
+      "change_pct": 0.010439612954905423,
+      "unit": "",
+      "volume": null,
+      "market_cap": null,
+      "as_of_date": "2026-12-23",
+      "history_7d": [
+        6.673900127410889,
+        6.678100109100342,
+        6.678100109100342,
+        6.678100109100342,
+        6.700399875640869,
+        6.710999965667725,
+        6.7052001953125,
+        6.7052001953125,
+        6.7052001953125,
+        6.705900192260742
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,21.7 22.1,21.7 31.7,21.7 41.2,9.7 50.8,4.0 60.3,7.1 69.9,7.1 79.4,7.1 89.0,6.7 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,21.7 22.1,21.7 31.7,21.7 41.2,9.7 50.8,4.0 60.3,7.1 69.9,7.1 79.4,7.1 89.0,6.7\" /><circle cx=\"89.0\" cy=\"6.7\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "GC=F",
+      "name": "COMEX 黄金",
+      "market_key": "commodities",
+      "price": 3617.39990234375,
+      "prev_close": 3635.89990234375,
+      "change": -18.5,
+      "change_pct": -0.5088148875626266,
+      "unit": "$",
+      "volume": 9340.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        3801.800048828125,
+        3745.800048828125,
+        3743.699951171875,
+        3689.60009765625,
+        3738.10009765625,
+        3638.800048828125,
+        3734.60009765625,
+        3677.89990234375,
+        3635.89990234375,
+        3617.39990234375
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,10.1 22.1,10.3 31.7,16.2 41.2,10.9 50.8,21.7 60.3,11.3 69.9,17.4 79.4,22.0 89.0,24.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,10.1 22.1,10.3 31.7,16.2 41.2,10.9 50.8,21.7 60.3,11.3 69.9,17.4 79.4,22.0 89.0,24.0\" /><circle cx=\"89.0\" cy=\"24.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+    },
+    {
+      "symbol": "CL=F",
+      "name": "WTI 原油",
+      "market_key": "commodities",
+      "price": 84.08999633789062,
+      "prev_close": 81.94000244140625,
+      "change": 2.149993896484375,
+      "change_pct": 2.623863598273377,
+      "unit": "$",
+      "volume": 7076.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        82.01000213623047,
+        81.91000366210938,
+        77.19999694824219,
+        77.5199966430664,
+        76.08000183105469,
+        78.33999633789062,
+        81.51000213623047,
+        81.25,
+        81.94000244140625,
+        84.08999633789062
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "^GSPC",
+      "name": "标普 500",
+      "market_key": "indices",
+      "price": 7318.07,
+      "prev_close": 7349.16,
+      "change": -31.090000000000146,
+      "change_pct": -0.4230415448840431,
+      "unit": "",
+      "volume": 2775605333.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        7258.07,
+        7046.57,
+        7066.17,
+        6984.58,
+        6893.46,
+        6974.08,
+        7196.6,
+        7301.33,
+        7349.16,
+        7318.07
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,8.0 12.6,17.3 22.1,16.4 31.7,20.0 41.2,24.0 50.8,20.5 60.3,10.7 69.9,6.1 79.4,4.0 89.0,5.4 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,8.0 12.6,17.3 22.1,16.4 31.7,20.0 41.2,24.0 50.8,20.5 60.3,10.7 69.9,6.1 79.4,4.0 89.0,5.4\" /><circle cx=\"89.0\" cy=\"5.4\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+    },
+    {
+      "symbol": "BTC",
+      "name": "比特币 (BTC)",
+      "market_key": "crypto",
+      "price": 46980.0,
+      "prev_close": 45629.28,
+      "change": 1350.72,
+      "change_pct": 2.984,
+      "unit": "$",
+      "volume": 35182816332.0,
+      "market_cap": 945448520329.0,
+      "as_of_date": "2026-12-23",
+      "history_7d": [
+        44798.912151779674,
+        42667.4222230905,
+        44864.123521704794,
+        45200.29928595732,
+        45275.224582727686,
+        47029.54972923611,
+        47183.960044368134,
+        46480.821321937416,
+        45559.15001009599,
+        44795.25835449603,
+        45569.70094586912,
+        47181.94638689248
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    }
+  ],
+  "sections": [
+    {
+      "key": "rates",
+      "name": "利率、通胀与美元资金面",
+      "icon": "🏦",
+      "quotes": [
+        {
+          "symbol": "DGS3M",
+          "name": "美国 3个月国债收益率",
+          "market_key": "rates",
+          "price": 4.45,
+          "prev_close": 4.45,
+          "change": 0.0,
+          "change_pct": 0.0,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            4.38,
+            4.36,
+            4.37,
+            4.39,
+            4.39,
+            4.39,
+            4.4,
+            4.42,
+            4.45,
+            4.45
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,19.6 12.6,24.0 22.1,21.8 31.7,17.3 41.2,17.3 50.8,17.3 60.3,15.1 69.9,10.7 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#64748b\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,19.6 12.6,24.0 22.1,21.8 31.7,17.3 41.2,17.3 50.8,17.3 60.3,15.1 69.9,10.7 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#64748b\" /></svg>"
+        },
+        {
+          "symbol": "DGS2",
+          "name": "美国 2年期国债收益率",
+          "market_key": "rates",
+          "price": 4.85,
+          "prev_close": 4.86,
+          "change": -0.010000000000000675,
+          "change_pct": -0.20576131687244187,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            4.78,
+            4.78,
+            4.74,
+            4.72,
+            4.67,
+            4.71,
+            4.81,
+            4.81,
+            4.86,
+            4.85
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,12.4 12.6,12.4 22.1,16.6 31.7,18.7 41.2,24.0 50.8,19.8 60.3,9.3 69.9,9.3 79.4,4.0 89.0,5.1 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,12.4 12.6,12.4 22.1,16.6 31.7,18.7 41.2,24.0 50.8,19.8 60.3,9.3 69.9,9.3 79.4,4.0 89.0,5.1\" /><circle cx=\"89.0\" cy=\"5.1\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "DGS10",
+          "name": "美国 10年期国债收益率",
+          "market_key": "rates",
+          "price": 5.02,
+          "prev_close": 5.02,
+          "change": 0.0,
+          "change_pct": 0.0,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            4.92,
+            4.93,
+            4.88,
+            4.86,
+            4.84,
+            4.9,
+            4.99,
+            4.98,
+            5.02,
+            5.02
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.1 12.6,14.0 22.1,19.6 31.7,21.8 41.2,24.0 50.8,17.3 60.3,7.3 69.9,8.4 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#64748b\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.1 12.6,14.0 22.1,19.6 31.7,21.8 41.2,24.0 50.8,17.3 60.3,7.3 69.9,8.4 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#64748b\" /></svg>"
+        },
+        {
+          "symbol": "DGS30",
+          "name": "美国 30年期国债收益率",
+          "market_key": "rates",
+          "price": 5.41,
+          "prev_close": 5.41,
+          "change": 0.0,
+          "change_pct": 0.0,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            5.31,
+            5.3,
+            5.26,
+            5.24,
+            5.24,
+            5.3,
+            5.38,
+            5.37,
+            5.41,
+            5.41
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.8 12.6,16.9 22.1,21.6 31.7,24.0 41.2,24.0 50.8,16.9 60.3,7.5 69.9,8.7 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#64748b\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.8 12.6,16.9 22.1,21.6 31.7,24.0 41.2,24.0 50.8,16.9 60.3,7.5 69.9,8.7 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#64748b\" /></svg>"
+        },
+        {
+          "symbol": "T10Y2Y",
+          "name": "美债 10Y-2Y 利差",
+          "market_key": "rates",
+          "price": 0.17,
+          "prev_close": 0.16,
+          "change": 0.010000000000000009,
+          "change_pct": 6.250000000000005,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            0.14,
+            0.15,
+            0.14,
+            0.14,
+            0.17,
+            0.19,
+            0.18,
+            0.17,
+            0.16,
+            0.17
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,20.0 22.1,24.0 31.7,24.0 41.2,12.0 50.8,4.0 60.3,8.0 69.9,12.0 79.4,16.0 89.0,12.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,20.0 22.1,24.0 31.7,24.0 41.2,12.0 50.8,4.0 60.3,8.0 69.9,12.0 79.4,16.0 89.0,12.0\" /><circle cx=\"89.0\" cy=\"12.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "DFII10",
+          "name": "美国 10年期实际利率 (TIPS)",
+          "market_key": "rates",
+          "price": 2.86,
+          "prev_close": 2.87,
+          "change": -0.010000000000000231,
+          "change_pct": -0.34843205574913694,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            2.81,
+            2.8,
+            2.79,
+            2.78,
+            2.77,
+            2.81,
+            2.86,
+            2.84,
+            2.87,
+            2.86
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,16.0 12.6,18.0 22.1,20.0 31.7,22.0 41.2,24.0 50.8,16.0 60.3,6.0 69.9,10.0 79.4,4.0 89.0,6.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,16.0 12.6,18.0 22.1,20.0 31.7,22.0 41.2,24.0 50.8,16.0 60.3,6.0 69.9,10.0 79.4,4.0 89.0,6.0\" /><circle cx=\"89.0\" cy=\"6.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "T10YIE",
+          "name": "美国 10年期通胀预期",
+          "market_key": "rates",
+          "price": 2.16,
+          "prev_close": 2.15,
+          "change": 0.010000000000000231,
+          "change_pct": 0.4651162790697782,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            2.11,
+            2.13,
+            2.09,
+            2.08,
+            2.07,
+            2.09,
+            2.13,
+            2.14,
+            2.15,
+            2.16
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.1 12.6,10.7 22.1,19.6 31.7,21.8 41.2,24.0 50.8,19.6 60.3,10.7 69.9,8.4 79.4,6.2 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.1 12.6,10.7 22.1,19.6 31.7,21.8 41.2,24.0 50.8,19.6 60.3,10.7 69.9,8.4 79.4,6.2 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "EFFR",
+          "name": "美联储有效联邦基金利率 (EFFR)",
+          "market_key": "rates",
+          "price": 4.14,
+          "prev_close": 4.14,
+          "change": 0.0,
+          "change_pct": 0.0,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-21",
+          "history_7d": [
+            3.89,
+            3.89,
+            4.14,
+            4.14,
+            4.14,
+            4.14,
+            4.14,
+            4.14,
+            4.14,
+            4.14
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,24.0 22.1,4.0 31.7,4.0 41.2,4.0 50.8,4.0 60.3,4.0 69.9,4.0 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#64748b\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,24.0 22.1,4.0 31.7,4.0 41.2,4.0 50.8,4.0 60.3,4.0 69.9,4.0 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#64748b\" /></svg>"
+        },
+        {
+          "symbol": "SOFR",
+          "name": "美元担保隔夜融资利率 (SOFR)",
+          "market_key": "rates",
+          "price": 4.17,
+          "prev_close": 4.18,
+          "change": -0.009999999999999787,
+          "change_pct": -0.23923444976076047,
+          "unit": "%",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-21",
+          "history_7d": [
+            3.91,
+            3.91,
+            4.15,
+            4.13,
+            4.14,
+            4.2,
+            4.18,
+            4.17,
+            4.18,
+            4.17
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,24.0 22.1,7.4 31.7,8.8 41.2,8.1 50.8,4.0 60.3,5.4 69.9,6.1 79.4,5.4 89.0,6.1 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,24.0 22.1,7.4 31.7,8.8 41.2,8.1 50.8,4.0 60.3,5.4 69.9,6.1 79.4,5.4 89.0,6.1\" /><circle cx=\"89.0\" cy=\"6.1\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        }
+      ],
+      "latest_trade_date": "2026-12-22",
+      "is_closed_today": false,
+      "status_note": "美国财政部 & 纽约联储 · 截至 2026-12-22",
+      "extra_metrics": [
+        {
+          "label": "财政部 TGA 账户余额",
+          "value": "$916.2B（5日变动 -19.5B）（2026-12-21）"
+        },
+        {
+          "label": "美联储隔夜逆回购 (ON RRP)",
+          "value": "$0.26B（日变动 -0.0B）（2026-12-22）"
+        }
+      ]
+    },
+    {
+      "key": "fx",
+      "name": "全球核心汇率",
+      "icon": "💱",
+      "quotes": [
+        {
+          "symbol": "DX-Y.NYB",
+          "name": "美元指数 (DXY)",
+          "market_key": "fx",
+          "price": 106.21800231933594,
+          "prev_close": 106.16000366210938,
+          "change": 0.0579986572265625,
+          "change_pct": 0.0546332471984111,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            104.6500015258789,
+            105.66999816894531,
+            105.51000213623047,
+            105.91999816894531,
+            105.72000122070312,
+            106.62000274658203,
+            106.05000305175781,
+            106.29000091552734,
+            106.16000366210938,
+            106.21800231933594
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,13.6 22.1,15.3 31.7,11.1 41.2,13.1 50.8,4.0 60.3,9.8 69.9,7.4 79.4,8.7 89.0,8.1 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,13.6 22.1,15.3 31.7,11.1 41.2,13.1 50.8,4.0 60.3,9.8 69.9,7.4 79.4,8.7 89.0,8.1\" /><circle cx=\"89.0\" cy=\"8.1\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "CNY=X",
+          "name": "美元 / 人民币 (USD/CNY)",
+          "market_key": "fx",
+          "price": 6.705900192260742,
+          "prev_close": 6.7052001953125,
+          "change": 0.0006999969482421875,
+          "change_pct": 0.010439612954905423,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            6.673900127410889,
+            6.678100109100342,
+            6.678100109100342,
+            6.678100109100342,
+            6.700399875640869,
+            6.710999965667725,
+            6.7052001953125,
+            6.7052001953125,
+            6.7052001953125,
+            6.705900192260742
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,21.7 22.1,21.7 31.7,21.7 41.2,9.7 50.8,4.0 60.3,7.1 69.9,7.1 79.4,7.1 89.0,6.7 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,21.7 22.1,21.7 31.7,21.7 41.2,9.7 50.8,4.0 60.3,7.1 69.9,7.1 79.4,7.1 89.0,6.7\" /><circle cx=\"89.0\" cy=\"6.7\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "JPY=X",
+          "name": "美元 / 日元 (USD/JPY)",
+          "market_key": "fx",
+          "price": 161.6280059814453,
+          "prev_close": 161.69200134277344,
+          "change": -0.063995361328125,
+          "change_pct": -0.039578557254950554,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            161.093994140625,
+            161.55999755859375,
+            161.41000366210938,
+            161.76199340820312,
+            161.79299926757812,
+            162.1439971923828,
+            161.49600219726562,
+            161.6909942626953,
+            161.69200134277344,
+            161.6280059814453
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,24.0 12.6,15.1 22.1,18.0 31.7,11.3 41.2,10.7 50.8,4.0 60.3,16.3 69.9,12.6 79.4,12.6 89.0,13.8 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,24.0 12.6,15.1 22.1,18.0 31.7,11.3 41.2,10.7 50.8,4.0 60.3,16.3 69.9,12.6 79.4,12.6 89.0,13.8\" /><circle cx=\"89.0\" cy=\"13.8\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "EURUSD=X",
+          "name": "欧元 / 美元 (EUR/USD)",
+          "market_key": "fx",
+          "price": 1.0694043636322021,
+          "prev_close": 1.0706638097763062,
+          "change": -0.001259446144104004,
+          "change_pct": -0.117632270055634,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            1.0892059803009033,
+            1.0761945247650146,
+            1.0784927606582642,
+            1.0743216276168823,
+            1.0759629011154175,
+            1.0671675205230713,
+            1.0730650424957275,
+            1.068056583404541,
+            1.0706638097763062,
+            1.0694043636322021
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,15.8 22.1,13.7 31.7,17.5 41.2,16.0 50.8,24.0 60.3,18.6 69.9,23.2 79.4,20.8 89.0,22.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,15.8 22.1,13.7 31.7,17.5 41.2,16.0 50.8,24.0 60.3,18.6 69.9,23.2 79.4,20.8 89.0,22.0\" /><circle cx=\"89.0\" cy=\"22.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        }
+      ],
+      "latest_trade_date": "2026-12-23",
+      "is_closed_today": false,
+      "status_note": "最近收盘 2026-12-23",
+      "extra_metrics": []
+    },
+    {
+      "key": "commodities",
+      "name": "大宗商品与能源",
+      "icon": "🛢️",
+      "quotes": [
+        {
+          "symbol": "GC=F",
+          "name": "COMEX 黄金",
+          "market_key": "commodities",
+          "price": 3617.39990234375,
+          "prev_close": 3635.89990234375,
+          "change": -18.5,
+          "change_pct": -0.5088148875626266,
+          "unit": "$",
+          "volume": 9340.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            3801.800048828125,
+            3745.800048828125,
+            3743.699951171875,
+            3689.60009765625,
+            3738.10009765625,
+            3638.800048828125,
+            3734.60009765625,
+            3677.89990234375,
+            3635.89990234375,
+            3617.39990234375
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,10.1 22.1,10.3 31.7,16.2 41.2,10.9 50.8,21.7 60.3,11.3 69.9,17.4 79.4,22.0 89.0,24.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,10.1 22.1,10.3 31.7,16.2 41.2,10.9 50.8,21.7 60.3,11.3 69.9,17.4 79.4,22.0 89.0,24.0\" /><circle cx=\"89.0\" cy=\"24.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "SI=F",
+          "name": "COMEX 白银",
+          "market_key": "commodities",
+          "price": 41.564998626708984,
+          "prev_close": 41.92499923706055,
+          "change": -0.3600006103515625,
+          "change_pct": -0.8586776789570739,
+          "unit": "$",
+          "volume": 3194.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            45.46699905395508,
+            43.90299987792969,
+            43.29199981689453,
+            41.72999954223633,
+            42.9379997253418,
+            41.38100051879883,
+            43.321998596191406,
+            42.74599838256836,
+            41.92499923706055,
+            41.564998626708984
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,11.7 22.1,14.6 31.7,22.3 41.2,16.4 50.8,24.0 60.3,14.5 69.9,17.3 79.4,21.3 89.0,23.1 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,11.7 22.1,14.6 31.7,22.3 41.2,16.4 50.8,24.0 60.3,14.5 69.9,17.3 79.4,21.3 89.0,23.1\" /><circle cx=\"89.0\" cy=\"23.1\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "CL=F",
+          "name": "WTI 原油",
+          "market_key": "commodities",
+          "price": 84.08999633789062,
+          "prev_close": 81.94000244140625,
+          "change": 2.149993896484375,
+          "change_pct": 2.623863598273377,
+          "unit": "$",
+          "volume": 7076.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            82.01000213623047,
+            81.91000366210938,
+            77.19999694824219,
+            77.5199966430664,
+            76.08000183105469,
+            78.33999633789062,
+            81.51000213623047,
+            81.25,
+            81.94000244140625,
+            84.08999633789062
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "BZ=F",
+          "name": "布伦特原油",
+          "market_key": "commodities",
+          "price": 90.93000030517578,
+          "prev_close": 90.61000061035156,
+          "change": 0.31999969482421875,
+          "change_pct": 0.353161563479408,
+          "unit": "$",
+          "volume": 1437.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            89.69999694824219,
+            90.18000030517578,
+            84.7699966430664,
+            84.77999877929688,
+            83.16999816894531,
+            86.18000030517578,
+            89.66000366210938,
+            90.0199966430664,
+            90.61000061035156,
+            90.93000030517578
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,7.2 12.6,5.9 22.1,19.9 31.7,19.9 41.2,24.0 50.8,16.2 60.3,7.3 69.9,6.3 79.4,4.8 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,7.2 12.6,5.9 22.1,19.9 31.7,19.9 41.2,24.0 50.8,16.2 60.3,7.3 69.9,6.3 79.4,4.8 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "HG=F",
+          "name": "COMEX 铜",
+          "market_key": "commodities",
+          "price": 5.459499835968018,
+          "prev_close": 5.415999889373779,
+          "change": 0.04349994659423828,
+          "change_pct": 0.803174805811673,
+          "unit": "$",
+          "volume": 2897.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            5.578499794006348,
+            5.474999904632568,
+            5.388999938964844,
+            5.235000133514404,
+            5.243500232696533,
+            5.222499847412109,
+            5.411499977111816,
+            5.382999897003174,
+            5.415999889373779,
+            5.459499835968018
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,9.8 22.1,14.6 31.7,23.3 41.2,22.8 50.8,24.0 60.3,13.4 69.9,15.0 79.4,13.1 89.0,10.7 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,9.8 22.1,14.6 31.7,23.3 41.2,22.8 50.8,24.0 60.3,13.4 69.9,15.0 79.4,13.1 89.0,10.7\" /><circle cx=\"89.0\" cy=\"10.7\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "NG=F",
+          "name": "天然气",
+          "market_key": "commodities",
+          "price": 3.5360000133514404,
+          "prev_close": 3.499000072479248,
+          "change": 0.03699994087219238,
+          "change_pct": 1.0574432725283067,
+          "unit": "$",
+          "volume": 2577.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            3.6480000019073486,
+            3.9739999771118164,
+            3.9709999561309814,
+            3.938999891281128,
+            3.8519999980926514,
+            3.8970000743865967,
+            3.6070001125335693,
+            3.571000099182129,
+            3.499000072479248,
+            3.5360000133514404
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,17.7 12.6,4.0 22.1,4.1 31.7,5.5 41.2,9.1 50.8,7.2 60.3,19.5 69.9,21.0 79.4,24.0 89.0,22.4 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,17.7 12.6,4.0 22.1,4.1 31.7,5.5 41.2,9.1 50.8,7.2 60.3,19.5 69.9,21.0 79.4,24.0 89.0,22.4\" /><circle cx=\"89.0\" cy=\"22.4\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        }
+      ],
+      "latest_trade_date": "2026-12-22",
+      "is_closed_today": false,
+      "status_note": "最近收盘 2026-12-22",
+      "extra_metrics": []
+    },
+    {
+      "key": "indices",
+      "name": "全球核心股指与波动率",
+      "icon": "🌐",
+      "quotes": [
+        {
+          "symbol": "000001.SS",
+          "name": "上证指数",
+          "market_key": "indices",
+          "price": 3599.26,
+          "prev_close": 3603.06,
+          "change": -3.799999999999727,
+          "change_pct": -0.10546590953244539,
+          "unit": "",
+          "volume": 202843377.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            3629.1,
+            3632.59,
+            3627.56,
+            3622.14,
+            3616.04,
+            3619.74,
+            3624.26,
+            3603.06,
+            3599.26,
+            3599.26
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,6.1 12.6,4.0 22.1,7.0 31.7,10.3 41.2,13.9 50.8,11.7 60.3,9.0 69.9,21.7 79.4,24.0 89.0,24.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,6.1 12.6,4.0 22.1,7.0 31.7,10.3 41.2,13.9 50.8,11.7 60.3,9.0 69.9,21.7 79.4,24.0 89.0,24.0\" /><circle cx=\"89.0\" cy=\"24.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "000300.SS",
+          "name": "沪深300",
+          "market_key": "indices",
+          "price": 3954.36,
+          "prev_close": 3956.55,
+          "change": -2.1900000000000546,
+          "change_pct": -0.05535125298555697,
+          "unit": "",
+          "volume": 65598240.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            3989.75,
+            3998.26,
+            3991.33,
+            3995.2,
+            3992.54,
+            3990.7,
+            3987.46,
+            3956.55,
+            3954.36,
+            3954.36
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,7.9 12.6,4.0 22.1,7.2 31.7,5.4 41.2,6.6 50.8,7.4 60.3,8.9 69.9,23.0 79.4,24.0 89.0,24.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,7.9 12.6,4.0 22.1,7.2 31.7,5.4 41.2,6.6 50.8,7.4 60.3,8.9 69.9,23.0 79.4,24.0 89.0,24.0\" /><circle cx=\"89.0\" cy=\"24.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "399006.SZ",
+          "name": "创业板指",
+          "market_key": "indices",
+          "price": 2273.5,
+          "prev_close": 2284.84,
+          "change": -11.340000000000146,
+          "change_pct": -0.49631484042646945,
+          "unit": "",
+          "volume": 82448622.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            2316.96,
+            2322.64,
+            2329.16,
+            2359.21,
+            2366.47,
+            2338.39,
+            2365.32,
+            2284.84,
+            2273.5,
+            2273.5
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.7 12.6,13.4 22.1,12.0 31.7,5.6 41.2,4.0 50.8,10.0 60.3,4.2 69.9,21.6 79.4,24.0 89.0,24.0 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.7 12.6,13.4 22.1,12.0 31.7,5.6 41.2,4.0 50.8,10.0 60.3,4.2 69.9,21.6 79.4,24.0 89.0,24.0\" /><circle cx=\"89.0\" cy=\"24.0\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "^HSI",
+          "name": "恒生指数",
+          "market_key": "indices",
+          "price": 22708.8,
+          "prev_close": 22230.68,
+          "change": 478.119999999999,
+          "change_pct": 2.150721435421674,
+          "unit": "",
+          "volume": 4906508455.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            22227.41,
+            22332.37,
+            22126.36,
+            21956.81,
+            21872.67,
+            22006.64,
+            22214.8,
+            22230.68,
+            22708.9,
+            22708.8
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.5 12.6,13.0 22.1,17.9 31.7,22.0 41.2,24.0 50.8,20.8 60.3,15.8 69.9,15.4 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.5 12.6,13.0 22.1,17.9 31.7,22.0 41.2,24.0 50.8,20.8 60.3,15.8 69.9,15.4 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "^HSTECH",
+          "name": "恒生科技指数",
+          "market_key": "indices",
+          "price": 3614.38,
+          "prev_close": 3545.74,
+          "change": 68.64000000000033,
+          "change_pct": 1.9358441397282469,
+          "unit": "",
+          "volume": 723197836.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            3560.25,
+            3632.82,
+            3596.52,
+            3556.93,
+            3553.97,
+            3552.74,
+            3642.78,
+            3545.74,
+            3614.38,
+            3614.38
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,21.0 12.6,6.1 22.1,13.5 31.7,21.7 41.2,22.3 50.8,22.6 60.3,4.0 69.9,24.0 79.4,9.9 89.0,9.9 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,21.0 12.6,6.1 22.1,13.5 31.7,21.7 41.2,22.3 50.8,22.6 60.3,4.0 69.9,24.0 79.4,9.9 89.0,9.9\" /><circle cx=\"89.0\" cy=\"9.9\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "^GSPC",
+          "name": "标普 500",
+          "market_key": "indices",
+          "price": 7318.07,
+          "prev_close": 7349.16,
+          "change": -31.090000000000146,
+          "change_pct": -0.4230415448840431,
+          "unit": "",
+          "volume": 2775605333.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            7258.07,
+            7046.57,
+            7066.17,
+            6984.58,
+            6893.46,
+            6974.08,
+            7196.6,
+            7301.33,
+            7349.16,
+            7318.07
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,8.0 12.6,17.3 22.1,16.4 31.7,20.0 41.2,24.0 50.8,20.5 60.3,10.7 69.9,6.1 79.4,4.0 89.0,5.4 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,8.0 12.6,17.3 22.1,16.4 31.7,20.0 41.2,24.0 50.8,20.5 60.3,10.7 69.9,6.1 79.4,4.0 89.0,5.4\" /><circle cx=\"89.0\" cy=\"5.4\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "^IXIC",
+          "name": "纳斯达克综合",
+          "market_key": "indices",
+          "price": 24745.98,
+          "prev_close": 25017.284,
+          "change": -271.3040000000001,
+          "change_pct": -1.084466243417951,
+          "unit": "",
+          "volume": 7031039805.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            24063.382,
+            23334.339,
+            23587.962,
+            23308.749,
+            23106.427,
+            23448.499,
+            24420.175,
+            24888.179,
+            25017.284,
+            24745.98
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.0 12.6,21.6 22.1,19.0 31.7,21.9 41.2,24.0 50.8,20.4 60.3,10.2 69.9,5.4 79.4,4.0 89.0,6.8 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.0 12.6,21.6 22.1,19.0 31.7,21.9 41.2,24.0 50.8,20.4 60.3,10.2 69.9,5.4 79.4,4.0 89.0,6.8\" /><circle cx=\"89.0\" cy=\"6.8\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "^RUT",
+          "name": "罗素 2000（美股小盘）",
+          "market_key": "indices",
+          "price": 2676.866455078125,
+          "prev_close": 2695.659912109375,
+          "change": -18.79345703125,
+          "change_pct": -0.6971746304801473,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            2734.860107421875,
+            2653.030029296875,
+            2646.159912109375,
+            2620.580078125,
+            2585.550048828125,
+            2606.77001953125,
+            2667.860107421875,
+            2687.169921875,
+            2695.659912109375,
+            2676.866455078125
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,15.0 22.1,15.9 31.7,19.3 41.2,24.0 50.8,21.2 60.3,13.0 69.9,10.4 79.4,9.3 89.0,11.8 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,15.0 22.1,15.9 31.7,19.3 41.2,24.0 50.8,21.2 60.3,13.0 69.9,10.4 79.4,9.3 89.0,11.8\" /><circle cx=\"89.0\" cy=\"11.8\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "^N225",
+          "name": "日经 225",
+          "market_key": "indices",
+          "price": 60341.96875,
+          "prev_close": 61438.76171875,
+          "change": -1096.79296875,
+          "change_pct": -1.7851807850080392,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            59354.98828125,
+            59814.0390625,
+            57564.609375,
+            58683.55859375,
+            58198.2109375,
+            58033.109375,
+            59765.9609375,
+            60482.3515625,
+            61438.76171875,
+            60341.96875
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.8 12.6,12.4 22.1,24.0 31.7,18.2 41.2,20.7 50.8,21.6 60.3,12.6 69.9,8.9 79.4,4.0 89.0,9.7 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.8 12.6,12.4 22.1,24.0 31.7,18.2 41.2,20.7 50.8,21.6 60.3,12.6 69.9,8.9 79.4,4.0 89.0,9.7\" /><circle cx=\"89.0\" cy=\"9.7\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+        },
+        {
+          "symbol": "^STOXX50E",
+          "name": "欧洲斯托克 50",
+          "market_key": "indices",
+          "price": 6160.259765625,
+          "prev_close": 6120.58984375,
+          "change": 39.669921875,
+          "change_pct": 0.6481388703983927,
+          "unit": "",
+          "volume": 14887700.0,
+          "market_cap": null,
+          "as_of_date": "2026-12-21",
+          "history_7d": [
+            6173.8701171875,
+            6210.2998046875,
+            6120.9599609375,
+            6075.43017578125,
+            6075.14990234375,
+            6008.2998046875,
+            5948.72021484375,
+            6051.27978515625,
+            6120.58984375,
+            6160.259765625
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,6.8 12.6,4.0 22.1,10.8 31.7,14.3 41.2,14.3 50.8,19.4 60.3,24.0 69.9,16.2 79.4,10.9 89.0,7.8 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,6.8 12.6,4.0 22.1,10.8 31.7,14.3 41.2,14.3 50.8,19.4 60.3,24.0 69.9,16.2 79.4,10.9 89.0,7.8\" /><circle cx=\"89.0\" cy=\"7.8\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "^VIX",
+          "name": "VIX 恐慌指数",
+          "market_key": "indices",
+          "price": 17.35,
+          "prev_close": 17.0,
+          "change": 0.3500000000000014,
+          "change_pct": 2.058823529411773,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            20.73,
+            26.23,
+            23.25,
+            24.61,
+            25.4,
+            23.77,
+            20.38,
+            17.39,
+            17.0,
+            17.35
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.9 12.6,4.0 22.1,10.5 31.7,7.5 41.2,5.8 50.8,9.3 60.3,16.7 69.9,23.2 79.4,24.0 89.0,23.2 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.9 12.6,4.0 22.1,10.5 31.7,7.5 41.2,5.8 50.8,9.3 60.3,16.7 69.9,23.2 79.4,24.0 89.0,23.2\" /><circle cx=\"89.0\" cy=\"23.2\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "^VIX3M",
+          "name": "VIX3M（3个月远期波动率）",
+          "market_key": "indices",
+          "price": 20.1299991607666,
+          "prev_close": 19.889999389648438,
+          "change": 0.23999977111816406,
+          "change_pct": 1.2066353870431474,
+          "unit": "",
+          "volume": null,
+          "market_cap": null,
+          "as_of_date": "2026-12-22",
+          "history_7d": [
+            22.079999923706055,
+            25.829999923706055,
+            24.219999313354492,
+            25.059999465942383,
+            25.829999923706055,
+            24.510000228881836,
+            22.010000228881836,
+            20.290000915527344,
+            19.889999389648438,
+            20.1299991607666
+          ],
+          "is_indicator": true,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,16.6 12.6,4.0 22.1,9.4 31.7,6.6 41.2,4.0 50.8,8.4 60.3,16.9 69.9,22.7 79.4,24.0 89.0,23.2 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,16.6 12.6,4.0 22.1,9.4 31.7,6.6 41.2,4.0 50.8,8.4 60.3,16.9 69.9,22.7 79.4,24.0 89.0,23.2\" /><circle cx=\"89.0\" cy=\"23.2\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        }
+      ],
+      "latest_trade_date": "2026-12-23",
+      "is_closed_today": false,
+      "status_note": "最近收盘 2026-12-23",
+      "extra_metrics": []
+    },
+    {
+      "key": "crypto",
+      "name": "加密与全球风险偏好",
+      "icon": "🪙",
+      "quotes": [
+        {
+          "symbol": "BTC",
+          "name": "比特币 (BTC)",
+          "market_key": "crypto",
+          "price": 46980.0,
+          "prev_close": 45629.28,
+          "change": 1350.72,
+          "change_pct": 2.984,
+          "unit": "$",
+          "volume": 35182816332.0,
+          "market_cap": 945448520329.0,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            44798.912151779674,
+            42667.4222230905,
+            44864.123521704794,
+            45200.29928595732,
+            45275.224582727686,
+            47029.54972923611,
+            47183.960044368134,
+            46480.821321937416,
+            45559.15001009599,
+            44795.25835449603,
+            45569.70094586912,
+            47181.94638689248
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        },
+        {
+          "symbol": "ETH",
+          "name": "以太坊 (ETH)",
+          "market_key": "crypto",
+          "price": 1514.7,
+          "prev_close": 1506.46,
+          "change": 8.24,
+          "change_pct": 0.57753,
+          "unit": "$",
+          "volume": 12397125085.0,
+          "market_cap": 185292174081.0,
+          "as_of_date": "2026-12-23",
+          "history_7d": [
+            1397.035824371823,
+            1314.390801965894,
+            1401.6920011571374,
+            1450.6543152352026,
+            1494.213828441041,
+            1564.7833540948125,
+            1560.4248907203887,
+            1554.517162523669,
+            1503.845154221461,
+            1477.4767722141562,
+            1477.5200643032704,
+            1522.9378260988094
+          ],
+          "is_indicator": false,
+          "status": "ok",
+          "error": "",
+          "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,17.4 10.8,24.0 18.6,17.0 26.5,13.1 34.3,9.6 42.1,4.0 49.9,4.3 57.7,4.8 65.5,8.9 73.4,11.0 81.2,11.0 89.0,7.3 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,17.4 10.8,24.0 18.6,17.0 26.5,13.1 34.3,9.6 42.1,4.0 49.9,4.3 57.7,4.8 65.5,8.9 73.4,11.0 81.2,11.0 89.0,7.3\" /><circle cx=\"89.0\" cy=\"7.3\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+        }
+      ],
+      "latest_trade_date": "2026-12-23",
+      "is_closed_today": false,
+      "status_note": "7×24 实时（24h 涨跌 · 2026-12-23）",
+      "extra_metrics": [
+        {
+          "label": "加密恐惧与贪婪指数",
+          "value": "10 / 100（极度恐惧）"
+        }
+      ]
+    }
+  ],
+  "top_gainers": [
+    {
+      "symbol": "BTC",
+      "name": "比特币 (BTC)",
+      "market_key": "crypto",
+      "price": 46980.0,
+      "prev_close": 45629.28,
+      "change": 1350.72,
+      "change_pct": 2.984,
+      "unit": "$",
+      "volume": 35182816332.0,
+      "market_cap": 945448520329.0,
+      "as_of_date": "2026-12-23",
+      "history_7d": [
+        44798.912151779674,
+        42667.4222230905,
+        44864.123521704794,
+        45200.29928595732,
+        45275.224582727686,
+        47029.54972923611,
+        47183.960044368134,
+        46480.821321937416,
+        45559.15001009599,
+        44795.25835449603,
+        45569.70094586912,
+        47181.94638689248
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.6 10.8,24.0 18.6,14.3 26.5,12.8 34.3,12.5 42.1,4.7 49.9,4.0 57.7,7.1 65.5,11.2 73.4,14.6 81.2,11.1 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "CL=F",
+      "name": "WTI 原油",
+      "market_key": "commodities",
+      "price": 84.08999633789062,
+      "prev_close": 81.94000244140625,
+      "change": 2.149993896484375,
+      "change_pct": 2.623863598273377,
+      "unit": "$",
+      "volume": 7076.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        82.01000213623047,
+        81.91000366210938,
+        77.19999694824219,
+        77.5199966430664,
+        76.08000183105469,
+        78.33999633789062,
+        81.51000213623047,
+        81.25,
+        81.94000244140625,
+        84.08999633789062
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,9.2 12.6,9.4 22.1,21.2 31.7,20.4 41.2,24.0 50.8,18.4 60.3,10.4 69.9,11.1 79.4,9.4 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    },
+    {
+      "symbol": "^HSI",
+      "name": "恒生指数",
+      "market_key": "indices",
+      "price": 22708.8,
+      "prev_close": 22230.68,
+      "change": 478.119999999999,
+      "change_pct": 2.150721435421674,
+      "unit": "",
+      "volume": 4906508455.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-23",
+      "history_7d": [
+        22227.41,
+        22332.37,
+        22126.36,
+        21956.81,
+        21872.67,
+        22006.64,
+        22214.8,
+        22230.68,
+        22708.9,
+        22708.8
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,15.5 12.6,13.0 22.1,17.9 31.7,22.0 41.2,24.0 50.8,20.8 60.3,15.8 69.9,15.4 79.4,4.0 89.0,4.0 89.0,27\" fill=\"#dc2626\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,15.5 12.6,13.0 22.1,17.9 31.7,22.0 41.2,24.0 50.8,20.8 60.3,15.8 69.9,15.4 79.4,4.0 89.0,4.0\" /><circle cx=\"89.0\" cy=\"4.0\" r=\"2.3\" fill=\"#dc2626\" /></svg>"
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "^N225",
+      "name": "日经 225",
+      "market_key": "indices",
+      "price": 60341.96875,
+      "prev_close": 61438.76171875,
+      "change": -1096.79296875,
+      "change_pct": -1.7851807850080392,
+      "unit": "",
+      "volume": null,
+      "market_cap": null,
+      "as_of_date": "2026-12-23",
+      "history_7d": [
+        59354.98828125,
+        59814.0390625,
+        57564.609375,
+        58683.55859375,
+        58198.2109375,
+        58033.109375,
+        59765.9609375,
+        60482.3515625,
+        61438.76171875,
+        60341.96875
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.8 12.6,12.4 22.1,24.0 31.7,18.2 41.2,20.7 50.8,21.6 60.3,12.6 69.9,8.9 79.4,4.0 89.0,9.7 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.8 12.6,12.4 22.1,24.0 31.7,18.2 41.2,20.7 50.8,21.6 60.3,12.6 69.9,8.9 79.4,4.0 89.0,9.7\" /><circle cx=\"89.0\" cy=\"9.7\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "纳斯达克综合",
+      "market_key": "indices",
+      "price": 24745.98,
+      "prev_close": 25017.284,
+      "change": -271.3040000000001,
+      "change_pct": -1.084466243417951,
+      "unit": "",
+      "volume": 7031039805.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        24063.382,
+        23334.339,
+        23587.962,
+        23308.749,
+        23106.427,
+        23448.499,
+        24420.175,
+        24888.179,
+        25017.284,
+        24745.98
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,14.0 12.6,21.6 22.1,19.0 31.7,21.9 41.2,24.0 50.8,20.4 60.3,10.2 69.9,5.4 79.4,4.0 89.0,6.8 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,14.0 12.6,21.6 22.1,19.0 31.7,21.9 41.2,24.0 50.8,20.4 60.3,10.2 69.9,5.4 79.4,4.0 89.0,6.8\" /><circle cx=\"89.0\" cy=\"6.8\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+    },
+    {
+      "symbol": "SI=F",
+      "name": "COMEX 白银",
+      "market_key": "commodities",
+      "price": 41.564998626708984,
+      "prev_close": 41.92499923706055,
+      "change": -0.3600006103515625,
+      "change_pct": -0.8586776789570739,
+      "unit": "$",
+      "volume": 3194.0,
+      "market_cap": null,
+      "as_of_date": "2026-12-22",
+      "history_7d": [
+        45.46699905395508,
+        43.90299987792969,
+        43.29199981689453,
+        41.72999954223633,
+        42.9379997253418,
+        41.38100051879883,
+        43.321998596191406,
+        42.74599838256836,
+        41.92499923706055,
+        41.564998626708984
+      ],
+      "is_indicator": false,
+      "status": "ok",
+      "error": "",
+      "sparkline_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"92\" height=\"28\" viewBox=\"0 0 92 28\" aria-hidden=\"true\" style=\"display:block;\"><polygon points=\"3.0,27 3.0,4.0 12.6,11.7 22.1,14.6 31.7,22.3 41.2,16.4 50.8,24.0 60.3,14.5 69.9,17.3 79.4,21.3 89.0,23.1 89.0,27\" fill=\"#16a34a\" fill-opacity=\"0.12\" /><polyline fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"3.0,4.0 12.6,11.7 22.1,14.6 31.7,22.3 41.2,16.4 50.8,24.0 60.3,14.5 69.9,17.3 79.4,21.3 89.0,23.1\" /><circle cx=\"89.0\" cy=\"23.1\" r=\"2.3\" fill=\"#16a34a\" /></svg>"
+    }
+  ],
+  "sentiment_notes": [
+    {
+      "label": "美股 VIX 恐慌指数",
+      "value": "17.35（正常波动区间）"
+    },
+    {
+      "label": "VIX / VIX3M 期限结构",
+      "value": "0.86（升水 · 结构平稳）"
+    },
+    {
+      "label": "美债 10Y-2Y 利差",
+      "value": "+0.17%（曲线偏平）"
+    },
+    {
+      "label": "SOFR − EFFR 资金利差",
+      "value": "+3 bp（隔夜资金面平稳）"
+    },
+    {
+      "label": "美国 10年期实际利率",
+      "value": "2.86%"
+    },
+    {
+      "label": "10年期美债收益率",
+      "value": "5.02%（+0.00）"
+    },
+    {
+      "label": "金铜比 (黄金/铜)",
+      "value": "662.6（避险 vs 经济景气）"
+    },
+    {
+      "label": "金银比 (黄金/白银)",
+      "value": "87.0（偏高 · 避险占优）"
+    },
+    {
+      "label": "财政部 TGA 账户余额",
+      "value": "$916.2B（5日变动 -19.5B）（2026-12-21）"
+    },
+    {
+      "label": "美联储隔夜逆回购 (ON RRP)",
+      "value": "$0.26B（日变动 -0.0B）（2026-12-22）"
+    },
+    {
+      "label": "加密恐惧与贪婪指数",
+      "value": "10 / 100（极度恐惧）"
+    }
+  ],
+  "calendar_events": [
+    {
+      "title": "A 股 ETF 期权交割日",
+      "event_date": "2026-12-23",
+      "days_until": 0,
+      "category": "cn_opex",
+      "is_urgent": true,
+      "note": "上证50 / 沪深300 ETF 期权（每月第4个周三）"
+    },
+    {
+      "title": "港股期指 / 期权结算日",
+      "event_date": "2026-12-30",
+      "days_until": 7,
+      "category": "hk_opex",
+      "is_urgent": false,
+      "note": "恒指 / 国指期货期权（月末倒数第2个交易日）"
+    },
+    {
+      "title": "美股月度期权交割日 (OpEx)",
+      "event_date": "2027-01-15",
+      "days_until": 23,
+      "category": "opex",
+      "is_urgent": false,
+      "note": "关注 SPY/QQQ Max Pain 与 Gamma 钉住效应"
+    },
+    {
+      "title": "美联储 FOMC 议息决议",
+      "event_date": "2027-01-27",
+      "days_until": 35,
+      "category": "fomc",
+      "is_urgent": false,
+      "note": "美东 14:00 公布利率决议（次日凌晨北京时间）"
+    },
+    {
+      "title": "美股下一次四巫日",
+      "event_date": "2027-03-19",
+      "days_until": 86,
+      "category": "opex",
+      "is_urgent": false,
+      "note": "季度四重衍生品交割日"
+    }
+  ],
+  "option_structures": [
+    {
+      "symbol": "SPY",
+      "name": "标普 500 ETF (SPY)",
+      "expiry": "2027-01-15",
+      "underlying_price": 731.47998046875,
+      "call_oi": 906589,
+      "put_oi": 1967536,
+      "put_call_oi_ratio": 2.1702623790935034,
+      "call_volume": 146350,
+      "put_volume": 155534,
+      "put_call_vol_ratio": 1.0627536727024256,
+      "max_pain": 722.0,
+      "max_pain_diff_pct": -1.2959999893195984,
+      "call_wall": 800.0,
+      "put_wall": 535.0,
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "symbol": "QQQ",
+      "name": "纳指 100 ETF (QQQ)",
+      "expiry": "2027-01-15",
+      "underlying_price": 677.989990234375,
+      "call_oi": 1161662,
+      "put_oi": 1260927,
+      "put_call_oi_ratio": 1.0854508454266387,
+      "call_volume": 92000,
+      "put_volume": 184528,
+      "put_call_vol_ratio": 2.0057391304347827,
+      "max_pain": 670.0,
+      "max_pain_diff_pct": -1.178482035053782,
+      "call_wall": 680.0,
+      "put_wall": 600.0,
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "cot_positions": [
+    {
+      "code": "13874A",
+      "name": "标普 500 期货 (E-mini)",
+      "report_date": "2026-12-16",
+      "long_positions": 328480,
+      "short_positions": 374714,
+      "net_positions": -46234,
+      "net_change": -8649,
+      "open_interest": 2648405,
+      "long_pct": 46.712571495206156,
+      "bias": "多空均衡",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "code": "088691",
+      "name": "COMEX 黄金期货",
+      "report_date": "2026-12-16",
+      "long_positions": 217323,
+      "short_positions": 48766,
+      "net_positions": 168557,
+      "net_change": 844,
+      "open_interest": 365321,
+      "long_pct": 81.67304924292247,
+      "bias": "投机偏多",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "code": "067651",
+      "name": "WTI 原油期货",
+      "report_date": "2026-12-16",
+      "long_positions": 280767,
+      "short_positions": 251943,
+      "net_positions": 28824,
+      "net_change": -3184,
+      "open_interest": 1832155,
+      "long_pct": 52.70541195021682,
+      "bias": "多空均衡",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "code": "098662",
+      "name": "美元指数期货 (DXY)",
+      "report_date": "2026-12-16",
+      "long_positions": 34039,
+      "short_positions": 16422,
+      "net_positions": 17617,
+      "net_change": 115,
+      "open_interest": 53870,
+      "long_pct": 67.45605517132043,
+      "bias": "投机偏多",
+      "status": "ok",
+      "error": ""
+    },
+    {
+      "code": "043602",
+      "name": "美国 10年期国债期货",
+      "report_date": "2026-12-16",
+      "long_positions": 962533,
+      "short_positions": 1636150,
+      "net_positions": -673617,
+      "net_change": 25279,
+      "open_interest": 6315217,
+      "long_pct": 37.03926181069411,
+      "bias": "投机偏空",
+      "status": "ok",
+      "error": ""
+    }
+  ],
+  "us_dashboard": {
+    "day": "2026-12-21",
+    "core": [
+      {
+        "symbol": "SPY",
+        "price": 731.47998046875,
+        "change": 0.5623
+      },
+      {
+        "symbol": "QQQ",
+        "price": 677.989990234375,
+        "change": 0.0133
+      },
+      {
+        "symbol": "IWM",
+        "price": 267.5899963378906,
+        "change": 0.2923
+      },
+      {
+        "symbol": "RSP",
+        "price": 214.7899932861328,
+        "change": -0.1163
+      },
+      {
+        "symbol": "^VIX",
+        "price": 17.0,
+        "change": -2.2427
+      },
+      {
+        "symbol": "^TNX",
+        "price": 5.010000228881836,
+        "change": 0.6226
+      }
+    ],
+    "sectors": [
+      {
+        "symbol": "XLC",
+        "name": "通信服务",
+        "changes": {
+          "1D": 1.0878,
+          "5D": 5.8613,
+          "1M": 12.1351,
+          "3M": 1.4974,
+          "YTD": -2.1152
+        },
+        "edge": 9.9545
+      },
+      {
+        "symbol": "XLE",
+        "name": "能源",
+        "changes": {
+          "1D": 0.8326,
+          "5D": 3.895,
+          "1M": -0.5584,
+          "3M": -1.9909,
+          "YTD": 35.4283
+        },
+        "edge": -2.739
+      },
+      {
+        "symbol": "XLI",
+        "name": "工业",
+        "changes": {
+          "1D": 0.4639,
+          "5D": 2.8369,
+          "1M": 3.3404,
+          "3M": -2.0673,
+          "YTD": 7.4974
+        },
+        "edge": 1.1597999999999997
+      },
+      {
+        "symbol": "XLK",
+        "name": "信息技术",
+        "changes": {
+          "1D": 0.1902,
+          "5D": 10.0529,
+          "1M": 4.9163,
+          "3M": -14.103,
+          "YTD": 17.1008
+        },
+        "edge": 2.7356999999999996
+      },
+      {
+        "symbol": "XLF",
+        "name": "金融",
+        "changes": {
+          "1D": 0.0728,
+          "5D": 2.404,
+          "1M": -1.1335,
+          "3M": 0.2737,
+          "YTD": 0.3286
+        },
+        "edge": -3.3141
+      },
+      {
+        "symbol": "XLV",
+        "name": "医疗保健",
+        "changes": {
+          "1D": 0.0112,
+          "5D": -0.1906,
+          "1M": 0.3381,
+          "3M": 4.809,
+          "YTD": 15.0258
+        },
+        "edge": -1.8425
+      },
+      {
+        "symbol": "XLY",
+        "name": "可选消费",
+        "changes": {
+          "1D": -0.1105,
+          "5D": 1.8279,
+          "1M": 1.4325,
+          "3M": 4.6381,
+          "YTD": -1.566
+        },
+        "edge": -0.7481
+      },
+      {
+        "symbol": "XLB",
+        "name": "原材料",
+        "changes": {
+          "1D": -0.2247,
+          "5D": -0.5092,
+          "1M": -1.1534,
+          "3M": -3.3248,
+          "YTD": 7.7178
+        },
+        "edge": -3.334
+      },
+      {
+        "symbol": "XLU",
+        "name": "公用事业",
+        "changes": {
+          "1D": -0.3025,
+          "5D": 1.637,
+          "1M": -0.3953,
+          "3M": 5.6995,
+          "YTD": 0.3514
+        },
+        "edge": -2.5759
+      },
+      {
+        "symbol": "XLRE",
+        "name": "房地产",
+        "changes": {
+          "1D": -0.8126,
+          "5D": 0.9187,
+          "1M": 2.472,
+          "3M": 3.3882,
+          "YTD": 8.8972
+        },
+        "edge": 0.2913999999999999
+      },
+      {
+        "symbol": "XLP",
+        "name": "必需消费",
+        "changes": {
+          "1D": -2.109,
+          "5D": -2.0101,
+          "1M": -2.8934,
+          "3M": 5.4756,
+          "YTD": 12.3326
+        },
+        "edge": -5.074
+      }
+    ],
+    "styles": [
+      {
+        "symbol": "QQQ",
+        "label": "纳指100",
+        "points": [
+          0.9664848034000002,
+          0.9653560442420424,
+          0.9660053477165359,
+          0.9651909296223915,
+          0.9620172717035108,
+          0.9656241571426027,
+          0.9700248020597154,
+          0.9712562190366353,
+          0.9739358697874396,
+          0.9759560103869178,
+          0.9750605795977645,
+          0.9749234567187677,
+          0.9659530243881165,
+          0.9649357314870206,
+          0.9587970716302215,
+          0.9557332142143244,
+          0.9471803993393356,
+          0.9432617949519522,
+          0.9299705048057239,
+          0.9372195016916696,
+          0.933138308658294,
+          0.9380537673688155,
+          0.9221293659897029,
+          0.9268787604362194,
+          0.9305303536206495,
+          0.9371021297278239,
+          0.9395320371940566,
+          0.9297858485954282,
+          0.9136849851829908,
+          0.9055844288850733,
+          0.9084377960834257,
+          0.9023747922041897,
+          0.8827421388717173,
+          0.8923009903468841,
+          0.902562772698475,
+          0.8997760096312359,
+          0.9086219016611096,
+          0.9089311963074505,
+          0.9012686334943903,
+          0.8943171688398437,
+          0.8969335508946154,
+          0.9031909048758496,
+          0.9010574300180735,
+          0.8820544995875453,
+          0.9013416343874966,
+          0.8877541801072849,
+          0.8845123229782499,
+          0.8938241208367361,
+          0.8979834630798171,
+          0.9065828033723153,
+          0.9017405502730086,
+          0.9093319351236198,
+          0.8988160061860044,
+          0.8932522950602946,
+          0.8969711105085527,
+          0.9019524007470249,
+          0.8992181600368693,
+          0.9082363669988008,
+          0.9058973580545132,
+          0.9099002608777125,
+          0.9178194067854714,
+          0.9280390481048412,
+          0.9319622358875871,
+          0.9268742936749994
+        ],
+        "month": 2.8652,
+        "quarter": -4.0984
+      },
+      {
+        "symbol": "IWM",
+        "label": "小盘",
+        "points": [
+          0.3713698177373981,
+          0.3671741893491303,
+          0.3671367949517709,
+          0.3655539121609635,
+          0.36574756647810536,
+          0.365100765910532,
+          0.36438379406687355,
+          0.3652141946625175,
+          0.365781383056424,
+          0.3657318361866636,
+          0.3611135897521671,
+          0.3572991208084956,
+          0.3586500199644024,
+          0.3582722167786354,
+          0.35715204037529447,
+          0.3556509668691627,
+          0.3526117512030572,
+          0.3564181894086733,
+          0.35432689478074847,
+          0.3539296598632522,
+          0.3585982746982865,
+          0.35762977322435024,
+          0.3621524758760701,
+          0.3628432841167077,
+          0.36190338267959465,
+          0.36403087395993167,
+          0.36421904343350275,
+          0.3691510023566476,
+          0.36962102022046056,
+          0.37114748532064273,
+          0.3709021244782257,
+          0.3703916092877613,
+          0.36968623599771916,
+          0.3721933136664583,
+          0.3753338145176403,
+          0.37414656625556325,
+          0.3725799834794353,
+          0.3677620512430254,
+          0.36790966016855886,
+          0.3688627582116184,
+          0.3673338251544941,
+          0.36992603478702935,
+          0.36908936402265397,
+          0.37200096585982806,
+          0.36791316274405633,
+          0.37165753604723717,
+          0.37514997982101295,
+          0.3759199332595591,
+          0.3733013323189121,
+          0.3728029139631807,
+          0.3748612818556089,
+          0.37434724180426854,
+          0.3788045013175187,
+          0.37640402269694573,
+          0.37341928834334326,
+          0.37590893748383064,
+          0.37545132179504265,
+          0.3732507311904465,
+          0.37411642196040445,
+          0.37261281292406145,
+          0.37138547651783904,
+          0.36838447038334327,
+          0.3668045920145721,
+          0.36581998616887984
+        ],
+        "month": -0.8858,
+        "quarter": -1.4944
+      },
+      {
+        "symbol": "RSP",
+        "label": "等权",
+        "points": [
+          0.2751558117719925,
+          0.2752113129947466,
+          0.2740686625227128,
+          0.2736889962950824,
+          0.2739515020782455,
+          0.2741428901511766,
+          0.27276661413869463,
+          0.27356379359876626,
+          0.27250401711940775,
+          0.27247265911318913,
+          0.2725359002322907,
+          0.2709657677902857,
+          0.27375860494134535,
+          0.273629848673861,
+          0.27398793102501573,
+          0.27416100098251217,
+          0.2755847233186503,
+          0.27857319493773314,
+          0.28049786614856287,
+          0.27841561336798004,
+          0.2806839659796756,
+          0.2802260951041215,
+          0.2856432207764318,
+          0.28493230210897647,
+          0.28390189669358945,
+          0.28261831440156465,
+          0.281532018701189,
+          0.28600394805506363,
+          0.28887684065762775,
+          0.2924877049173676,
+          0.29066083595552167,
+          0.29124555306021493,
+          0.29586629620353,
+          0.29382965837693414,
+          0.29354713923603926,
+          0.2945380972856072,
+          0.29303377767060035,
+          0.2915257854028012,
+          0.29317179248062925,
+          0.2958713278790063,
+          0.2945770217187125,
+          0.29502874428150666,
+          0.2956263097019017,
+          0.30072049285395563,
+          0.29464621384537887,
+          0.29767105093774954,
+          0.3010185598138986,
+          0.2998407330386552,
+          0.2970310566289043,
+          0.29577159860413205,
+          0.29724169595229666,
+          0.29754593552409125,
+          0.3018624239376376,
+          0.30199405712560085,
+          0.300651614091575,
+          0.30115211384178814,
+          0.3017057569296375,
+          0.3004579821973505,
+          0.3014352665289949,
+          0.30126203615449004,
+          0.30016519340029507,
+          0.2955891801238968,
+          0.2956323141032752,
+          0.2936375553962396
+        ],
+        "month": -0.6727,
+        "quarter": 6.7168
+      },
+      {
+        "symbol": "SMH",
+        "label": "半导体",
+        "points": [
+          0.7854612456197423,
+          0.7832796851523621,
+          0.7827628786782457,
+          0.7863615955880922,
+          0.7837019125215625,
+          0.7941638507192875,
+          0.7985523728424249,
+          0.8086624241883895,
+          0.8193440616181945,
+          0.818114954806352,
+          0.8118445599321437,
+          0.8041867847675493,
+          0.784657559828736,
+          0.7749207025882773,
+          0.7595296347225022,
+          0.7559285712716707,
+          0.7338097818992371,
+          0.7240830313498442,
+          0.7072256508710695,
+          0.7155568781290791,
+          0.7104349444429674,
+          0.7200972627617506,
+          0.6850489037823884,
+          0.6937116366838354,
+          0.7076577323027392,
+          0.7249694669570264,
+          0.7350286603885225,
+          0.7300483435637722,
+          0.6913804193215222,
+          0.6758542933904305,
+          0.6873732833735325,
+          0.6576205195800664,
+          0.6108185688763003,
+          0.6309891407738247,
+          0.6475574301254947,
+          0.6449088114788288,
+          0.6672194273358232,
+          0.6626822884378718,
+          0.6452404034500151,
+          0.6242313484376956,
+          0.6281743276853898,
+          0.6293344301049258,
+          0.6250855798378251,
+          0.5799567982118321,
+          0.6371125263742206,
+          0.5937143251148135,
+          0.5894516314491749,
+          0.6042124246666435,
+          0.6129182062099268,
+          0.6320682127034557,
+          0.6163820242762742,
+          0.6347168728544328,
+          0.6054142377190517,
+          0.5870150022538844,
+          0.5838395441692618,
+          0.6012556188556398,
+          0.5877611801483653,
+          0.6054672717364787,
+          0.5948697492791659,
+          0.5948269343939222,
+          0.62097248205769,
+          0.6511666563405217,
+          0.6469843905941133,
+          0.6369688919951058
+        ],
+        "month": 1.9011,
+        "quarter": -18.9051
+      }
+    ],
+    "stocks": {
+      "AAPL": {
+        "changes": {
+          "1D": 1.2583,
+          "5D": 2.8076,
+          "1M": -2.0618,
+          "3M": 0.6652,
+          "YTD": 25.8037
+        },
+        "price": 342.010009765625,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "NVDA": {
+        "changes": {
+          "1D": 0.1558,
+          "5D": 14.4151,
+          "1M": -3.11,
+          "3M": -38.2007,
+          "YTD": -24.1609
+        },
+        "price": 141.44000244140625,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "MSFT": {
+        "changes": {
+          "1D": 1.4619,
+          "5D": 7.1394,
+          "1M": -7.935,
+          "3M": -7.8795,
+          "YTD": -5.1404
+        },
+        "price": 458.760009765625,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "AVGO": {
+        "changes": {
+          "1D": 2.235,
+          "5D": 14.8426,
+          "1M": 15.3296,
+          "3M": 9.6697,
+          "YTD": 15.5129
+        },
+        "price": 399.7900085449219,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ORCL": {
+        "changes": {
+          "1D": 0.4317,
+          "5D": 22.6978,
+          "1M": 9.4149,
+          "3M": -18.9142,
+          "YTD": -37.9303
+        },
+        "price": 120.9800033569336,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "CRM": {
+        "changes": {
+          "1D": -1.4652,
+          "5D": -5.5623,
+          "1M": -15.2528,
+          "3M": -33.4062,
+          "YTD": -41.3574
+        },
+        "price": 155.35000610351562,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "AMD": {
+        "changes": {
+          "1D": -1.5404,
+          "5D": 23.6083,
+          "1M": 3.2196,
+          "3M": -19.0503,
+          "YTD": 135.777
+        },
+        "price": 504.94000244140625,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "CSCO": {
+        "changes": {
+          "1D": 0.4047,
+          "5D": 10.4949,
+          "1M": 38.8596,
+          "3M": 23.5438,
+          "YTD": 70.7127
+        },
+        "price": 131.5,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": true,
+          "low": false
+        }
+      },
+      "IBM": {
+        "changes": {
+          "1D": 1.7572,
+          "5D": 3.9483,
+          "1M": 25.7102,
+          "3M": 21.6354,
+          "YTD": -4.9863
+        },
+        "price": 281.44000244140625,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ACN": {
+        "changes": {
+          "1D": -1.5485,
+          "5D": -6.5102,
+          "1M": 0.0595,
+          "3M": 19.0453,
+          "YTD": -18.483
+        },
+        "price": 218.7100067138672,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "NOW": {
+        "changes": {
+          "1D": -1.1322,
+          "5D": 0.7693,
+          "1M": -11.5675,
+          "3M": -42.635,
+          "YTD": -48.6977
+        },
+        "price": 78.58999633789062,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "ADBE": {
+        "changes": {
+          "1D": -1.2092,
+          "5D": -1.1321,
+          "1M": -8.6025,
+          "3M": -14.9591,
+          "YTD": -42.1098
+        },
+        "price": 202.61000061035156,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "PLTR": {
+        "changes": {
+          "1D": 1.361,
+          "5D": 17.7099,
+          "1M": 34.7215,
+          "3M": 11.9196,
+          "YTD": 16.4782
+        },
+        "price": 207.0399932861328,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "TXN": {
+        "changes": {
+          "1D": -0.2901,
+          "5D": 14.199,
+          "1M": 4.6474,
+          "3M": 10.1765,
+          "YTD": 72.3615
+        },
+        "price": 299.0299987792969,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "QCOM": {
+        "changes": {
+          "1D": -2.1913,
+          "5D": 11.3246,
+          "1M": 1.9382,
+          "3M": -16.7045,
+          "YTD": -3.4493
+        },
+        "price": 165.14999389648438,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "INTU": {
+        "changes": {
+          "1D": -0.4644,
+          "5D": 0.1485,
+          "1M": -10.8219,
+          "3M": -5.4318,
+          "YTD": -58.2636
+        },
+        "price": 276.4700012207031,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "AMAT": {
+        "changes": {
+          "1D": -3.2017,
+          "5D": 6.8894,
+          "1M": -6.2491,
+          "3M": -32.7456,
+          "YTD": 23.6429
+        },
+        "price": 317.75,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "PANW": {
+        "changes": {
+          "1D": 1.1919,
+          "5D": 14.677,
+          "1M": 36.3614,
+          "3M": 31.687,
+          "YTD": 167.785
+        },
+        "price": 493.260009765625,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": true,
+          "low": false
+        }
+      },
+      "MU": {
+        "changes": {
+          "1D": -0.79,
+          "5D": 8.1593,
+          "1M": 15.8681,
+          "3M": -27.018,
+          "YTD": 180.2985
+        },
+        "price": 800.0,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "LRCX": {
+        "changes": {
+          "1D": -3.0683,
+          "5D": 9.5364,
+          "1M": -6.1616,
+          "3M": -38.5355,
+          "YTD": 11.6544
+        },
+        "price": 191.1300048828125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "INTC": {
+        "changes": {
+          "1D": 0.6803,
+          "5D": 14.1535,
+          "1M": 6.2455,
+          "3M": -52.2041,
+          "YTD": 60.4336
+        },
+        "price": 59.20000076293945,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "GOOGL": {
+        "changes": {
+          "1D": 2.7151,
+          "5D": 8.8413,
+          "1M": 6.4182,
+          "3M": -17.371,
+          "YTD": -7.2971
+        },
+        "price": 290.1600036621094,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "META": {
+        "changes": {
+          "1D": 1.4078,
+          "5D": 9.611,
+          "1M": 21.1784,
+          "3M": -1.9156,
+          "YTD": 9.4533
+        },
+        "price": 722.489990234375,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "NFLX": {
+        "changes": {
+          "1D": 2.5028,
+          "5D": 6.1606,
+          "1M": 7.8857,
+          "3M": -12.597,
+          "YTD": -32.7325
+        },
+        "price": 63.06999969482422,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "TMUS": {
+        "changes": {
+          "1D": 2.1763,
+          "5D": 6.8869,
+          "1M": 3.7039,
+          "3M": 3.7806,
+          "YTD": -16.9868
+        },
+        "price": 168.5500030517578,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "DIS": {
+        "changes": {
+          "1D": 1.2469,
+          "5D": -1.1194,
+          "1M": 8.7152,
+          "3M": 25.9199,
+          "YTD": 14.9073
+        },
+        "price": 130.72999572753906,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "VZ": {
+        "changes": {
+          "1D": 0.1397,
+          "5D": 3.3787,
+          "1M": 9.707,
+          "3M": 8.0301,
+          "YTD": 23.2016
+        },
+        "price": 50.18000030517578,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "T": {
+        "changes": {
+          "1D": -0.2117,
+          "5D": 4.5233,
+          "1M": 7.8719,
+          "3M": -6.0956,
+          "YTD": -5.1127
+        },
+        "price": 23.56999969482422,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "CMCSA": {
+        "changes": {
+          "1D": -1.4651,
+          "5D": 0.4596,
+          "1M": 5.5109,
+          "3M": 16.9938,
+          "YTD": -6.3653
+        },
+        "price": 26.229999542236328,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "AMZN": {
+        "changes": {
+          "1D": 1.982,
+          "5D": 6.4514,
+          "1M": 4.7597,
+          "3M": 5.7416,
+          "YTD": 16.8096
+        },
+        "price": 269.6199951171875,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "TSLA": {
+        "changes": {
+          "1D": -0.4551,
+          "5D": 7.9902,
+          "1M": 4.5752,
+          "3M": 3.336,
+          "YTD": -12.9369
+        },
+        "price": 391.5400085449219,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "HD": {
+        "changes": {
+          "1D": -1.3968,
+          "5D": -3.5539,
+          "1M": -2.7088,
+          "3M": 7.2736,
+          "YTD": -4.8067
+        },
+        "price": 327.55999755859375,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "MCD": {
+        "changes": {
+          "1D": -0.3751,
+          "5D": -2.0798,
+          "1M": 3.3743,
+          "3M": 12.4586,
+          "YTD": -7.8821
+        },
+        "price": 281.5400085449219,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "LOW": {
+        "changes": {
+          "1D": -1.1549,
+          "5D": -4.172,
+          "1M": -1.5789,
+          "3M": 9.9959,
+          "YTD": -10.5656
+        },
+        "price": 215.67999267578125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "BKNG": {
+        "changes": {
+          "1D": -1.2857,
+          "5D": -0.0991,
+          "1M": 2.6677,
+          "3M": -7.8979,
+          "YTD": -29.3928
+        },
+        "price": 151.25,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "SBUX": {
+        "changes": {
+          "1D": -1.373,
+          "5D": -0.948,
+          "1M": -0.9859,
+          "3M": 8.7583,
+          "YTD": 22.8358
+        },
+        "price": 103.44000244140625,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "BRK.B": {
+        "changes": {
+          "1D": 0.2725,
+          "5D": 2.9142,
+          "1M": 0.9964,
+          "3M": 14.7471,
+          "YTD": 14.9388
+        },
+        "price": 577.739990234375,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "JPM": {
+        "changes": {
+          "1D": 0.5588,
+          "5D": 4.026,
+          "1M": -4.4626,
+          "3M": -10.0206,
+          "YTD": -5.0556
+        },
+        "price": 305.92999267578125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "V": {
+        "changes": {
+          "1D": 1.0486,
+          "5D": 0.9354,
+          "1M": 7.5699,
+          "3M": 19.5172,
+          "YTD": 23.3783
+        },
+        "price": 432.70001220703125,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "MA": {
+        "changes": {
+          "1D": 0.6399,
+          "5D": 0.3563,
+          "1M": 5.186,
+          "3M": 18.5468,
+          "YTD": 15.4341
+        },
+        "price": 658.989990234375,
+        "flags": {
+          "MA20": false,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "BAC": {
+        "changes": {
+          "1D": 0.7302,
+          "5D": 5.9648,
+          "1M": -3.4383,
+          "3M": -16.548,
+          "YTD": -14.7273
+        },
+        "price": 46.900001525878906,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "WFC": {
+        "changes": {
+          "1D": -0.1913,
+          "5D": 5.829,
+          "1M": -2.9277,
+          "3M": -5.893,
+          "YTD": -16.0408
+        },
+        "price": 78.25,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "GS": {
+        "changes": {
+          "1D": -0.2698,
+          "5D": 5.4451,
+          "1M": -3.1657,
+          "3M": -13.5641,
+          "YTD": -6.6325
+        },
+        "price": 820.7000122070312,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "MS": {
+        "changes": {
+          "1D": 0.1129,
+          "5D": 4.9679,
+          "1M": -3.7604,
+          "3M": -15.8757,
+          "YTD": -5.1428
+        },
+        "price": 168.39999389648438,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "BLK": {
+        "changes": {
+          "1D": 1.0386,
+          "5D": 4.2471,
+          "1M": -1.5857,
+          "3M": 4.7944,
+          "YTD": 4.4341
+        },
+        "price": 1117.800048828125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "SPGI": {
+        "changes": {
+          "1D": 0.8887,
+          "5D": 4.2023,
+          "1M": 5.1439,
+          "3M": 15.652,
+          "YTD": -5.8613
+        },
+        "price": 465.42999267578125,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "SCHW": {
+        "changes": {
+          "1D": 1.3581,
+          "5D": 3.2953,
+          "1M": 2.0842,
+          "3M": -6.288,
+          "YTD": -5.8753
+        },
+        "price": 94.04000091552734,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "LLY": {
+        "changes": {
+          "1D": -0.0403,
+          "5D": -3.5853,
+          "1M": -2.7126,
+          "3M": 12.3344,
+          "YTD": 22.3127
+        },
+        "price": 1314.469970703125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "UNH": {
+        "changes": {
+          "1D": 0.4175,
+          "5D": 2.622,
+          "1M": 5.5223,
+          "3M": -6.4942,
+          "YTD": 5.6406
+        },
+        "price": 348.7300109863281,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "JNJ": {
+        "changes": {
+          "1D": 0.1259,
+          "5D": -1.9689,
+          "1M": -4.7578,
+          "3M": -5.4831,
+          "YTD": 22.9427
+        },
+        "price": 254.42999267578125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ABBV": {
+        "changes": {
+          "1D": 0.7574,
+          "5D": 0.2617,
+          "1M": 1.3367,
+          "3M": 8.3406,
+          "YTD": 25.7517
+        },
+        "price": 287.3299865722656,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "MRK": {
+        "changes": {
+          "1D": 0.0441,
+          "5D": -2.0937,
+          "1M": 2.4622,
+          "3M": -9.8271,
+          "YTD": 29.2799
+        },
+        "price": 136.0800018310547,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "TMO": {
+        "changes": {
+          "1D": 1.2886,
+          "5D": 7.3142,
+          "1M": 4.7652,
+          "3M": 9.5745,
+          "YTD": 24.5267
+        },
+        "price": 721.5700073242188,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ABT": {
+        "changes": {
+          "1D": 0.5909,
+          "5D": 1.8135,
+          "1M": 1.6174,
+          "3M": 1.7938,
+          "YTD": -15.7554
+        },
+        "price": 105.55000305175781,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ISRG": {
+        "changes": {
+          "1D": 2.9725,
+          "5D": 4.7642,
+          "1M": 5.5643,
+          "3M": 6.9164,
+          "YTD": -24.0942
+        },
+        "price": 429.8999938964844,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "AMGN": {
+        "changes": {
+          "1D": -1.1377,
+          "5D": -0.9898,
+          "1M": 7.135,
+          "3M": 14.5988,
+          "YTD": 43.6345
+        },
+        "price": 470.1300048828125,
+        "flags": {
+          "MA20": false,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "PFE": {
+        "changes": {
+          "1D": 1.2408,
+          "5D": -6.6166,
+          "1M": -5.1924,
+          "3M": -6.5163,
+          "YTD": 4.8594
+        },
+        "price": 26.110000610351562,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "WMT": {
+        "changes": {
+          "1D": -0.0985,
+          "5D": -0.7667,
+          "1M": -3.4751,
+          "3M": 10.4795,
+          "YTD": 9.2003
+        },
+        "price": 121.66000366210938,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "COST": {
+        "changes": {
+          "1D": -1.0048,
+          "5D": -0.5788,
+          "1M": -5.7843,
+          "3M": 14.5818,
+          "YTD": 19.5074
+        },
+        "price": 1030.56005859375,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "PG": {
+        "changes": {
+          "1D": -0.7,
+          "5D": 0.1968,
+          "1M": 3.104,
+          "3M": 16.7589,
+          "YTD": 20.7592
+        },
+        "price": 173.05999755859375,
+        "flags": {
+          "MA20": false,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "KO": {
+        "changes": {
+          "1D": -0.6425,
+          "5D": -0.6957,
+          "1M": -3.4447,
+          "3M": 4.706,
+          "YTD": 32.7135
+        },
+        "price": 92.77999877929688,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "PEP": {
+        "changes": {
+          "1D": -1.8225,
+          "5D": -1.4264,
+          "1M": -1.5611,
+          "3M": 4.2991,
+          "YTD": -4.6614
+        },
+        "price": 136.8300018310547,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "PM": {
+        "changes": {
+          "1D": -0.1437,
+          "5D": -0.7144,
+          "1M": -3.0843,
+          "3M": -5.0202,
+          "YTD": 12.6434
+        },
+        "price": 180.67999267578125,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "XOM": {
+        "changes": {
+          "1D": 1.0304,
+          "5D": 3.088,
+          "1M": -1.9065,
+          "3M": -1.7705,
+          "YTD": 29.5496
+        },
+        "price": 155.89999389648438,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "CVX": {
+        "changes": {
+          "1D": 1.8547,
+          "5D": 3.7637,
+          "1M": -1.0702,
+          "3M": 0.9288,
+          "YTD": 34.0398
+        },
+        "price": 204.2899932861328,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "GE": {
+        "changes": {
+          "1D": 2.8812,
+          "5D": 3.1974,
+          "1M": 9.5145,
+          "3M": 9.3979,
+          "YTD": 13.3721
+        },
+        "price": 349.2200012207031,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "CAT": {
+        "changes": {
+          "1D": 1.8088,
+          "5D": 9.2522,
+          "1M": 8.2011,
+          "3M": -28.0405,
+          "YTD": 1.496
+        },
+        "price": 581.4400024414062,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "RTX": {
+        "changes": {
+          "1D": 1.8394,
+          "5D": 0.1365,
+          "1M": 6.188,
+          "3M": 7.5501,
+          "YTD": 12.0011
+        },
+        "price": 205.41000366210938,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "UBER": {
+        "changes": {
+          "1D": 0.9861,
+          "5D": 0.3155,
+          "1M": -7.8963,
+          "3M": -13.5499,
+          "YTD": -26.0556
+        },
+        "price": 60.41999816894531,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "UNP": {
+        "changes": {
+          "1D": 0.2589,
+          "5D": -0.5454,
+          "1M": -2.7458,
+          "3M": 3.0028,
+          "YTD": 22.19
+        },
+        "price": 282.6499938964844,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "HON": {
+        "changes": {
+          "1D": 0.9231,
+          "5D": 2.4223,
+          "1M": 5.3985,
+          "3M": 8.3786,
+          "YTD": 12.2167
+        },
+        "price": 229.60000610351562,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "GEV": {
+        "changes": {
+          "1D": 0.5516,
+          "5D": 16.8552,
+          "1M": 8.7124,
+          "3M": -13.4813,
+          "YTD": 25.7968
+        },
+        "price": 822.1699829101562,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "LIN": {
+        "changes": {
+          "1D": 1.285,
+          "5D": -0.0379,
+          "1M": -1.9031,
+          "3M": 7.6552,
+          "YTD": 17.3808
+        },
+        "price": 500.5,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "NEE": {
+        "changes": {
+          "1D": -0.0122,
+          "5D": 2.429,
+          "1M": -1.8618,
+          "3M": 3.7472,
+          "YTD": 2.429
+        },
+        "price": 82.2300033569336,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "WELL": {
+        "changes": {
+          "1D": 0.8246,
+          "5D": 0.6816,
+          "1M": 5.0866,
+          "3M": 10.925,
+          "YTD": 37.6865
+        },
+        "price": 255.55999755859375,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": true,
+          "low": false
+        }
+      },
+      "APP": {
+        "changes": {
+          "1D": 0.905,
+          "5D": 14.8705,
+          "1M": 30.906,
+          "3M": 50.9324,
+          "YTD": -26.3661
+        },
+        "price": 496.1600036621094,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "VRTX": {
+        "changes": {
+          "1D": -0.1562,
+          "5D": -1.0123,
+          "1M": 0.6684,
+          "3M": 1.7767,
+          "YTD": 15.6123
+        },
+        "price": 524.1400146484375,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ADP": {
+        "changes": {
+          "1D": -1.0482,
+          "5D": -0.2075,
+          "1M": 2.1813,
+          "3M": 14.1374,
+          "YTD": 19.6439
+        },
+        "price": 307.760009765625,
+        "flags": {
+          "MA20": false,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "GILD": {
+        "changes": {
+          "1D": -0.5749,
+          "5D": -2.4809,
+          "1M": -6.5273,
+          "3M": 1.9585,
+          "YTD": 26.8209
+        },
+        "price": 155.66000366210938,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "ADI": {
+        "changes": {
+          "1D": 0.2914,
+          "5D": 12.6641,
+          "1M": -2.4428,
+          "3M": -5.6741,
+          "YTD": 35.7743
+        },
+        "price": 368.2200012207031,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "KLAC": {
+        "changes": {
+          "1D": -3.7822,
+          "5D": 8.677,
+          "1M": 3.9299,
+          "3M": -21.9201,
+          "YTD": 21.0126
+        },
+        "price": 147.0399932861328,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "CRWD": {
+        "changes": {
+          "1D": 0.3841,
+          "5D": 12.6595,
+          "1M": 5.2,
+          "3M": 2.4234,
+          "YTD": 118.5511
+        },
+        "price": 256.1199951171875,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "MELI": {
+        "changes": {
+          "1D": 2.2044,
+          "5D": 4.5471,
+          "1M": 9.8311,
+          "3M": -18.4952,
+          "YTD": -26.0895
+        },
+        "price": 1488.75,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "MDLZ": {
+        "changes": {
+          "1D": -0.6338,
+          "5D": -0.4287,
+          "1M": -4.5365,
+          "3M": 2.6686,
+          "YTD": 16.4964
+        },
+        "price": 62.709999084472656,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "REGN": {
+        "changes": {
+          "1D": -0.0039,
+          "5D": -0.4456,
+          "1M": 11.5364,
+          "3M": 28.108,
+          "YTD": 33.424
+        },
+        "price": 1029.8599853515625,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "SNPS": {
+        "changes": {
+          "1D": -1.7281,
+          "5D": 4.1936,
+          "1M": 9.6679,
+          "3M": 15.475,
+          "YTD": 0.6067
+        },
+        "price": 472.57000732421875,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "CDNS": {
+        "changes": {
+          "1D": -0.592,
+          "5D": 5.4523,
+          "1M": 5.7498,
+          "3M": 6.4235,
+          "YTD": 3.1448
+        },
+        "price": 322.4100036621094,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "ASML": {
+        "changes": {
+          "1D": -1.8035,
+          "5D": 10.7733,
+          "1M": 3.8608,
+          "3M": -19.4142,
+          "YTD": 31.6584
+        },
+        "price": 1408.56005859375,
+        "flags": {
+          "MA20": true,
+          "MA50": false,
+          "MA200": false,
+          "high": false,
+          "low": false
+        }
+      },
+      "SHOP": {
+        "changes": {
+          "1D": 4.7915,
+          "5D": 5.7359,
+          "1M": 31.5829,
+          "3M": 17.5376,
+          "YTD": 7.8772
+        },
+        "price": 173.64999389648438,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "PYPL": {
+        "changes": {
+          "1D": 0.0903,
+          "5D": 1.8937,
+          "1M": -1.6853,
+          "3M": 4.7835,
+          "YTD": -5.0702
+        },
+        "price": 55.41999816894531,
+        "flags": {
+          "MA20": false,
+          "MA50": false,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "PDD": {
+        "changes": {
+          "1D": 0.2628,
+          "5D": 1.9284,
+          "1M": 2.0233,
+          "3M": 9.1973,
+          "YTD": -22.621
+        },
+        "price": 87.73999786376953,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      },
+      "CEG": {
+        "changes": {
+          "1D": 2.5797,
+          "5D": 19.1048,
+          "1M": 11.3875,
+          "3M": 6.5551,
+          "YTD": -20.5339
+        },
+        "price": 280.7300109863281,
+        "flags": {
+          "MA20": true,
+          "MA50": true,
+          "MA200": true,
+          "high": false,
+          "low": false
+        }
+      }
+    },
+    "breadth": [
+      {
+        "key": "SPY",
+        "total": 75,
+        "valid": 75,
+        "up": 45,
+        "down": 30,
+        "median": 0.4047,
+        "metrics": {
+          "MA20": [
+            41,
+            75
+          ],
+          "MA50": [
+            32,
+            75
+          ],
+          "MA200": [
+            41,
+            75
+          ],
+          "high": [
+            3,
+            75
+          ],
+          "low": [
+            0,
+            75
+          ]
+        }
+      },
+      {
+        "key": "QQQ",
+        "total": 48,
+        "valid": 48,
+        "up": 24,
+        "down": 24,
+        "median": 0.0432,
+        "metrics": {
+          "MA20": [
+            33,
+            48
+          ],
+          "MA50": [
+            24,
+            48
+          ],
+          "MA200": [
+            29,
+            48
+          ],
+          "high": [
+            2,
+            48
+          ],
+          "low": [
+            0,
+            48
+          ]
+        }
+      }
+    ],
+    "movers": [
+      {
+        "symbol": "SHOP",
+        "sector": "信息技术",
+        "price": 173.64999389648438,
+        "change": 4.7915,
+        "rvol": 1.3748872669567747,
+        "breakout": true
+      },
+      {
+        "symbol": "GE",
+        "sector": "工业",
+        "price": 349.2200012207031,
+        "change": 2.8812,
+        "rvol": 1.174484248267698,
+        "breakout": true
+      },
+      {
+        "symbol": "CSCO",
+        "sector": "信息技术",
+        "price": 131.5,
+        "change": 0.4047,
+        "rvol": 1.1026234334058767,
+        "breakout": true
+      },
+      {
+        "symbol": "NFLX",
+        "sector": "通信服务",
+        "price": 63.06999969482422,
+        "change": 2.5028,
+        "rvol": 1.0556374879319268,
+        "breakout": true
+      },
+      {
+        "symbol": "PLTR",
+        "sector": "信息技术",
+        "price": 207.0399932861328,
+        "change": 1.361,
+        "rvol": 1.0078848115556314,
+        "breakout": true
+      },
+      {
+        "symbol": "AMZN",
+        "sector": "可选消费",
+        "price": 269.6199951171875,
+        "change": 1.982,
+        "rvol": 0.9271880305565301,
+        "breakout": true
+      },
+      {
+        "symbol": "WELL",
+        "sector": "房地产",
+        "price": 255.55999755859375,
+        "change": 0.8246,
+        "rvol": 0.8941639840939216,
+        "breakout": true
+      },
+      {
+        "symbol": "META",
+        "sector": "通信服务",
+        "price": 722.489990234375,
+        "change": 1.4078,
+        "rvol": 0.8863105603817079,
+        "breakout": true
+      },
+      {
+        "symbol": "APP",
+        "sector": "信息技术",
+        "price": 496.1600036621094,
+        "change": 0.905,
+        "rvol": 0.8672876409575568,
+        "breakout": true
+      },
+      {
+        "symbol": "PANW",
+        "sector": "信息技术",
+        "price": 493.260009765625,
+        "change": 1.1919,
+        "rvol": 0.8352828580617795,
+        "breakout": true
+      },
+      {
+        "symbol": "VZ",
+        "sector": "通信服务",
+        "price": 50.18000030517578,
+        "change": 0.1397,
+        "rvol": 0.7919581966051261,
+        "breakout": true
+      },
+      {
+        "symbol": "TMO",
+        "sector": "医疗保健",
+        "price": 721.5700073242188,
+        "change": 1.2886,
+        "rvol": 0.7782009239595183,
+        "breakout": true
+      },
+      {
+        "symbol": "AVGO",
+        "sector": "信息技术",
+        "price": 399.7900085449219,
+        "change": 2.235,
+        "rvol": 0.7631564953359353,
+        "breakout": true
+      },
+      {
+        "symbol": "CEG",
+        "sector": "公用事业",
+        "price": 280.7300109863281,
+        "change": 2.5797,
+        "rvol": 0.7496335733561028,
+        "breakout": true
+      },
+      {
+        "symbol": "ORCL",
+        "sector": "信息技术",
+        "price": 120.9800033569336,
+        "change": 0.4317,
+        "rvol": 0.6658091426981287,
+        "breakout": true
+      }
+    ]
+  },
+  "heatmaps": [
+    {
+      "key": "SPY",
+      "title": "标普 500 权重热力图 (SPY)",
+      "up_count": 28,
+      "down_count": 43,
+      "flat_count": 4,
+      "tiles": [
+        {
+          "symbol": "AAPL",
+          "name": "苹果",
+          "sector": "信息技术",
+          "weight": 7.1,
+          "price": 340.63,
+          "change_pct": -0.27
+        },
+        {
+          "symbol": "NVDA",
+          "name": "英伟达",
+          "sector": "信息技术",
+          "weight": 6.8,
+          "price": 133.04,
+          "change_pct": -1.4
+        },
+        {
+          "symbol": "MSFT",
+          "name": "微软",
+          "sector": "信息技术",
+          "weight": 6.4,
+          "price": 456.71,
+          "change_pct": -0.48
+        },
+        {
+          "symbol": "AVGO",
+          "name": "博通",
+          "sector": "信息技术",
+          "weight": 2.1,
+          "price": 382.5,
+          "change_pct": -1.66
+        },
+        {
+          "symbol": "ORCL",
+          "name": "甲骨文",
+          "sector": "信息技术",
+          "weight": 0.95,
+          "price": 117.0,
+          "change_pct": -0.9
+        },
+        {
+          "symbol": "CRM",
+          "name": "赛富时",
+          "sector": "信息技术",
+          "weight": 0.72,
+          "price": 154.5,
+          "change_pct": -0.12
+        },
+        {
+          "symbol": "AMD",
+          "name": "超威半导体",
+          "sector": "信息技术",
+          "weight": 0.62,
+          "price": 466.13,
+          "change_pct": -2.0
+        },
+        {
+          "symbol": "CSCO",
+          "name": "思科",
+          "sector": "信息技术",
+          "weight": 0.58,
+          "price": 132.58,
+          "change_pct": 1.5
+        },
+        {
+          "symbol": "IBM",
+          "name": "IBM",
+          "sector": "信息技术",
+          "weight": 0.52,
+          "price": 284.5,
+          "change_pct": 1.33
+        },
+        {
+          "symbol": "ACN",
+          "name": "埃森哲",
+          "sector": "信息技术",
+          "weight": 0.5,
+          "price": 222.95,
+          "change_pct": -0.36
+        },
+        {
+          "symbol": "NOW",
+          "name": "ServiceNow",
+          "sector": "信息技术",
+          "weight": 0.48,
+          "price": 78.6,
+          "change_pct": -0.38
+        },
+        {
+          "symbol": "ADBE",
+          "name": "Adobe",
+          "sector": "信息技术",
+          "weight": 0.46,
+          "price": 205.77,
+          "change_pct": -0.06
+        },
+        {
+          "symbol": "PLTR",
+          "name": "Palantir",
+          "sector": "信息技术",
+          "weight": 0.45,
+          "price": 203.69,
+          "change_pct": -1.0
+        },
+        {
+          "symbol": "TXN",
+          "name": "德州仪器",
+          "sector": "信息技术",
+          "weight": 0.44,
+          "price": 286.17,
+          "change_pct": -1.95
+        },
+        {
+          "symbol": "QCOM",
+          "name": "高通",
+          "sector": "信息技术",
+          "weight": 0.43,
+          "price": 159.22,
+          "change_pct": -1.59
+        },
+        {
+          "symbol": "INTU",
+          "name": "Intuit",
+          "sector": "信息技术",
+          "weight": 0.42,
+          "price": 277.25,
+          "change_pct": -0.28
+        },
+        {
+          "symbol": "AMAT",
+          "name": "应用材料",
+          "sector": "信息技术",
+          "weight": 0.36,
+          "price": 293.48,
+          "change_pct": -2.16
+        },
+        {
+          "symbol": "PANW",
+          "name": "Palo Alto",
+          "sector": "信息技术",
+          "weight": 0.32,
+          "price": 490.0,
+          "change_pct": -0.58
+        },
+        {
+          "symbol": "MU",
+          "name": "美光科技",
+          "sector": "信息技术",
+          "weight": 0.3,
+          "price": 763.4,
+          "change_pct": -1.36
+        },
+        {
+          "symbol": "LRCX",
+          "name": "泛林集团",
+          "sector": "信息技术",
+          "weight": 0.28,
+          "price": 176.03,
+          "change_pct": -2.25
+        },
+        {
+          "symbol": "INTC",
+          "name": "英特尔",
+          "sector": "信息技术",
+          "weight": 0.25,
+          "price": 55.81,
+          "change_pct": -1.86
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "谷歌 A",
+          "sector": "通信服务",
+          "weight": 4.1,
+          "price": 290.18,
+          "change_pct": 0.09
+        },
+        {
+          "symbol": "META",
+          "name": "Meta",
+          "sector": "通信服务",
+          "weight": 2.7,
+          "price": 731.64,
+          "change_pct": -0.05
+        },
+        {
+          "symbol": "NFLX",
+          "name": "奈飞",
+          "sector": "通信服务",
+          "weight": 0.85,
+          "price": 63.09,
+          "change_pct": -0.17
+        },
+        {
+          "symbol": "TMUS",
+          "name": "T-Mobile",
+          "sector": "通信服务",
+          "weight": 0.52,
+          "price": 169.0,
+          "change_pct": -0.03
+        },
+        {
+          "symbol": "DIS",
+          "name": "迪士尼",
+          "sector": "通信服务",
+          "weight": 0.48,
+          "price": 132.15,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "VZ",
+          "name": "威瑞森",
+          "sector": "通信服务",
+          "weight": 0.42,
+          "price": 50.35,
+          "change_pct": -0.12
+        },
+        {
+          "symbol": "T",
+          "name": "AT&T",
+          "sector": "通信服务",
+          "weight": 0.4,
+          "price": 23.96,
+          "change_pct": 0.05
+        },
+        {
+          "symbol": "CMCSA",
+          "name": "康卡斯特",
+          "sector": "通信服务",
+          "weight": 0.38,
+          "price": 26.93,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "AMZN",
+          "name": "亚马逊",
+          "sector": "可选消费",
+          "weight": 4.0,
+          "price": 272.16,
+          "change_pct": -0.25
+        },
+        {
+          "symbol": "TSLA",
+          "name": "特斯拉",
+          "sector": "可选消费",
+          "weight": 2.0,
+          "price": 390.11,
+          "change_pct": -0.52
+        },
+        {
+          "symbol": "HD",
+          "name": "家得宝",
+          "sector": "可选消费",
+          "weight": 0.95,
+          "price": 331.0,
+          "change_pct": 0.17
+        },
+        {
+          "symbol": "MCD",
+          "name": "麦当劳",
+          "sector": "可选消费",
+          "weight": 0.54,
+          "price": 284.56,
+          "change_pct": 0.23
+        },
+        {
+          "symbol": "LOW",
+          "name": "劳氏",
+          "sector": "可选消费",
+          "weight": 0.38,
+          "price": 218.5,
+          "change_pct": 0.86
+        },
+        {
+          "symbol": "BKNG",
+          "name": "Booking",
+          "sector": "可选消费",
+          "weight": 0.36,
+          "price": 152.32,
+          "change_pct": -0.33
+        },
+        {
+          "symbol": "SBUX",
+          "name": "星巴克",
+          "sector": "可选消费",
+          "weight": 0.28,
+          "price": 104.5,
+          "change_pct": -0.21
+        },
+        {
+          "symbol": "BRK.B",
+          "name": "伯克希尔 B",
+          "sector": "金融",
+          "weight": 1.75,
+          "price": 584.75,
+          "change_pct": 0.1
+        },
+        {
+          "symbol": "JPM",
+          "name": "摩根大通",
+          "sector": "金融",
+          "weight": 1.48,
+          "price": 306.84,
+          "change_pct": -0.21
+        },
+        {
+          "symbol": "V",
+          "name": "Visa",
+          "sector": "金融",
+          "weight": 1.15,
+          "price": 438.84,
+          "change_pct": 0.03
+        },
+        {
+          "symbol": "MA",
+          "name": "万事达",
+          "sector": "金融",
+          "weight": 0.95,
+          "price": 669.92,
+          "change_pct": 0.01
+        },
+        {
+          "symbol": "BAC",
+          "name": "美国银行",
+          "sector": "金融",
+          "weight": 0.72,
+          "price": 46.53,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "WFC",
+          "name": "富国银行",
+          "sector": "金融",
+          "weight": 0.56,
+          "price": 77.66,
+          "change_pct": -0.82
+        },
+        {
+          "symbol": "GS",
+          "name": "高盛",
+          "sector": "金融",
+          "weight": 0.46,
+          "price": 810.0,
+          "change_pct": -0.18
+        },
+        {
+          "symbol": "MS",
+          "name": "摩根士丹利",
+          "sector": "金融",
+          "weight": 0.42,
+          "price": 167.0,
+          "change_pct": -0.17
+        },
+        {
+          "symbol": "BLK",
+          "name": "贝莱德",
+          "sector": "金融",
+          "weight": 0.38,
+          "price": 1110.47,
+          "change_pct": -0.72
+        },
+        {
+          "symbol": "SPGI",
+          "name": "标普全球",
+          "sector": "金融",
+          "weight": 0.38,
+          "price": 466.73,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "SCHW",
+          "name": "嘉信理财",
+          "sector": "金融",
+          "weight": 0.34,
+          "price": 94.0,
+          "change_pct": -0.79
+        },
+        {
+          "symbol": "LLY",
+          "name": "礼来",
+          "sector": "医疗保健",
+          "weight": 1.6,
+          "price": 1321.87,
+          "change_pct": 0.01
+        },
+        {
+          "symbol": "UNH",
+          "name": "联合健康",
+          "sector": "医疗保健",
+          "weight": 1.12,
+          "price": 344.45,
+          "change_pct": 0.1
+        },
+        {
+          "symbol": "JNJ",
+          "name": "强生",
+          "sector": "医疗保健",
+          "weight": 0.85,
+          "price": 254.77,
+          "change_pct": 0.14
+        },
+        {
+          "symbol": "ABBV",
+          "name": "艾伯维",
+          "sector": "医疗保健",
+          "weight": 0.76,
+          "price": 288.5,
+          "change_pct": 0.11
+        },
+        {
+          "symbol": "MRK",
+          "name": "默沙东",
+          "sector": "医疗保健",
+          "weight": 0.62,
+          "price": 136.38,
+          "change_pct": 0.14
+        },
+        {
+          "symbol": "TMO",
+          "name": "赛默飞",
+          "sector": "医疗保健",
+          "weight": 0.52,
+          "price": 722.0,
+          "change_pct": 0.55
+        },
+        {
+          "symbol": "ABT",
+          "name": "雅培",
+          "sector": "医疗保健",
+          "weight": 0.5,
+          "price": 106.12,
+          "change_pct": 0.13
+        },
+        {
+          "symbol": "ISRG",
+          "name": "直觉外科",
+          "sector": "医疗保健",
+          "weight": 0.44,
+          "price": 430.7,
+          "change_pct": -0.24
+        },
+        {
+          "symbol": "AMGN",
+          "name": "安进",
+          "sector": "医疗保健",
+          "weight": 0.4,
+          "price": 464.95,
+          "change_pct": -0.43
+        },
+        {
+          "symbol": "PFE",
+          "name": "辉瑞",
+          "sector": "医疗保健",
+          "weight": 0.36,
+          "price": 26.29,
+          "change_pct": 0.08
+        },
+        {
+          "symbol": "WMT",
+          "name": "沃尔玛",
+          "sector": "必需消费",
+          "weight": 1.05,
+          "price": 123.16,
+          "change_pct": 0.18
+        },
+        {
+          "symbol": "COST",
+          "name": "开市客",
+          "sector": "必需消费",
+          "weight": 0.92,
+          "price": 1051.46,
+          "change_pct": 0.36
+        },
+        {
+          "symbol": "PG",
+          "name": "宝洁",
+          "sector": "必需消费",
+          "weight": 0.88,
+          "price": 174.11,
+          "change_pct": 0.1
+        },
+        {
+          "symbol": "KO",
+          "name": "可口可乐",
+          "sector": "必需消费",
+          "weight": 0.6,
+          "price": 93.41,
+          "change_pct": 0.14
+        },
+        {
+          "symbol": "PEP",
+          "name": "百事可乐",
+          "sector": "必需消费",
+          "weight": 0.52,
+          "price": 139.06,
+          "change_pct": -0.11
+        },
+        {
+          "symbol": "PM",
+          "name": "菲利普莫里斯",
+          "sector": "必需消费",
+          "weight": 0.46,
+          "price": 182.95,
+          "change_pct": 0.27
+        },
+        {
+          "symbol": "XOM",
+          "name": "埃克森美孚",
+          "sector": "能源",
+          "weight": 1.15,
+          "price": 158.44,
+          "change_pct": -0.14
+        },
+        {
+          "symbol": "CVX",
+          "name": "雪佛龙",
+          "sector": "能源",
+          "weight": 0.65,
+          "price": 207.9,
+          "change_pct": -0.19
+        },
+        {
+          "symbol": "GE",
+          "name": "GE 航空",
+          "sector": "工业",
+          "weight": 0.52,
+          "price": 348.64,
+          "change_pct": 0.21
+        },
+        {
+          "symbol": "CAT",
+          "name": "卡特彼勒",
+          "sector": "工业",
+          "weight": 0.46,
+          "price": 570.57,
+          "change_pct": -0.65
+        },
+        {
+          "symbol": "RTX",
+          "name": "雷神技术",
+          "sector": "工业",
+          "weight": 0.42,
+          "price": 206.8,
+          "change_pct": -0.02
+        },
+        {
+          "symbol": "UBER",
+          "name": "优步",
+          "sector": "工业",
+          "weight": 0.4,
+          "price": 61.0,
+          "change_pct": 0.14
+        },
+        {
+          "symbol": "UNP",
+          "name": "联合太平洋",
+          "sector": "工业",
+          "weight": 0.38,
+          "price": 286.86,
+          "change_pct": 0.73
+        },
+        {
+          "symbol": "HON",
+          "name": "霍尼韦尔",
+          "sector": "工业",
+          "weight": 0.36,
+          "price": 228.69,
+          "change_pct": -0.18
+        },
+        {
+          "symbol": "GEV",
+          "name": "GE Vernova",
+          "sector": "工业",
+          "weight": 0.28,
+          "price": 793.71,
+          "change_pct": -0.69
+        },
+        {
+          "symbol": "LIN",
+          "name": "林德气体",
+          "sector": "材料",
+          "weight": 0.52,
+          "price": 498.89,
+          "change_pct": -0.73
+        },
+        {
+          "symbol": "NEE",
+          "name": "新纪元能源",
+          "sector": "公用事业",
+          "weight": 0.4,
+          "price": 83.3,
+          "change_pct": 0.31
+        },
+        {
+          "symbol": "WELL",
+          "name": "Welltower",
+          "sector": "房地产",
+          "weight": 0.28,
+          "price": 258.7,
+          "change_pct": 0.02
+        }
+      ]
+    },
+    {
+      "key": "QQQ",
+      "title": "纳指 100 权重热力图 (QQQ)",
+      "up_count": 5,
+      "down_count": 41,
+      "flat_count": 2,
+      "tiles": [
+        {
+          "symbol": "AAPL",
+          "name": "苹果",
+          "sector": "信息技术",
+          "weight": 9.2,
+          "price": 340.63,
+          "change_pct": -0.27
+        },
+        {
+          "symbol": "NVDA",
+          "name": "英伟达",
+          "sector": "信息技术",
+          "weight": 8.6,
+          "price": 133.04,
+          "change_pct": -1.4
+        },
+        {
+          "symbol": "MSFT",
+          "name": "微软",
+          "sector": "信息技术",
+          "weight": 8.1,
+          "price": 456.71,
+          "change_pct": -0.48
+        },
+        {
+          "symbol": "AMZN",
+          "name": "亚马逊",
+          "sector": "可选消费",
+          "weight": 5.6,
+          "price": 272.16,
+          "change_pct": -0.25
+        },
+        {
+          "symbol": "AVGO",
+          "name": "博通",
+          "sector": "信息技术",
+          "weight": 4.5,
+          "price": 382.5,
+          "change_pct": -1.66
+        },
+        {
+          "symbol": "META",
+          "name": "Meta",
+          "sector": "通信服务",
+          "weight": 4.1,
+          "price": 731.64,
+          "change_pct": -0.05
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "谷歌 A",
+          "sector": "通信服务",
+          "weight": 3.9,
+          "price": 290.18,
+          "change_pct": 0.09
+        },
+        {
+          "symbol": "TSLA",
+          "name": "特斯拉",
+          "sector": "可选消费",
+          "weight": 3.6,
+          "price": 390.11,
+          "change_pct": -0.52
+        },
+        {
+          "symbol": "COST",
+          "name": "开市客",
+          "sector": "必需消费",
+          "weight": 2.7,
+          "price": 1051.46,
+          "change_pct": 0.36
+        },
+        {
+          "symbol": "NFLX",
+          "name": "奈飞",
+          "sector": "通信服务",
+          "weight": 2.5,
+          "price": 63.09,
+          "change_pct": -0.17
+        },
+        {
+          "symbol": "TMUS",
+          "name": "T-Mobile",
+          "sector": "通信服务",
+          "weight": 1.8,
+          "price": 169.0,
+          "change_pct": -0.03
+        },
+        {
+          "symbol": "AMD",
+          "name": "超威半导体",
+          "sector": "信息技术",
+          "weight": 1.6,
+          "price": 466.13,
+          "change_pct": -2.0
+        },
+        {
+          "symbol": "PEP",
+          "name": "百事可乐",
+          "sector": "必需消费",
+          "weight": 1.5,
+          "price": 139.06,
+          "change_pct": -0.11
+        },
+        {
+          "symbol": "LIN",
+          "name": "林德气体",
+          "sector": "材料",
+          "weight": 1.45,
+          "price": 498.89,
+          "change_pct": -0.73
+        },
+        {
+          "symbol": "CSCO",
+          "name": "思科",
+          "sector": "信息技术",
+          "weight": 1.45,
+          "price": 132.58,
+          "change_pct": 1.5
+        },
+        {
+          "symbol": "ADBE",
+          "name": "Adobe",
+          "sector": "信息技术",
+          "weight": 1.35,
+          "price": 205.77,
+          "change_pct": -0.06
+        },
+        {
+          "symbol": "PLTR",
+          "name": "Palantir",
+          "sector": "信息技术",
+          "weight": 1.35,
+          "price": 203.69,
+          "change_pct": -1.0
+        },
+        {
+          "symbol": "QCOM",
+          "name": "高通",
+          "sector": "信息技术",
+          "weight": 1.25,
+          "price": 159.22,
+          "change_pct": -1.59
+        },
+        {
+          "symbol": "TXN",
+          "name": "德州仪器",
+          "sector": "信息技术",
+          "weight": 1.25,
+          "price": 286.17,
+          "change_pct": -1.95
+        },
+        {
+          "symbol": "ISRG",
+          "name": "直觉外科",
+          "sector": "医疗保健",
+          "weight": 1.25,
+          "price": 430.7,
+          "change_pct": -0.24
+        },
+        {
+          "symbol": "INTU",
+          "name": "Intuit",
+          "sector": "信息技术",
+          "weight": 1.2,
+          "price": 277.25,
+          "change_pct": -0.28
+        },
+        {
+          "symbol": "AMGN",
+          "name": "安进",
+          "sector": "医疗保健",
+          "weight": 1.15,
+          "price": 464.95,
+          "change_pct": -0.43
+        },
+        {
+          "symbol": "BKNG",
+          "name": "Booking",
+          "sector": "可选消费",
+          "weight": 1.1,
+          "price": 152.32,
+          "change_pct": -0.33
+        },
+        {
+          "symbol": "CMCSA",
+          "name": "康卡斯特",
+          "sector": "通信服务",
+          "weight": 1.05,
+          "price": 26.93,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "AMAT",
+          "name": "应用材料",
+          "sector": "信息技术",
+          "weight": 1.0,
+          "price": 293.48,
+          "change_pct": -2.16
+        },
+        {
+          "symbol": "HON",
+          "name": "霍尼韦尔",
+          "sector": "工业",
+          "weight": 1.0,
+          "price": 228.69,
+          "change_pct": -0.18
+        },
+        {
+          "symbol": "PANW",
+          "name": "Palo Alto",
+          "sector": "信息技术",
+          "weight": 0.95,
+          "price": 490.0,
+          "change_pct": -0.58
+        },
+        {
+          "symbol": "APP",
+          "name": "AppLovin",
+          "sector": "信息技术",
+          "weight": 0.9,
+          "price": 495.38,
+          "change_pct": -0.45
+        },
+        {
+          "symbol": "VRTX",
+          "name": "福泰制药",
+          "sector": "医疗保健",
+          "weight": 0.85,
+          "price": 516.0,
+          "change_pct": -0.28
+        },
+        {
+          "symbol": "ADP",
+          "name": "ADP",
+          "sector": "工业",
+          "weight": 0.85,
+          "price": 312.36,
+          "change_pct": 0.0
+        },
+        {
+          "symbol": "GILD",
+          "name": "吉利德",
+          "sector": "医疗保健",
+          "weight": 0.82,
+          "price": 161.46,
+          "change_pct": -0.03
+        },
+        {
+          "symbol": "MU",
+          "name": "美光科技",
+          "sector": "信息技术",
+          "weight": 0.82,
+          "price": 763.4,
+          "change_pct": -1.36
+        },
+        {
+          "symbol": "SBUX",
+          "name": "星巴克",
+          "sector": "可选消费",
+          "weight": 0.8,
+          "price": 104.5,
+          "change_pct": -0.21
+        },
+        {
+          "symbol": "ADI",
+          "name": "亚德诺",
+          "sector": "信息技术",
+          "weight": 0.8,
+          "price": 349.6,
+          "change_pct": -1.96
+        },
+        {
+          "symbol": "LRCX",
+          "name": "泛林集团",
+          "sector": "信息技术",
+          "weight": 0.78,
+          "price": 176.03,
+          "change_pct": -2.25
+        },
+        {
+          "symbol": "KLAC",
+          "name": "科磊",
+          "sector": "信息技术",
+          "weight": 0.76,
+          "price": 135.13,
+          "change_pct": -2.36
+        },
+        {
+          "symbol": "CRWD",
+          "name": "CrowdStrike",
+          "sector": "信息技术",
+          "weight": 0.74,
+          "price": 251.14,
+          "change_pct": -0.92
+        },
+        {
+          "symbol": "MELI",
+          "name": "美客多",
+          "sector": "可选消费",
+          "weight": 0.72,
+          "price": 1506.0,
+          "change_pct": -0.19
+        },
+        {
+          "symbol": "MDLZ",
+          "name": "亿滋国际",
+          "sector": "必需消费",
+          "weight": 0.7,
+          "price": 62.59,
+          "change_pct": -0.11
+        },
+        {
+          "symbol": "INTC",
+          "name": "英特尔",
+          "sector": "信息技术",
+          "weight": 0.68,
+          "price": 55.81,
+          "change_pct": -1.86
+        },
+        {
+          "symbol": "REGN",
+          "name": "再生元",
+          "sector": "医疗保健",
+          "weight": 0.66,
+          "price": 1044.71,
+          "change_pct": 1.21
+        },
+        {
+          "symbol": "SNPS",
+          "name": "新思科技",
+          "sector": "信息技术",
+          "weight": 0.65,
+          "price": 420.01,
+          "change_pct": -0.5
+        },
+        {
+          "symbol": "CDNS",
+          "name": "铿腾电子",
+          "sector": "信息技术",
+          "weight": 0.64,
+          "price": 276.8,
+          "change_pct": -0.33
+        },
+        {
+          "symbol": "ASML",
+          "name": "阿斯麦",
+          "sector": "信息技术",
+          "weight": 0.62,
+          "price": 1329.23,
+          "change_pct": -1.54
+        },
+        {
+          "symbol": "SHOP",
+          "name": "Shopify",
+          "sector": "信息技术",
+          "weight": 0.6,
+          "price": 174.53,
+          "change_pct": -0.84
+        },
+        {
+          "symbol": "PYPL",
+          "name": "PayPal",
+          "sector": "金融",
+          "weight": 0.58,
+          "price": 55.51,
+          "change_pct": -0.19
+        },
+        {
+          "symbol": "PDD",
+          "name": "拼多多",
+          "sector": "可选消费",
+          "weight": 0.56,
+          "price": 90.8,
+          "change_pct": 1.65
+        },
+        {
+          "symbol": "CEG",
+          "name": "Constellation",
+          "sector": "公用事业",
+          "weight": 0.54,
+          "price": 278.46,
+          "change_pct": -0.48
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
