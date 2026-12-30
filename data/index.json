@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-12-30",
+    "generated_at": "2026-12-30 11:40",
+    "highlights": [
+      {
+        "symbol": "DGS10",
+        "name": "美国 10年期国债收益率",
+        "price": "5.07%",
+        "change_pct": "+0.60%",
+        "direction": "up"
+      },
+      {
+        "symbol": "T10Y2Y",
+        "name": "美债 10Y-2Y 利差",
+        "price": "0.22%",
+        "change_pct": "+15.79%",
+        "direction": "up"
+      },
+      {
+        "symbol": "DX-Y.NYB",
+        "name": "美元指数 (DXY)",
+        "price": "106.82",
+        "change_pct": "+0.39%",
+        "direction": "up"
+      },
+      {
+        "symbol": "CNY=X",
+        "name": "美元 / 人民币 (USD/CNY)",
+        "price": "6.66",
+        "change_pct": "-0.61%",
+        "direction": "down"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "generated_at": "2026-12-29 12:49",
     "highlights": [
